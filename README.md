@@ -19,6 +19,16 @@ Na raiz, com Node.js 24 e npm, execute um comando por vez em PowerShell, macOS o
 
 A verificação gera arquivos em execucoes/ sem modificar os originais. Ela reproduz a análise gravada, sem iniciar outra simulação: 15/30 chegadas azuis sem previsão e 28/30 com previsão. O critério mede chegada a menos de 13 cm, não domínio. Para comparar posse, passe e finalização em cenários sintéticos, execute `npm run experimento:v04`.
 
+## Treino Python e simulador de partidas
+O treino usa Q-learning tabular em Python 3, sem dependências externas. Ele aprende a escolha tática em um exercício sintético 2D de atacante contra defensor e exporta a política JSON lida pelo simulador HTML. Não é treinamento de uma equipe 6 × 6 nem usa grSim.
+
+    python3 treinamento/treinar.py --episodes 12000 --seed 20261230 --export simulador/politica.json
+    python3 -m unittest discover -s treinamento -p 'test_*.py'
+
+Cada treino cria `execucoes/treinamento-q-<UTC>/` com política, métricas e relatório. Abrir `simulador/index.html` requer servidor estático para o navegador carregar `politica.json`; use `python3 -m http.server 8080` na raiz e acesse `http://localhost:8080/simulador/`.
+
+O simulador oferece controle do Azul #2 por WASD/setas, espaço para chutar e `P` para passar; os demais robôs usam estratégia automática. O modo de espectador controla as duas equipes. A política treinada seleciona ações do portador da bola; apoio, goleiros e marcação usam regras geométricas. A avaliação atual usa 500 episódios sintéticos fixos; consulte [V04](docs/versoes/V04.md) para resultados e limites.
+
 ## Estrutura do repositório
 - `src/`: módulos de estratégia, previsão, goleiro e controle de bola.
 - `ponte.js` e `treino.js`: entradas de controle e treino em simulação; `experimento-*.js`, `analisar.js`, `recortes.js` e `medir.js`: experimentos e análise.
@@ -28,6 +38,7 @@ A verificação gera arquivos em execucoes/ sem modificar os originais. Ela repr
 - [Colaboração e versões](CONTRIBUTING.md): branches, verificações, dados preservados e tags.
 - `dados/`, arquivos JSONL/CSV na raiz e `offline/`: dados preservados e demonstrações independentes.
 - `execucoes/`: resultados de novas verificações e experimentos; cada execução usa uma pasta exclusiva.
+- `treinamento/` e `simulador/`: treinador Python, testes e interface 2D no navegador.
 
 ## Mapa de leitura
 - [Versão 0.1](docs/versoes/V01.md) descreve as decisões de ataque e defesa, referências e simuladores.

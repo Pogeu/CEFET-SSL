@@ -1,0 +1,17 @@
+{
+  "scenario": "two-dimensional synthetic attack drill; one attacker, one defender",
+  "baseline_heuristic": {
+    "episodes": 500,
+    "goals": 394,
+    "goal_rate": 0.788,
+    "mean_return": 17.906642474386338
+  },
+  "trained_policy": {
+    "episodes": 500,
+    "goals": 371,
+    "goal_rate": 0.742,
+    "mean_return": 6.95235437279669
+  },
+  "mean_training_return_first_10pct": 14.280613842135493,
+  "mean_training_return_last_10pct": 13.402440173005918
+}

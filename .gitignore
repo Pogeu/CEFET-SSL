@@ -5,3 +5,5 @@ historico.bundle
 dados.js
 /comparacao-ssl.html
 execucoes/
+__pycache__/
+*.py[cod]
