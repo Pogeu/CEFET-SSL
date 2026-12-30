@@ -13,10 +13,13 @@ assert.deepEqual(s.bola,[2,0])
 const saida=Control.decode(codificar(plano(s,s.ang).cmd)).robotCommands
 assert.equal(saida.length,6)
 assert.equal(saida[3].kickSpeed,5)
+time[3]={...time[3],x:2000}
+const s2=ler(pacote(3,6),60)
+assert.ok(Math.abs(s2.velAzul[3][0]-2)<1e-9)
 s.ang[3]=1
 assert.equal(plano(s,s.ang).cmd[3].kickSpeed,0)
 assert.equal(ler(pacote(3,6),200),null)
 assert.equal(plano({...s,estado:'STOP'},s.ang).cmd.every(o=>!o.kickSpeed&&!o.moveCommand.localVelocity.forward),true)
 assert.ok(prever([1,0],[0,0],[0,1])[1]>.7)
 assert.deepEqual(prever([0,0],[0,2.8],[0,2]),[0,2.8])
-console.log('9 verificações da ponte e previsão passaram')
+console.log('10 verificações da ponte e previsão passaram')

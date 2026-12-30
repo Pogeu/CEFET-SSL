@@ -5,8 +5,10 @@
   "name": "ssl-cefet",
   "private": true,
   "scripts": {
-    "test": "node teste.js && node validar.js && node teste03.js",
+    "test": "node teste.js && node validar.js && node teste03.js && node teste04.js",
     "verificar": "node verificar.js",
+    "experimento:v04": "node experimento-v04.js",
+    "experimento:grsim:v04": "node experimento-grsim-v04.js",
     "observar": "node ponte.js"
   }
 }

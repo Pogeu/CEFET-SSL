@@ -1,5 +1,7 @@
 node_modules/
+.serena/
+historico.bundle
 
 dados.js
-comparacao-ssl.html
+/comparacao-ssl.html
 execucoes/
