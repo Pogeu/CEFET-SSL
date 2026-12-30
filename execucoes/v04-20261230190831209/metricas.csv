@@ -1,0 +1,11 @@
+métrica,v0.3,v0.4
+verdadeiros positivos,15,15
+falsos positivos,10,0
+falsos negativos,0,0
+verdadeiros negativos,5,15
+precisão,0.6,1
+revocação,1,1
+F1,0.7499999999999999,1
+latência média de posse (ms),150,350
+erro médio de passe (m),0.4293533593685495,0.05687642000780906
+chutes bloqueados,30,0
