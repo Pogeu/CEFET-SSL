@@ -4,9 +4,11 @@ Interface 2D estática, executada no navegador. Não precisa de servidor Python:
 
 ## Modos
 
-- **Eu controlo um robô**: WASD ou setas movem o Azul #2; `Espaço` finaliza e `P` passa. Os demais robôs usam estratégia automática.
+- **Eu controlo um robô**: clique no campo e segure WASD ou as setas para mover o Azul #2, que começa com a bola. A direção mais recente do movimento orienta o chute com `Espaço`; `P` executa um passe preditivo. Os demais robôs usam estratégia automática. Sem posse, o simulador informa que o Azul #2 precisa dominar a bola.
 - **Assistir partida automática**: as duas equipes são controladas pelo algoritmo.
 - **Política treinada / Regras v0.4.1**: troca o seletor de ações para o portador da bola. A equipe usa apoio, marcação e goleiro por regras geométricas.
+- **Cenário reproduzível**: não há fator aleatório. A formação, as ações do algoritmo e a física simplificada repetem os mesmos resultados quando recebem as mesmas entradas. Isso permite comparar decisões do usuário sem ruído aleatório.
+- **Rodadas**: ao sair um gol, o placar é atualizado e uma nova rodada começa automaticamente após uma pausa curta. O placar e o cronômetro da partida são mantidos; o Azul #2 recebe a bola novamente no modo manual. `Nova partida` zera o placar e o cronômetro.
 
 Abra `index.html` em um servidor estático para que `fetch` carregue a política. Na raiz, rode `python3 -m http.server 8080` e acesse `http://localhost:8080/simulador/`. A mesma pasta pode ser publicada em `/projetos/robocup-ssl/simulador/`.
 

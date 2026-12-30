@@ -5,7 +5,7 @@
   const ctx = canvas.getContext("2d");
   const $ = (selector) => document.querySelector(selector);
   const FIELD = { width: 9, height: 6, goalHalf: 0.55 };
-  const CONTROLLED_ID = 2;
+  const CONTROLLED_ID = 1;
   const PLAYER_SPEED = 1.6;
   const ACTION_LABELS = { intercept: "Interceptar", align: "Alinhar", advance: "Conduzir", pass: "Passe preditivo", shoot: "Finalizar", protect: "Proteger posse" };
   const keys = new Set();
@@ -20,10 +20,35 @@
   let simTime = 0;
   let remaining = 120;
   let score = { blue: 0, yellow: 0 };
+  let roundNumber = 1;
   let goalFreeze = 0;
   let ball = { x: 0, y: 0, vx: 0, vy: 0 };
   let players = [];
   let owner = null;
+
+  function setKickoff() {
+    if (mode === "manual") {
+      const human = players.find((player) => player.team === "blue" && player.id === CONTROLLED_ID);
+      if (human) {
+        owner = { team: "blue", id: CONTROLLED_ID };
+        ball = { x: human.x + Math.cos(human.heading) * 0.17, y: human.y + Math.sin(human.heading) * 0.17, vx: 0, vy: 0 };
+        return;
+      }
+    }
+    owner = null;
+    ball = { x: 0, y: 0, vx: 0, vy: 0 };
+  }
+
+function startNewRound() {
+    roundNumber += 1;
+    makePlayers();
+    setKickoff();
+    decision = mode === "manual" ? "Controle manual" : "Aguardando disputa";
+    eventMessage = mode === "manual"
+      ? `Rodada ${roundNumber}: Azul #2 recebe a bola. Segure WASD ou as setas para jogar.`
+      : `Rodada ${roundNumber} iniciada.`;
+    renderUi();
+  }
 
   function makePlayers() {
     const offsets = [
@@ -32,20 +57,35 @@
     players = [];
     for (const team of ["blue", "yellow"]) {
       const direction = team === "blue" ? 1 : -1;
-      offsets.forEach(([x, y], id) => players.push({ team, id, x: x * direction, y, heading: team === "blue" ? 0 : Math.PI, keeper: id === 0, vx: 0, vy: 0 }));
+      offsets.forEach(([x, y], id) => {
+        players.push({
+          team,
+          id,
+          x: x * direction,
+          y,
+          heading: team === "blue" ? 0 : Math.PI,
+          keeper: id === 0,
+          vx: 0,
+          vy: 0,
+          speedFactor: 1,
+        });
+      });
     }
   }
 
   function resetMatch(resetScore = true) {
+    roundNumber = 1;
     makePlayers();
-    ball = { x: 0, y: 0, vx: 0, vy: 0 };
-    owner = null;
+    setKickoff();
     goalFreeze = 0;
     simTime = 0;
     remaining = 120;
     paused = false;
     if (resetScore) score = { blue: 0, yellow: 0 };
-    eventMessage = mode === "manual" ? "Bola no centro. Mova o Azul #2 para disputar a bola." : "Partida automática iniciada.";
+    decision = mode === "manual" ? "Controle manual" : "Aguardando disputa";
+    eventMessage = mode === "manual"
+      ? "Azul #2 começa com a bola. Clique no campo e segure WASD ou setas."
+      : "Partida automática iniciada em cenário reproduzível.";
     $("#pause-button").textContent = "Pausar";
     renderUi();
   }
@@ -58,13 +98,21 @@
     const dx = target.x - player.x;
     const dy = target.y - player.y;
     const d = Math.hypot(dx, dy);
-    if (d < 0.015) return;
+    if (d < 0.015) {
+      player.vx = 0;
+      player.vy = 0;
+      return;
+    }
+    const oldX = player.x;
+    const oldY = player.y;
     player.heading = Math.atan2(dy, dx);
-    const step = Math.min(d, speed * dt);
+    const step = Math.min(d, speed * (player.speedFactor || 1) * dt);
     player.x += (dx / d) * step;
     player.y += (dy / d) * step;
     player.x = clamp(player.x, -4.35, 4.35);
     player.y = clamp(player.y, -2.85, 2.85);
+    player.vx = dt > 0 ? (player.x - oldX) / dt : 0;
+    player.vy = dt > 0 ? (player.y - oldY) / dt : 0;
   }
   function teamPlayers(team) { return players.filter((p) => p.team === team); }
   function opponents(team) { return players.filter((p) => p.team !== team); }
@@ -114,8 +162,9 @@
 
   function kick(player, target, power, label) {
     const angle = angleTo(ball, target);
-    ball.vx = Math.cos(angle) * power;
-    ball.vy = Math.sin(angle) * power;
+    const executedPower = power;
+    ball.vx = Math.cos(angle) * executedPower;
+    ball.vy = Math.sin(angle) * executedPower;
     ball.x += Math.cos(angle) * 0.12;
     ball.y += Math.sin(angle) * 0.12;
     owner = null;
@@ -190,15 +239,19 @@
   }
 
   function updateHuman(player, dt) {
+    const oldX = player.x;
+    const oldY = player.y;
     let dx = (keys.has("d") || keys.has("arrowright") ? 1 : 0) - (keys.has("a") || keys.has("arrowleft") ? 1 : 0);
     let dy = (keys.has("s") || keys.has("arrowdown") ? 1 : 0) - (keys.has("w") || keys.has("arrowup") ? 1 : 0);
     const magnitude = Math.hypot(dx, dy);
     if (magnitude) {
       dx /= magnitude; dy /= magnitude;
       player.heading = Math.atan2(dy, dx);
-      player.x = clamp(player.x + dx * 2.15 * dt, -4.35, 4.35);
-      player.y = clamp(player.y + dy * 2.15 * dt, -2.85, 2.85);
+      player.x = clamp(player.x + dx * 2.15 * (player.speedFactor || 1) * dt, -4.35, 4.35);
+      player.y = clamp(player.y + dy * 2.15 * (player.speedFactor || 1) * dt, -2.85, 2.85);
     }
+    player.vx = dt > 0 ? (player.x - oldX) / dt : 0;
+    player.vy = dt > 0 ? (player.y - oldY) / dt : 0;
     if (owner?.team === "blue" && owner.id === player.id) {
       ball.x = player.x + Math.cos(player.heading) * 0.17;
       ball.y = player.y + Math.sin(player.heading) * 0.17;
@@ -206,15 +259,16 @@
   }
 
   function update(dt) {
-    if (paused || remaining <= 0) return;
+    if (paused) return;
     if (goalFreeze > 0) {
       goalFreeze -= dt;
-      if (goalFreeze <= 0) { ball = { x: 0, y: 0, vx: 0, vy: 0 }; owner = null; }
+      if (goalFreeze <= 0) startNewRound();
       return;
     }
+    if (remaining <= 0) return;
     simTime += dt;
     remaining = Math.max(0, remaining - dt);
-    let carrier = getOwner();
+    const carrier = getOwner();
     for (const player of players) {
       if (mode === "manual" && player.team === "blue" && player.id === CONTROLLED_ID) {
         updateHuman(player, dt);
@@ -227,7 +281,6 @@
       }
       moveSupport(player, carrier, dt);
     }
-    carrier = getOwner();
 
     if (!owner) {
       ball.x += ball.vx * dt;
@@ -241,8 +294,11 @@
         const scoring = ball.x > 0 ? "blue" : "yellow";
         if (Math.abs(ball.y) < FIELD.goalHalf) {
           score[scoring] += 1;
-          eventMessage = `GOL ${scoring === "blue" ? "AZUL" : "AMARELO"}!`;
+          eventMessage = `GOL ${scoring === "blue" ? "AZUL" : "AMARELO"}! Placar ${score.blue} a ${score.yellow}. Próxima rodada em instantes.`;
           goalFreeze = 0.55;
+          ball.vx = 0; ball.vy = 0;
+          renderUi();
+          return;
         } else {
           ball.x = Math.sign(ball.x) * 4.45; ball.vx *= -0.42;
         }
@@ -261,7 +317,11 @@
         ball.y = carrierNow.y + Math.sin(carrierNow.heading) * 0.17;
       } else owner = null;
     }
-    if (remaining === 0) { paused = true; eventMessage = `Fim de jogo: ${score.blue} a ${score.yellow}.`; $("#pause-button").textContent = "Continuar"; }
+    if (remaining === 0) {
+      paused = true;
+      eventMessage = `Fim de jogo: ${score.blue} a ${score.yellow}.`;
+      $("#pause-button").textContent = "Continuar";
+    }
   }
 
   function worldToCanvas(point) {
@@ -321,7 +381,10 @@
     $("#clock").textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     const current = getOwner();
     $("#possession").textContent = current ? `${current.team === "blue" ? "Azul" : "Amarelo"} #${current.id + 1}` : "Solta";
+    const human = players.find((player) => player.team === "blue" && player.id === CONTROLLED_ID);
+    $("#controlled-position").textContent = human ? `x ${human.x.toFixed(2)} · y ${human.y.toFixed(2)} m` : "—";
     $("#decision").textContent = decision;
+    $("#round-number").textContent = String(roundNumber);
     $("#event-message").textContent = eventMessage;
   }
 
@@ -349,8 +412,30 @@
   document.querySelectorAll("[data-policy]").forEach((button) => button.addEventListener("click", () => setPolicy(button.dataset.policy)));
   $("#pause-button").addEventListener("click", () => { paused = !paused; $("#pause-button").textContent = paused ? "Continuar" : "Pausar"; });
   $("#reset-button").addEventListener("click", () => resetMatch(true));
-  window.addEventListener("keydown", (event) => { const key = event.key.toLowerCase(); if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) event.preventDefault(); keys.add(key === " " ? "space" : key); if (event.repeat || mode !== "manual") return; const human = players.find((p) => p.team === "blue" && p.id === CONTROLLED_ID); if (!human || owner?.team !== "blue" || owner.id !== CONTROLLED_ID) return; if (key === " ") { kick(human, { x: 4.8, y: clamp(-ball.y * 0.2, -0.36, 0.36) }, 6.2, ACTION_LABELS.shoot); } if (key === "p") { const pass = predictedPassTarget(human); if (pass) kick(human, pass.point, clamp(distance(human, pass.point) * 1.15, 3, 5), ACTION_LABELS.pass); } });
+  canvas.addEventListener("pointerdown", () => canvas.focus());
+  window.addEventListener("keydown", (event) => {
+    const key = event.key.toLowerCase();
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) event.preventDefault();
+    keys.add(key === " " ? "space" : key);
+    if (event.repeat || mode !== "manual" || ![" ", "p"].includes(key)) return;
+    const human = players.find((player) => player.team === "blue" && player.id === CONTROLLED_ID);
+    if (!human) return;
+    if (owner?.team !== "blue" || owner.id !== CONTROLLED_ID) {
+      eventMessage = "Azul #2 está sem posse. Mova até a bola para dominá-la antes de chutar ou passar.";
+      renderUi();
+      return;
+    }
+    if (key === " ") {
+      const target = { x: human.x + Math.cos(human.heading) * 4.8, y: human.y + Math.sin(human.heading) * 4.8 };
+      kick(human, target, 6.2, ACTION_LABELS.shoot);
+    }
+    if (key === "p") {
+      const pass = predictedPassTarget(human);
+      if (pass) kick(human, pass.point, clamp(distance(human, pass.point) * 1.15, 3, 5), ACTION_LABELS.pass);
+    }
+  });
   window.addEventListener("keyup", (event) => keys.delete(event.key.toLowerCase() === " " ? "space" : event.key.toLowerCase()));
+  window.addEventListener("blur", () => keys.clear());
 
   fetch("./politica.json", { cache: "no-store" }).then((response) => { if (!response.ok) throw new Error("politica.json não encontrado"); return response.json(); }).then((loaded) => {
     policy = loaded;

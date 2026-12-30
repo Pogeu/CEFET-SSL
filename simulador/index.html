@@ -17,7 +17,7 @@
     </header>
 
     <section class="intro">
-      <div><p class="eyebrow">LABORATÓRIO INTERATIVO · VERSÃO EXPERIMENTAL</p><h1>Jogue ou assista à partida</h1><p>Controle o Azul #2 com o teclado enquanto os outros robôs decidem sozinhos, ou deixe as duas equipes jogarem.</p></div>
+      <div><p class="eyebrow">LABORATÓRIO INTERATIVO · VERSÃO EXPERIMENTAL</p><h1>Jogue ou assista à partida</h1><p>O Azul #2 começa com a bola no modo manual. Segure WASD ou as setas para mover e orientar o chute. As partidas são determinísticas e cada gol inicia outra rodada.</p></div>
       <div class="policy-badge" id="policy-status" role="status">Carregando política treinada…</div>
     </section>
 
@@ -32,18 +32,19 @@
         <button type="button" class="choice active" data-policy="trained" aria-pressed="true">Política treinada</button>
         <button type="button" class="choice" data-policy="rules" aria-pressed="false">Regras v0.4.1</button>
       </div>
-      <div class="control-actions"><button type="button" class="action-button" id="pause-button">Pausar</button><button type="button" class="action-button reset" id="reset-button">Reiniciar</button></div>
+      <div class="control-group round-info"><span class="control-label">Cenário reproduzível</span><small>As mesmas ações produzem o mesmo resultado. Cada gol inicia outra rodada e mantém o placar.</small></div>
+      <div class="control-actions"><button type="button" class="action-button" id="pause-button">Pausar</button><button type="button" class="action-button reset" id="reset-button">Nova partida</button></div>
     </section>
 
     <section class="match-layout">
       <div class="pitch-frame">
         <div class="scoreboard"><span class="team-blue">CEFET · AZUL <b id="blue-score">0</b></span><span class="clock" id="clock">02:00</span><span class="team-yellow"><b id="yellow-score">0</b> AMARELO · ADVERSÁRIO</span></div>
-        <canvas id="pitch" width="1080" height="720" aria-label="Campo 2D com seis robôs azuis, seis amarelos e uma bola"></canvas>
-        <div class="pitch-footer"><span id="event-message">Bola no centro. Comece a jogar.</span><span class="live-dot">SIMULAÇÃO ATIVA</span></div>
+        <canvas id="pitch" width="1080" height="720" tabindex="0" aria-label="Campo 2D com seis robôs azuis, seis amarelos e uma bola. Clique no campo para focar os controles."></canvas>
+        <div class="pitch-footer"><span id="event-message">Azul #2 começa com a bola.</span><span class="live-dot">SIMULAÇÃO ATIVA</span></div>
       </div>
       <aside class="side-panel">
-        <div class="panel-block"><p class="panel-label">Controles do Azul #2</p><div class="key-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>mover</span></div><div class="key-row"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>também funcionam</span></div><div class="key-row"><kbd>ESPAÇO</kbd><span>chutar ao gol</span></div><div class="key-row"><kbd>P</kbd><span>passar para frente</span></div><p class="small-copy">No modo automático, todos os robôs usam decisões do algoritmo.</p></div>
-        <div class="panel-block"><p class="panel-label">Estado da partida</p><dl class="match-stats"><div><dt>Posse</dt><dd id="possession">Solta</dd></div><div><dt>Última decisão</dt><dd id="decision">Interceptar</dd></div><div><dt>Modelo</dt><dd id="model-name">Q-learning tabular</dd></div></dl></div>
+        <div class="panel-block"><p class="panel-label">Controles do Azul #2</p><div class="key-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>segure para mover</span></div><div class="key-row"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>também funcionam</span></div><div class="key-row"><kbd>ESPAÇO</kbd><span>chutar para onde o robô aponta</span></div><div class="key-row"><kbd>P</kbd><span>passe preditivo</span></div><p class="small-copy">Clique no campo para focar. A direção do movimento define a direção do chute. O Azul #2 começa com posse; após o passe, a estratégia controla quem recebe.</p></div>
+        <div class="panel-block"><p class="panel-label">Estado da partida</p><dl class="match-stats"><div><dt>Posse</dt><dd id="possession">Azul #2</dd></div><div><dt>Azul #2</dt><dd id="controlled-position">x −2,25 · y 0,00 m</dd></div><div><dt>Última decisão</dt><dd id="decision">Controle manual</dd></div><div><dt>Rodada</dt><dd id="round-number">1</dd></div><div><dt>Modelo</dt><dd id="model-name">Q-learning tabular</dd></div></dl></div>
         <div class="panel-block metrics-block"><p class="panel-label">Avaliação do treino</p><div class="metric-pair"><div><strong id="trained-goals">—</strong><span>gols / 500<br>política treinada</span></div><div><strong id="baseline-goals">—</strong><span>gols / 500<br>regras de referência</span></div></div><p class="small-copy" id="metric-note">Carregando métricas de avaliação…</p></div>
       </aside>
     </section>

@@ -27,7 +27,7 @@ O treino usa Q-learning tabular em Python 3, sem dependências externas. Ele apr
 
 Cada treino cria `execucoes/treinamento-q-<UTC>/` com política, métricas e relatório. Abrir `simulador/index.html` requer servidor estático para o navegador carregar `politica.json`; use `python3 -m http.server 8080` na raiz e acesse `http://localhost:8080/simulador/`.
 
-O simulador oferece controle do Azul #2 por WASD/setas, espaço para chutar e `P` para passar; os demais robôs usam estratégia automática. O modo de espectador controla as duas equipes. A política treinada seleciona ações do portador da bola; apoio, goleiros e marcação usam regras geométricas. A avaliação atual usa 500 episódios sintéticos fixos; consulte [V04](docs/versoes/V04.md) para resultados e limites.
+O simulador oferece controle do Azul #2 por WASD/setas, espaço para chutar na direção do robô e `P` para passe preditivo; o Azul #2 começa com a bola no modo manual. Clique no campo para focar as teclas. A partida é determinística: as mesmas ações produzem o mesmo resultado. Cada gol inicia uma rodada automaticamente, mantendo placar e cronômetro; **Nova partida** zera ambos. O modo de espectador controla as duas equipes. A política treinada seleciona ações do portador da bola; apoio, goleiros e marcação usam regras geométricas. A avaliação atual usa 500 episódios sintéticos fixos; consulte [V04](docs/versoes/V04.md) para resultados e limites.
 
 ## Estrutura do repositório
 - `src/`: módulos de estratégia, previsão, goleiro e controle de bola.
