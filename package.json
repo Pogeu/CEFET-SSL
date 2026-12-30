@@ -1,5 +1,12 @@
 {
   "dependencies": {
     "protobufjs": "^8.8.1"
+  },
+  "name": "ssl-cefet",
+  "private": true,
+  "scripts": {
+    "test": "node teste.js && node validar.js && node teste03.js",
+    "verificar": "node verificar.js",
+    "observar": "node ponte.js"
   }
 }
