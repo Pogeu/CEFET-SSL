@@ -1,12 +1,12 @@
-const {decidir:decidir04}=require('./estrategia04')
-const criarControleBola=require('./controle-bola')
-const defender04=require('./goleiro04')
-const interceptar=require('./prever')
+const {decidir:decidir04}=require('./src/estrategia04')
+const criarControleBola=require('./src/controle-bola')
+const defender04=require('./src/goleiro04')
+const interceptar=require('./src/prever')
 const udp=require('node:dgram'), pb=require('protobufjs')
-const root=pb.loadSync([__dirname+'/control.proto',__dirname+'/detection.proto'])
+const root=pb.loadSync([__dirname+'/protocolos/control.proto',__dirname+'/protocolos/detection.proto'])
 pb.parse('syntax="proto2"; message Packet {optional SSL_DetectionFrame detection=1;}',root)
 const Packet=root.lookupType('Packet'), Control=root.lookupType('RobotControl')
-const {decidir}=require('./estrategia')
+const {decidir}=require('./src/estrategia')
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 const clip=(n,m)=>Math.min(m,Math.max(-m,n))
 const normal=a=>Math.atan2(Math.sin(a),Math.cos(a))
@@ -30,7 +30,7 @@ function plano(s,ang,anterior,contexto){
  }
  const r=usarV04?decidir04(s,anterior,dominio):base
  if(s.goleiroPreditivo&&s.v&&r.ativo!==undefined){
-  const goleiro=usarV04?defender04:require('./goleiro')
+  const goleiro=usarV04?defender04:require('./src/goleiro')
   r.alvos[0]=goleiro(s.bola,s.v,r.alvos[0])
  }
  if(r.ativo===undefined)return {r,cmd:parada()}

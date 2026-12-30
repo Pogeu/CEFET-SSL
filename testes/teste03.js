@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict')
-const {inicio,rival,proximo}=require('./treino')
-const defender=require('./goleiro')
-const {plano}=require('./ponte')
+const {inicio,rival,proximo}=require('../treino')
+const defender=require('../src/goleiro')
+const {plano}=require('../ponte')
 const base=[-4.32,0]
 assert.deepEqual(defender([-3,0],[1,1],base),base)
 assert.deepEqual(defender([-3,0],[-2,2],base),base)

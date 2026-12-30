@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict')
-const {Packet,Control,camera,codificar,plano}=require('./ponte')
-const prever=require('./prever')
+const {Packet,Control,camera,codificar,plano}=require('../ponte')
+const prever=require('../src/prever')
 const time=Array.from({length:6},(_,robotId)=>({robotId,x:-3000,y:robotId*320,orientation:0,confidence:1,pixelX:0,pixelY:0}))
 time[3]={...time[3],x:1900,y:0}
 const pacote=(a,b,x=2000)=>Packet.encode({detection:{frameNumber:1,tCapture:1,tSent:1,cameraId:0,

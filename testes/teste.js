@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-const {decidir,livre}=require('./estrategia')
+const {decidir,livre}=require('../src/estrategia')
 const s={azul:[[-4,0],[-3,-1],[-3,1],[1.9,0],[3,1],[0,-1]],amarelo:[[0,2]],bola:[2,0]}
 assert.equal(decidir(s).acao,'Chutar')
 s.amarelo=[[3,0]]

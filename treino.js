@@ -1,6 +1,6 @@
 const udp=require('node:dgram')
 const {plano,camera,codificar}=require('./ponte')
-const criarControleBola=require('./controle-bola')
+const criarControleBola=require('./src/controle-bola')
 const {setTimeout:esperar}=require('node:timers/promises')
 // Subconjunto do ssl_simulation_control.proto
 const Sim=require('protobufjs').parse(`syntax="proto2";

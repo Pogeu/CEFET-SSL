@@ -19,13 +19,23 @@ Na raiz, com Node.js 24 e npm, execute um comando por vez em PowerShell, macOS o
 
 A verificação gera arquivos em execucoes/ sem modificar os originais. Ela reproduz a análise gravada, sem iniciar outra simulação: 15/30 chegadas azuis sem previsão e 28/30 com previsão. O critério mede chegada a menos de 13 cm, não domínio. Para comparar posse, passe e finalização em cenários sintéticos, execute `npm run experimento:v04`.
 
+## Estrutura do repositório
+- `src/`: módulos de estratégia, previsão, goleiro e controle de bola.
+- `ponte.js` e `treino.js`: entradas de controle e treino em simulação; `experimento-*.js`, `analisar.js`, `recortes.js` e `medir.js`: experimentos e análise.
+- `testes/`: testes unitários e de integração. Rode todos com `npm test`.
+- `protocolos/`: esquemas Protobuf usados pela ponte.
+- `docs/versoes/`: diários das versões 0.1–0.4.1. `AGENTS.md` na raiz contém as instruções atuais.
+- [Colaboração e versões](CONTRIBUTING.md): branches, verificações, dados preservados e tags.
+- `dados/`, arquivos JSONL/CSV na raiz e `offline/`: dados preservados e demonstrações independentes.
+- `execucoes/`: resultados de novas verificações e experimentos; cada execução usa uma pasta exclusiva.
+
 ## Mapa de leitura
-- [Versão 0.1](V01.md) descreve as decisões de ataque e defesa, referências e simuladores.
-- [Versão 0.2](RELATORIO.md) registra a partida, a previsão e o primeiro teste da ponte.
-- [Versão 0.3](V03.md) documenta as 60 disputas, as falhas e a comparação.
-- [Versão 0.4](V04.md) registra domínio sustentado, seletores e experimentos; a seção 0.4.1 documenta a correção de lacunas de visão.
+- [Versão 0.1](docs/versoes/V01.md) descreve as decisões de ataque e defesa, referências e simuladores.
+- [Versão 0.2](docs/versoes/RELATORIO.md) registra a partida, a previsão e o primeiro teste da ponte.
+- [Versão 0.3](docs/versoes/V03.md) documenta as 60 disputas, as falhas e a comparação.
+- [Versão 0.4](docs/versoes/V04.md) registra domínio sustentado, seletores e experimentos; a seção 0.4.1 documenta a correção de lacunas de visão.
 - [Instruções locais](AGENTS.md) orientam a reprodução e o próximo experimento.
-- estrategia.js, prever.js e goleiro.js implementam decisões. ponte.js recebe visão e envia comandos. control.proto e detection.proto definem as mensagens.
+- src/ contém os módulos de decisão; ponte.js liga visão, estratégia e comandos; protocolos/ guarda os esquemas Protobuf.
 - treino.js controla as duas equipes. analisar.js gera a tabela e o replay. treinos.jsonl e resultados.csv são as referências. tentativa-incompleta.jsonl fica fora da análise. ensaio.jsonl é o teste da 0.2.
 - recortes.js, lances.js e medir.js tratam os dados da partida. dados/ contém os primeiros 10.000.000 bytes do gzip da liga, intencionalmente incompleto. Use o leitor fornecido. Um descompactador convencional pode acusar fim inesperado.
 - index.html, replay.html e comparar.html são as interfaces editáveis. Para a última, use a cópia gerada em execucoes/ após a verificação.
