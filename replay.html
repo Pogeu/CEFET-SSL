@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoboCup SSL | Estudo de jogo</title>
+<style>
+body{max-width:900px;margin:4vh auto;background:#081925;color:#eefafa;font:17px system-ui;padding:0 4%}
+small{letter-spacing:2px;color:#68dfbc}button,select{padding:10px;background:#184356;color:white;border:0;border-radius:6px;font:inherit;margin-bottom:6px}canvas,input{width:100%;accent-color:#67dfbc}p{line-height:1.5}output{font-variant-numeric:tabular-nums;color:#ffc675}
+</style>
+<small>ROBOCUP SSL　/　DIVISÃO B　/　20 JUL 2025</small>
+<h1>The Bots × ITAndroids</h1>
+<select><option>01　Inversão</option><option>02　Disputa lateral</option><option>03　Diagonal</option></select>
+<button>Reproduzir</button>　<output></output>
+<canvas width="1000" height="700"></canvas><input aria-label="Instante" type="range" min="0" value="0">
+<p id="nota"></p>
+<p>Reconstrução a partir de detecções SSL-Vision. Tempo desde o início do arquivo. A trilha laranja mostra o último segundo da bola. Círculos ampliados. Proximidade não comprova toque.</p>
+<script src="lances.js"></script>
+<script>
+const $=s=>document.querySelector(s),g=$('canvas').getContext('2d'),slider=$('input')
+let q,rodando=false,base
+function desenhar(){
+ const [t,b,r]=q[+slider.value]
+ $('output').textContent=t.toFixed(2)+' s'
+ g.setTransform(100,0,0,-100,500,350);g.fillStyle='#114838';g.fillRect(-5,-3.5,10,7)
+ g.strokeStyle='#96c2b1';g.lineWidth=.018;g.strokeRect(-4.5,-3,9,6);g.strokeRect(0,-3,0,6)
+ for(const s of [-1,1]){g.strokeRect(s*4.5,-1,-s,2);g.strokeRect(s*4.5,-.5,s*.16,1)}
+ function circulo(x,y,d,cor){g.beginPath();g.arc(x,y,d,0,7);if(cor){g.fillStyle=cor;g.fill()}else g.stroke()}
+ circulo(0,0,.5)
+ g.beginPath();for(const [u,p] of q)if(u<=t&&u>t-1)g.lineTo(...p)
+ g.strokeStyle='#ffa148';g.lineWidth=.035;g.stroke()
+ for(const [c,id,x,y] of r){
+ circulo(x,y,.135,c?'#ffdb5c':'#71c8ff')
+ g.save();g.scale(1,-1);g.fillStyle='#081925';g.font='bold .16px sans-serif';g.textAlign='center';g.fillText(id,x,-y+.055);g.restore()}
+ circulo(...b,.08,'#ff8337')
+}
+function pausa(){rodando=false;$('button').textContent='Reproduzir'}
+function trocar(){pausa();const i=$('select').selectedIndex;q=clips[i];slider.max=q.length-1;slider.value=0
+ $('#nota').textContent=['A bola sai do centro e inverte o sentido perto do amarelo 5. Observe o espaço disponível no lado oposto.','O azul 3 acompanha a bola até a lateral. O amarelo 4 se aproxima. Quem cobre o centro se os dois perseguirem a bola?','A bola atravessa o campo em diagonal e ultrapassa a lateral. Compare o deslocamento do azul 3 com o do amarelo 6.'][i];desenhar()}
+function passo(){
+ if(!rodando)return
+ const t=(performance.now()-base)/1000
+ while(+slider.value<q.length-1&&q[+slider.value+1][0]<=t)slider.value=+slider.value+1
+ desenhar()
+ if(+slider.value===q.length-1)pausa();else requestAnimationFrame(passo)}
+$('button').onclick=()=>{if(rodando)return pausa()
+ if(+slider.value===q.length-1)slider.value=0
+ base=performance.now()-1000*q[+slider.value][0];rodando=true;$('button').textContent='Pausar';passo()}
+slider.oninput=()=>{pausa();desenhar()};$('select').onchange=trocar;trocar()
+</script></html>

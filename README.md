@@ -1,3 +1,5 @@
+**Versão 0.2** — Consulte [experimentos, replay e grSim](RELATORIO.md). Abaixo está o registro original da versão 0.1.
+
 # CEFET • Futebol de robôs | SSL 0.1
 
 ## Experimento para a primeira reunião
