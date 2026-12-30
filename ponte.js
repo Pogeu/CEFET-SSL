@@ -13,6 +13,7 @@ function comando(id,forward=0,left=0,angular=0,kickSpeed=0,dribblerSpeed=0){
 const parada=()=>Array.from({length:6},(_,i)=>comando(i))
 function plano(s,ang,anterior){
  const r=decidir(s,anterior)
+ if(s.goleiroPreditivo&&s.v&&r.ativo!==undefined)r.alvos[0]=require("./goleiro")(s.bola,s.v,r.alvos[0])
  if(r.ativo===undefined)return {r,cmd:parada()}
  const cmd=s.azul.map((p,i)=>{
    const ativo=i===r.ativo, b=s.bola, t=r.alvos[i].slice()
@@ -74,9 +75,9 @@ function camera(){
    }
    const fresco=o=>o&&agora-o.t<150
    const az=parada().map(o=>times[0].get(o.id))
-   const am=[...times[1].values()].filter(fresco)
-   if(!fresco(bola)||!az.every(fresco)||am.length<6)return null
-   return {v,azul:az.map(o=>o.p),ang:az.map(o=>o.a),amarelo:am.map(o=>o.p),bola:bola.p,estado:'RUN'}
+   const am=parada().map(o=>times[1].get(o.id))
+   if(!fresco(bola)||!az.every(fresco)||!am.every(fresco))return null
+   return {v,angAm:am.map(o=>o.a),azul:az.map(o=>o.p),ang:az.map(o=>o.a),amarelo:am.map(o=>o.p),bola:bola.p,estado:'RUN'}
  }
 }
 const codificar=cmd=>Control.encode({robotCommands:cmd}).finish()
@@ -94,7 +95,7 @@ if(require.main===module){
  }
  const loop=setInterval(()=>{
    if(Date.now()-ultimo>150)mundo=null
-   const {r,cmd}=mundo?plano(mundo,mundo.ang,ativo):{r:{acao:'Sem visão completa'},cmd:parada()}
+   const {r,cmd}=mundo?plano({...mundo,goleiroPreditivo:process.argv.includes("--goleiro")},mundo.ang,ativo):{r:{acao:'Sem visão completa'},cmd:parada()}
    ativo=r.ativo;enviar(cmd)
    if(n++%25===0)console.log(JSON.stringify([r.acao,ativo,mundo?.bola,mundo?.azul]))
  },20)

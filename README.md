@@ -1,3 +1,5 @@
+**Versão 0.3** — [Treinos 6 × 6 e resultados](V03.md). Execute `npm ci` e `node analisar.js` para gerar o replay local.
+
 **Versão 0.2** — Consulte [experimentos, replay e grSim](RELATORIO.md). Abaixo está o registro original da versão 0.1.
 
 # CEFET • Futebol de robôs | SSL 0.1

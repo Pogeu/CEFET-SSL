@@ -1,0 +1,52 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEFET | Interceptação em disputa</title>
+<style>
+body{background:#081a24;color:#f6f9fc;font:16px system-ui;margin:4vh auto;max-width:1120px;padding:0 4%}
+small{letter-spacing:2px;color:#62d9bd}h1{font-size:clamp(24px,4vw,42px);margin:10px 0}p{color:#bccecf;max-width:85ch;line-height:1.5}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{background:#112d39;padding:14px;border-radius:12px}
+canvas,input{width:100%;accent-color:#ffb55b}button,select{font:inherit;color:white;background:#194556;border:0;border-radius:7px;padding:10px;cursor:pointer}button:hover{background:#176856}strong{color:#7fdbff;font-size:26px}h2{font-size:18px;margin:4px 0 10px}div{margin:14px 0}output{color:#ffc065;font-variant-numeric:tabular-nums}
+@media(max-width:650px){section{grid-template-columns:1fr}body{margin:12px auto}article{padding:8px}canvas{max-height:29vh;object-fit:contain}}
+</style>
+<small>CEFET　 /　 ROBÔS SSL　 /　 0.3</small>
+<h1>Quem chega primeiro à bola?</h1>
+<p>Azul contra amarelo no grSim. A equipe azul muda a forma de perseguir a bola. A amarela usa a mesma estratégia nas duas rodadas.</p>
+<section></section>
+<div><select aria-label="Lançamento"></select> <button>Reproduzir</button>　<output></output></div>
+<input type="range" value="0" aria-label="Tempo em milissegundos">
+<p>O primeiro time a entrar no raio de 13 cm ganha a disputa. Cada quadro congela ao fim da sua rodada. O rastro laranja mostra os últimos 400 ms. Os números no topo contam as vitórias azuis na série completa.</p>
+<script src="dados.js"></script>
+<script>
+const $=s=>document.querySelector(s),sel=$('select'),barra=$('input'),botao=$('button')
+const pares=[...new Set(dados.map(d=>d.k))].map(k=>dados.filter(d=>d.k===k).sort((a,b)=>a.prever-b.prever))
+const nomes={azul:'Azul',amarelo:'Amarelo',tempo:'Tempo esgotado',empate:'Empate',fora:'Bola fora'}
+for(const i of [0,1]){
+ const v=pares.filter(p=>p[i].fim==='azul').length
+ $('section').insertAdjacentHTML('beforeend','<article><h2>'+(i?'Com previsão':'Sem previsão')+'　<strong>'+v+'/'+pares.length+'</strong></h2><canvas width="960" height="640"></canvas><span></span></article>')
+}
+pares.forEach(([a,b],i)=>sel.add(new Option('Lance '+(i+1)+' · '+nomes[a.fim]+' / '+nomes[b.fim],i)))
+let par,base,raf
+function pintar(){
+ const t=+barra.value
+ $('output').textContent=(t/1000).toFixed(2)+' s'
+ document.querySelectorAll('article').forEach((el,i)=>{
+ const r=par[i],g=el.querySelector('canvas').getContext('2d')
+ const [u,b,...ps]=r.amostra.findLast(a=>a[0]<=t)||r.amostra[0]
+ el.querySelector('span').textContent=t>=r.ms?nomes[r.fim]+' · '+r.ms+' ms':'Em disputa'
+ g.setTransform(100,0,0,-100,480,320);g.fillStyle='#10503e';g.fillRect(-4.8,-3.2,9.6,6.4)
+ g.lineWidth=.02;g.strokeStyle='#88bead';g.strokeRect(-4.5,-3,9,6);g.strokeRect(0,-3,0,6)
+ for(let s of [-1,1])g.strokeRect(s*4.5,-1,-s,2)
+ g.beginPath();g.arc(0,0,.5,0,7);g.stroke()
+ g.strokeStyle='#ff9e42';g.lineWidth=.04;g.beginPath()
+ for(let [ms,p] of r.amostra)if(ms<=u&&ms>=u-400)g.lineTo(...p)
+ g.stroke()
+ function bola(p,cor,raio){g.beginPath();g.arc(...p,raio,0,7);g.fillStyle=cor;g.fill()}
+ ps.forEach((p,j)=>bola(p,j<6?'#51beff':'#ffe268',.112))
+ bola(b,'#ff842a',.08)
+ })}
+function parar(){cancelAnimationFrame(raf);raf=null;botao.textContent='Reproduzir'}
+function rodar(){barra.value=(performance.now()-base)/2;pintar();if(+barra.value>=+barra.max)parar();else raf=requestAnimationFrame(rodar)}
+sel.onchange=()=>{parar();par=pares[sel.selectedIndex];barra.max=Math.max(...par.map(r=>r.ms));barra.value=0;pintar()}
+barra.oninput=()=>{parar();pintar()}
+botao.onclick=()=>{if(raf)return parar();if(barra.value===barra.max)barra.value=0;base=performance.now()-2*barra.value;botao.textContent='Pausar';rodar()}
+sel.onchange()
+</script></html>
