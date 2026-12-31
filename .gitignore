@@ -1,6 +1,9 @@
 node_modules/
 .serena/
 historico.bundle
+__pycache__/
+*.py[cod]
+.pytest_cache/
 
 dados.js
 /comparacao-ssl.html

@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Executa uma comparação pareada entre a heurística e a política treinada."""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RUNNER = ROOT / "simulador" / "webots" / "run.py"
+METRICS = (
+    ("goals", "Gols"),
+    ("shots", "Chutes"),
+    ("passes", "Passes"),
+    ("possession_changes", "Trocas de posse"),
+    ("rounds_started", "Rodadas iniciadas"),
+    ("goals_per_minute", "Gols por minuto"),
+    ("goal_conversion", "Conversão de chutes"),
+)
+
+
+def make_output_dir() -> Path:
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    base = ROOT / "execucoes" / f"comparacao-webots-{stamp}"
+    candidate = base
+    suffix = 1
+    while True:
+        try:
+            candidate.mkdir(parents=True, exist_ok=False)
+            return candidate
+        except FileExistsError:
+            candidate = base.with_name(f"{base.name}-{suffix}")
+            suffix += 1
+
+
+def run_policy(policy: str, seconds: float, output_dir: Path) -> dict:
+    command = [
+        sys.executable,
+        str(RUNNER),
+        "--mode",
+        "auto",
+        "--policy-mode",
+        policy,
+        "--max-seconds",
+        str(seconds),
+    ]
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=False)
+    log_path = output_dir / f"{policy}.log"
+    log_path.write_text(result.stdout + result.stderr, encoding="utf-8")
+    if result.returncode != 0:
+        raise RuntimeError(f"Execução {policy} terminou com código {result.returncode}; veja {log_path}")
+
+    replay_line = next((line for line in result.stdout.splitlines() if line.startswith("Replay: ")), None)
+    if replay_line is None:
+        raise RuntimeError(f"Runner não informou o replay da política {policy}; veja {log_path}")
+    replay_path = Path(replay_line.removeprefix("Replay: ").strip())
+    metrics_path = replay_path.with_name("metricas.json")
+    if not metrics_path.is_file():
+        raise RuntimeError(f"Métricas ausentes em {metrics_path}; veja {log_path}")
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    return {
+        "policy_mode": policy,
+        "replay": str(replay_path.relative_to(ROOT)),
+        "metrics_file": str(metrics_path.relative_to(ROOT)),
+        "metrics": metrics,
+    }
+
+
+def comparison_document(seconds: float, runs: list[dict], output_dir: Path) -> dict:
+    heuristic, trained = runs
+    delta = {
+        key: trained["metrics"].get(key, 0) - heuristic["metrics"].get(key, 0)
+        for key, _ in METRICS
+    }
+    return {
+        "format": "cefet-ssl-webots-comparison-v1",
+        "simulator": "Webots R2027a",
+        "mode": "auto",
+        "simulated_seconds_limit": seconds,
+        "randomness": "none; both policies start from the same deterministic scene",
+        "runs": runs,
+        "delta_trained_minus_heuristic": delta,
+        "output_directory": str(output_dir.relative_to(ROOT)),
+    }
+
+
+def render_report(comparison: dict) -> str:
+    heuristic, trained = comparison["runs"]
+    lines = [
+        "# Comparação pareada no Webots",
+        "",
+        f"Limite por execução: {comparison['simulated_seconds_limit']:g} s simulados.",
+        "As duas políticas começam na mesma cena determinística; não há variação aleatória.",
+        "",
+        "| Métrica | Heurística | Política treinada | Diferença (treinada − heurística) |",
+        "|---|---:|---:|---:|",
+    ]
+    for key, label in METRICS:
+        before = heuristic["metrics"].get(key, 0)
+        after = trained["metrics"].get(key, 0)
+        delta = comparison["delta_trained_minus_heuristic"][key]
+        lines.append(f"| {label} | {before} | {after} | {delta:+} |")
+    lines.extend(
+        [
+            "",
+            "## Replays",
+            "",
+            f"- Heurística: `{heuristic['replay']}`",
+            f"- Política treinada: `{trained['replay']}`",
+            "",
+            "Este par verifica repetibilidade e diferenças nesta cena. Um par de execuções não permite generalizar desempenho para partidas completas ou outras formações.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seconds", type=float, default=30.0, help="limite de tempo simulado em cada execução")
+    args = parser.parse_args()
+    if args.seconds <= 0:
+        parser.error("--seconds precisa ser maior que zero.")
+
+    output_dir = make_output_dir()
+    runs: list[dict] = []
+    try:
+        for policy in ("heuristic", "trained"):
+            print(f"Executando política {policy} por até {args.seconds:g} s simulados...")
+            runs.append(run_policy(policy, args.seconds, output_dir))
+    except (OSError, RuntimeError, json.JSONDecodeError) as error:
+        partial = {
+            "format": "cefet-ssl-webots-comparison-v1",
+            "status": "incomplete",
+            "error": str(error),
+            "completed_runs": runs,
+            "simulated_seconds_limit": args.seconds,
+        }
+        (output_dir / "comparacao.json").write_text(
+            json.dumps(partial, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        print(f"Comparação incompleta. Artefatos preservados em {output_dir}", file=sys.stderr)
+        return 1
+
+    comparison = comparison_document(args.seconds, runs, output_dir)
+    (output_dir / "comparacao.json").write_text(
+        json.dumps(comparison, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (output_dir / "relatorio.md").write_text(render_report(comparison), encoding="utf-8")
+    print(render_report(comparison))
+    print(f"Artefatos da comparação: {output_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
