@@ -1,0 +1,49 @@
+#VRML_SIM R2027a utf8
+PROTO SSLRobot [
+  field SFString name "SSL robot"
+  field SFVec3f translation 0 0 0.055
+  field SFRotation rotation 0 1 0 0
+  field SFColor color 0.05 0.3 0.95
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    contactMaterial "robo"
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor IS color
+          roughness 0.78
+        }
+        geometry Cylinder {
+          height 0.11
+          radius 0.095
+        }
+      }
+      Transform {
+        translation 0.095 0 0.003
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.95 0.95 0.88
+              roughness 0.7
+            }
+            geometry Box {
+              size 0.035 0.045 0.016
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Cylinder {
+      height 0.11
+      radius 0.095
+    }
+    physics Physics {
+      density -1
+      mass 0.18
+    }
+  }
+}

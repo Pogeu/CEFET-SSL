@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Treina um seletor tático tabular e exporta política consumida pelo simulador web."""
+"""Treina o seletor tático Python compartilhado pelo Webots e pelos replays web."""
 
 from __future__ import annotations
 
@@ -8,9 +8,15 @@ import json
 import math
 import random
 import statistics
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+from simulador.webots.estrategia import heuristic_action as shared_heuristic_action
+from simulador.webots.estrategia import state_key as shared_state_key
 
 
 ACTIONS = ("intercept", "align", "advance", "pass", "shoot", "protect")
@@ -43,15 +49,7 @@ def state_key(
     defender: tuple[float, float],
     attack: int = 1,
 ) -> str:
-    d = distance(robot, ball)
-    db = 0 if d < 0.18 else 1 if d < 0.7 else 2
-    progress = ball[0] * attack
-    xb = 0 if progress < -1.0 else 1 if progress < 1.7 else 2
-    pressure = int(distance(robot, defender) < 0.7)
-    target = (4.5 * attack, 0.0) if has_ball else ball
-    error = angle_error(heading, angle_to(robot, target))
-    ab = 0 if error < 0.25 else 1 if error < 0.7 else 2
-    return f"h{int(has_ball)}-d{db}-x{xb}-p{pressure}-a{ab}"
+    return shared_state_key(has_ball, robot, heading, ball, defender, attack)
 
 
 class Episode:
@@ -159,14 +157,7 @@ class Episode:
 
 
 def heuristic_action(state: str) -> str:
-    values = {part[0]: int(part[1:]) for part in state.split("-")}
-    if values["h"] == 0:
-        return "align" if values["d"] == 0 and values["a"] > 0 else "intercept"
-    if values["x"] == 2 and values["p"] == 0 and values["a"] < 2:
-        return "shoot"
-    if values["p"]:
-        return "pass"
-    return "advance"
+    return shared_heuristic_action(state)
 
 
 def greedy_action(q: dict[str, list[float]], state: str) -> str:
@@ -233,6 +224,7 @@ def make_policy(q: dict[str, list[float]], episodes: int, seed: int, training_re
     return {
         "format": "cefet-ssl-tabular-q-v1",
         "trainer": "Python 3 standard library; tabular Q-learning",
+        "supported_consumers": ["simulador/webots/partida.py", "simulador/simulador.js (compatibilidade)"],
         "seed": seed,
         "training_episodes": episodes,
         "states_learned": len(q),
