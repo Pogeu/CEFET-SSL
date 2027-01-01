@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Executa uma comparação pareada entre a heurística e a política treinada."""
+"""Compara autojogos. Para o confronto direto, use simulador.webots.bateria."""
 from __future__ import annotations
 
 import argparse
@@ -10,12 +10,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
+
+from simulador.webots.auditoria import launches, metrics as launch_metrics, read_events
+
 RUNNER = ROOT / "simulador" / "webots" / "run.py"
 METRICS = (
     ("goals", "Gols"),
     ("shots", "Chutes"),
-    ("passes", "Passes"),
-    ("possession_changes", "Trocas de posse"),
+    ("passes", "Passes tentados"),
+    ("received", "Recepções por outro aliado"),
+    ("self", "Recuperações pelo passador"),
+    ("intercepted", "Passes interceptados"),
+    ("possession_changes", "Aquisições de posse"),
     ("rounds_started", "Rodadas iniciadas"),
     ("goals_per_minute", "Gols por minuto"),
     ("goal_conversion", "Conversão de chutes"),
@@ -61,6 +69,10 @@ def run_policy(policy: str, seconds: float, output_dir: Path) -> dict:
     if not metrics_path.is_file():
         raise RuntimeError(f"Métricas ausentes em {metrics_path}; veja {log_path}")
     metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    audit = launch_metrics(launches(read_events(replay_path)))
+    if audit["passes"] != metrics["passes"]:
+        raise ValueError("Divergência entre o total de passes e os eventos")
+    metrics.update({key: audit[key] for key in ("received", "self", "intercepted")})
     return {
         "policy_mode": policy,
         "replay": str(replay_path.relative_to(ROOT)),
@@ -98,7 +110,8 @@ def render_report(comparison: dict) -> str:
         f"# Webots: {candidate_name} versus {baseline_name}",
         "",
         f"Limite por execução: {comparison['simulated_seconds_limit']:g} s simulados.",
-        "As duas políticas começam na mesma cena determinística; não há variação aleatória.",
+        "Cada política joga contra si mesma na mesma cena determinística. "
+        "Recepção é a primeira posse de outro aliado após o passe na mesma rodada.",
         "",
         f"| Métrica | {baseline_name} | {candidate_name} | Diferença ({candidate_name} − {baseline_name}) |",
         "|---|---:|---:|---:|",
@@ -140,7 +153,7 @@ def main() -> int:
         for policy in (args.baseline, args.candidate):
             print(f"Executando política {policy} por até {args.seconds:g} s simulados...")
             runs.append(run_policy(policy, args.seconds, output_dir))
-    except (OSError, RuntimeError, json.JSONDecodeError) as error:
+    except (OSError, RuntimeError, ValueError) as error:
         partial = {
             "format": "cefet-ssl-webots-comparison-v1",
             "status": "incomplete",
