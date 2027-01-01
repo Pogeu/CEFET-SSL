@@ -1,4 +1,4 @@
-"""Executa e audita o mundo V0.6 sem alterar o simulador V0.5."""
+"""Executa e audita os ensaios no mundo de laboratório do Webots."""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import subprocess
 
+from simulador.proveniencia import revision
 from .fisica import COVERAGE, DT, KEEPERS
 from .run import IMAGE, ROOT
 
@@ -96,7 +97,7 @@ def audit(path: Path, *, create=False):
 
 def execute(suite, official=False):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    path = ROOT / "execucoes" / f"v06-{suite}-{stamp}"
+    path = ROOT / "execucoes" / f"laboratorio-{suite}-{stamp}"
     path.mkdir(parents=True)
     print(path.relative_to(ROOT), flush=True)
     image = subprocess.check_output(["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True).strip()
@@ -112,7 +113,7 @@ def execute(suite, official=False):
     else:
         from .jogo import matches
         cases = matches(suite)
-    manifest = dict(suite=suite, official=official, image=image, step=DT, cases=cases)
+    manifest = dict(suite=suite, official=official, image=image, step=DT, cases=cases, git=revision())
     (path / "manifesto.json").write_text(json.dumps(manifest, indent=2) + "\n")
     container = "ssl-" + path.name.lower()
     with context as gc, (path / "console.log").open("xb") as log:

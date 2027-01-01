@@ -275,7 +275,7 @@ def run(output: Path | None = None) -> Path:
     v05 = [row for row in rows if row["method"] == "v05_planner"]
     if output is None:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        output = ROOT / "execucoes" / f"v05-planejador-{stamp}"
+        output = ROOT / "execucoes" / f"planejador-{stamp}"
     output.mkdir(parents=True, exist_ok=False)
     metrics = {
         "experiment": "V0.4 heuristic vs V0.5 tactical candidate planner",
@@ -328,7 +328,7 @@ def run(output: Path | None = None) -> Path:
         "",
         "Arquivos: `metricas.json`, `decisoes.csv` e `replay.jsonl`.",
     ]
-    (output / "visao.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+    (output / "RELATORIO.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     print(json.dumps({"output": str(output), **metrics}, ensure_ascii=False, indent=2))
     return output
 

@@ -1,4 +1,4 @@
-"""Supervisor de experimentos V0.6, executado em mundo exclusivo do Webots."""
+"""Supervisor de experimentos, executado em mundo exclusivo do Webots."""
 from __future__ import annotations
 
 import json
@@ -134,9 +134,6 @@ def main():
                 for case in manifest["cases"]:
                     for mode in modes:
                         print(json.dumps(launch(pitch, case, mode), separators=(",", ":")), file=out, flush=True)
-        elif manifest["suite"] == "longa":
-            from simulador.webots.partida_arbitrada import run
-            run(pitch, manifest, path)
         elif manifest["suite"] == "recepcao":
             from simulador.webots.recepcao import run
             run(pitch, manifest, path)

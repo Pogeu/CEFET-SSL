@@ -119,7 +119,7 @@ function medirCpu(){
 function criarDiretorio(){
  const raiz=path.join(__dirname,'execucoes')
  fs.mkdirSync(raiz,{recursive:true})
- const base='v04-'+new Date().toISOString().replace(/[-:.TZ]/g,'')
+ const base='dominio-'+new Date().toISOString().replace(/[-:.TZ]/g,'')
  for(let i=0;;i++){
   const dir=path.join(raiz,i?`${base}-${i}`:base)
   try{fs.mkdirSync(dir);return dir}catch(e){if(e.code!=='EEXIST')throw e}

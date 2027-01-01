@@ -1,14 +1,11 @@
 """Partida contínua com reposições automáticas e relógio de jogo ativo."""
-import json
 import math
 import random
 from pathlib import Path
-import time
 
 from treinamento import mappo, planejador_tatico as old, taticas as tactics
-from .arbitro import RefereeClient
 from .autoref import AutoRef
-from .jogo import Game, STEP, TEAMS, sign
+from .jogo import Game, TEAMS, sign
 from .fisica import unit
 
 
@@ -101,6 +98,8 @@ def attack(world, carried=0.):
 
 
 class LongGame(Game):
+    check_score = True
+
     def reset(self, team, *, free=None):
         super().reset(team, free=free)
         self.judge = AutoRef(team, self.start_ball, self.tick)
@@ -108,12 +107,10 @@ class LongGame(Game):
                                 team=team, spot=self.start_ball))
 
     def decide(self):
-        color, number = self.owner
+        color = self.owner[0]
         if self.case["policies"][color] != "ofensivo":
             return super().decide()
-        world = old.World(self.robots[self.owner], self.ball, self.speed,
-                          tuple(r for k,r in self.robots.items() if k[0] == color and k[1] != number),
-                          tuple(r for k,r in self.robots.items() if k[0] != color), sign(color))
+        world = self.world()
         origin = self.judge.origins.get(self.owner, self.dribble_start)
         hint, self.plan = attack(world, math.dist(origin, self.ball))
         self.log("decision", self.owner, action=self.plan.action, hint=hint,
@@ -142,47 +139,21 @@ class LongGame(Game):
                 self.targets[key] = point
             keys.remove(key)
 
-    def play(self):
-        for self.tick in range(self.case["seconds"] * STEP):
-            start = time.perf_counter_ns()
-            self.observe()
-            if self.tick % 2 == 0 and not self.referee().playing:
-                raise RuntimeError("Jogo sem autorização do GC")
-            if self.tick % 10 == 0:
-                self.frames.append(dict(tick=self.tick, ball=[round(n,4) for n in self.ball],
-                           players=[[round(n,4) for n in r.position] for r in self.robots.values()]))
-            self.act()
-            self.cycles.append((time.perf_counter_ns()-start)//1000)
-            self.pitch.step()
-            after = tuple(self.pitch.ball.getPosition()[:2])
-            contacts = self.pitch.touches()
-            positions = {k: n.getPosition()[:2] for k,n in self.pitch.players.items()
-                         if k in self.judge.origins or k in contacts}
-            ruling = self.judge.observe(self.tick, self.ball, after, contacts, positions)
-            if not ruling:
-                continue
-            if ruling.scorer:
-                self.score[ruling.scorer] += 1
-                self.log("goal", team=ruling.scorer, before=self.ball, after=after)
-            else:
-                foul = ruling.reason in ("toque_duplo", "drible_longo")
-                self.log("infraction" if foul else "out", team=self.judge.last, restart=ruling.team,
-                         reason=ruling.reason, before=self.ball, after=after)
-            self.wait(ruling.scorer or "out")
-            free = None if ruling.scorer else free_formation(ruling.team, ruling.spot, self.case["seed"] + self.round)
-            self.reset(ruling.team, free=free)
-        final = self.referee("HALT")
-        if final.command != "HALT" or [final.blue, final.yellow] != list(self.score.values()):
-            raise ValueError("Divergência no encerramento")
-        return dict(case=self.case, score=self.score, events=self.events, frames=self.frames, us=self.cycles)
-
-
-def run(pitch, manifest, path):
-    ref = RefereeClient()
-    try:
-        case, = manifest["cases"]
-        replay = LongGame(pitch, case, ref).play()
-        with (path / "jogos.jsonl").open("x") as out:
-            print(json.dumps(replay, separators=(",", ":")), file=out)
-    finally:
-        ref.close()
+    def after_step(self):
+        after = tuple(self.pitch.ball.getPosition()[:2])
+        contacts = self.pitch.touches()
+        positions = {k: n.getPosition()[:2] for k,n in self.pitch.players.items()
+                     if k in self.judge.origins or k in contacts}
+        ruling = self.judge.observe(self.tick, self.ball, after, contacts, positions)
+        if not ruling:
+            return
+        if ruling.scorer:
+            self.score[ruling.scorer] += 1
+            self.log("goal", team=ruling.scorer, before=self.ball, after=after)
+        else:
+            foul = ruling.reason in ("toque_duplo", "drible_longo")
+            self.log("infraction" if foul else "out", team=self.judge.last, restart=ruling.team,
+                     reason=ruling.reason, before=self.ball, after=after)
+        self.wait(ruling.scorer or "out")
+        free = None if ruling.scorer else free_formation(ruling.team, ruling.spot, self.case["seed"] + self.round)
+        self.reset(ruling.team, free=free)

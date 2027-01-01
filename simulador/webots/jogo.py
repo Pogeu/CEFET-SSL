@@ -124,6 +124,8 @@ def marking(robots, attackers, ball, goal, previous, policy):
 
 
 class Game:
+    check_score = False
+
     def __init__(self, pitch, case, referee=None):
         self.pitch, self.case, self.ref = pitch, case, referee
         self.tick = self.round = 0
@@ -229,11 +231,15 @@ class Game:
         if self.kickoff and math.dist(self.start_ball, self.ball) >= .05:
             self.kickoff = None
 
-    def decide(self):
+    def world(self):
         color, number = self.owner
-        world = old.World(self.robots[self.owner], self.ball, self.speed,
+        return old.World(self.robots[self.owner], self.ball, self.speed,
                           tuple(r for k,r in self.robots.items() if k[0] == color and k[1] != number),
                           tuple(r for k,r in self.robots.items() if k[0] != color), sign(color))
+
+    def decide(self):
+        color = self.owner[0]
+        world = self.world()
         policy = self.case["policies"][color]
         suggest = {"hibrido": hint, "progressivo": hint_progressive}.get(policy)
         suggestion = suggest(world) if suggest else None
@@ -332,6 +338,19 @@ class Game:
             node.setVelocity([*command, 0., 0., 0., 0.])
         self.pitch.set_ball_speed(bv)
 
+    def after_step(self):
+        result = boundary(self.ball, self.pitch.ball.getPosition()[:2])
+        if result:
+            if result != "out":
+                self.score[result] += 1
+                self.log("goal", team=result)
+                team = against(result)
+            else:
+                self.log("out")
+                team = against(self.last_touch)
+            self.wait(result)
+            self.reset(team)
+
     def play(self):
         for self.tick in range(self.case["seconds"] * STEP):
             start = time.perf_counter_ns()
@@ -344,29 +363,28 @@ class Game:
             self.act()
             self.cycles.append((time.perf_counter_ns()-start)//1000)
             self.pitch.step()
-            result = boundary(self.ball, self.pitch.ball.getPosition()[:2])
-            if result:
-                if result != "out":
-                    self.score[result] += 1
-                    self.log("goal", team=result)
-                    team = against(result)
-                else:
-                    self.log("out")
-                    team = against(self.last_touch)
-                self.wait(result)
-                self.reset(team)
-        if self.ref and self.referee("HALT").playing:
-            raise RuntimeError("HALT não confirmado")
+            self.after_step()
+        if self.ref:
+            final = self.referee("HALT")
+            if final.command != "HALT" or (self.check_score and
+                                           [final.blue, final.yellow] != list(self.score.values())):
+                raise ValueError("Divergência no encerramento")
         return dict(case=self.case, score=self.score, events=self.events, frames=self.frames, us=self.cycles)
 
 
 def run(pitch, manifest, path: Path):
     from .arbitro import RefereeClient
+    game_class = Game
+    if manifest["suite"] == "longa":
+        from .partida_arbitrada import LongGame
+        if not manifest["official"] or len(manifest["cases"]) != 1:
+            raise ValueError("Cada partida arbitrada exige um GC exclusivo")
+        game_class = LongGame
     ref = RefereeClient() if manifest["official"] else None
     try:
         with (path / "jogos.jsonl").open("x") as out:
             for case in manifest["cases"]:
-                replay = Game(pitch, case, ref).play()
+                replay = game_class(pitch, case, ref).play()
                 print(json.dumps(replay, separators=(",", ":")), file=out, flush=True)
     finally:
         if ref:

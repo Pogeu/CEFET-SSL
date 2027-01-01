@@ -15,6 +15,7 @@ from time import perf_counter
 import torch
 from torch import nn
 
+from simulador.proveniencia import revision
 from . import ACTIONS, INPUTS
 from .arena import Arena, HORIZON, TRAIN
 
@@ -180,7 +181,7 @@ def main():
     path.mkdir(parents=True)
     print(path.relative_to(ROOT), flush=True)
     torch.set_num_threads(8)
-    save(path / "manifesto.json", dict(args=vars(args), python=platform.python_version(), torch=torch.__version__,
+    save(path / "manifesto.json", dict(git=revision(), args=vars(args), python=platform.python_version(), torch=torch.__version__,
                                      cuda=torch.version.cuda, gpu=torch.cuda.get_device_name() if torch.cuda.is_available() else None,
                                      horizon=HORIZON, gamma=GAMMA, lam=LAMBDA, clip=CLIP, lr=LR, entropy=ENTROPY,
                                      epochs=EPOCHS, minibatch=PER_BATCH, lag=LAG))

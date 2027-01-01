@@ -12,20 +12,33 @@ TEMPLATE = Path(__file__).with_name("campo.html")
 PUBLIC_EVENTS = {"goal", "out", "pass", "shoot", "restart", "possession", "referee", "infraction", "save"}
 
 
-def catalog():
+def catalog(data=DATA):
     items = []
-    for path in DATA.glob("v0[67]-*/jogos.jsonl"):
-        if path.parent.name.startswith("v07-piloto-"):
+    for path in data.glob("*/jogos.jsonl"):
+        directory = path.parent
+        if not (directory / "resumo.json").is_file() or not path.resolve().is_relative_to(data):
             continue
-        if not (path.parent / "resumo.json").is_file() or not path.resolve().is_relative_to(DATA):
+        file = directory / "manifesto.json"
+        if not file.is_file() or not file.resolve().is_relative_to(data):
             continue
+        manifest = json.loads(file.read_text())
+        mode = manifest.get("modalidade", manifest.get("suite"))
+        if mode == "longa":  # As primeiras gravações guardavam a modalidade só no caminho.
+            mode = directory.name.partition("-")[2].partition("-")[0]
+        if not mode or (mode == "piloto" and manifest.get("suite") == "longa"):
+            continue
+        commit = manifest.get("git", {}).get("commit")
+        legacy = directory.name.partition("-")[0]
+        prefix = f"V0.{legacy[2:]}" if legacy.startswith("v0") else "Local"
+        if commit:
+            prefix = commit[:8] + ("*" if manifest["git"].get("dirty") else "")
         for line in path.read_text().splitlines():
             row = json.loads(line)
             case = row["case"]
-            title = ("V0.7 · Partida " + str(case["id"] + 1) if path.parent.name.startswith("v07-rodada-")
-                     else path.parent.name.rsplit("-",1)[0] + " · " + str(case["id"] + 1))
-            if path.parent.name.startswith("v07-exibicao-"):
-                title = "V0.7 · Exibição"
+            label = {"exibicao": "Exibição", "rodada": "Partida"}.get(mode, mode.capitalize())
+            title = f"{prefix} · {label}"
+            if mode != "exibicao":
+                title += f" {case['id']+1}"
             events = [e for e in row["events"] if e["event"] in PUBLIC_EVENTS]
             items.append(dict(name=title, seconds=case["seconds"], policies=case["policies"],
                               frames=row["frames"], events=events, score=row["score"],

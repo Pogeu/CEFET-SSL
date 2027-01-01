@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 
+from simulador.proveniencia import revision
 from .fisica import DT, boundary
 from .arbitro import controller_container
 from .laboratorio import COMMAND, IMAGE, ROOT
@@ -86,11 +87,12 @@ def audit(path, create=False):
 
 def execute(case, label):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    path = ROOT/"execucoes"/f"v07-{label}-{case['id']+1}-{stamp}"
+    path = ROOT/"execucoes"/f"partida-{label}-{case['id']+1}-{stamp}"
     path.mkdir(parents=True)
     print(path.name, flush=True)
     image = subprocess.check_output(["docker","image","inspect",IMAGE,"-f","{{.Id}}"],text=True).strip()
-    manifest = dict(suite="longa", official=True, image=image, step=DT, cases=[case])
+    manifest = dict(suite="longa", official=True, image=image, step=DT, cases=[case],
+                    modalidade=label, git=revision())
     (path/"manifesto.json").write_text(json.dumps(manifest,indent=2)+"\n")
     container = "ssl-"+path.name.lower()
     with controller_container() as gc, (path/"console.log").open("xb") as log:

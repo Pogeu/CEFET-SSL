@@ -6,6 +6,7 @@ import json
 
 import torch
 
+from simulador.proveniencia import revision
 from .avaliar import duel, read_actor
 from .treinar import HORIZON, ROOT, export, save, train
 
@@ -42,7 +43,7 @@ def main():
     parser.add_argument("--conferir", type=Path)
     args = parser.parse_args()
     if not torch.cuda.is_available():
-        parser.error("Treino V0.7 requer CUDA")
+        parser.error("Treino de ataque requer CUDA")
     torch.set_num_threads(8)
     if args.conferir:
         for key, data in evaluate(args.conferir).items():
@@ -51,10 +52,10 @@ def main():
         print("Painel e replays conferidos")
         return
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    path = ROOT/"execucoes"/f"mappo07-{stamp}"
+    path = ROOT/"execucoes"/f"mappo-ataque-{stamp}"
     path.mkdir()
     print(path.relative_to(ROOT),flush=True)
-    save(path/"manifesto.json",dict(source=str(INITIAL.relative_to(ROOT)), seeds=SEEDS,
+    save(path/"manifesto.json",dict(git=revision(), source=str(INITIAL.relative_to(ROOT)), seeds=SEEDS,
          stream_offset=1000, batch=BATCH, updates=UPDATES, horizon=HORIZON,
          progress_bonus=.10, goal_weight=1.5, torch=torch.__version__,
          gpu=torch.cuda.get_device_name(), cuda=torch.version.cuda))

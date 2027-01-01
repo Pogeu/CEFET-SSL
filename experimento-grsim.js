@@ -31,7 +31,7 @@ if(modoResumo){
   const atuais=parcial.split(/\r?\n/).filter(Boolean).map(x=>JSON.parse(x))
   fs.mkdirSync(saida,{recursive:true})
   const stamp=new Date().toISOString().replace(/[-:.TZ]/g,'')
-  const dir=path.join(saida,'grsim-v04-falha-'+stamp)
+  const dir=path.join(saida,'grsim-dominio-falha-'+stamp)
   fs.mkdirSync(dir)
   fs.writeFileSync(path.join(dir,'falha.log'),erro)
   const acumulados=anteriores.concat(atuais)
@@ -64,7 +64,7 @@ const pareados=Array.from({length:fim},(_,k)=>{
 const resumo={natureza:'grSim; chegada a menos de 13 cm, não posse confirmada',
  formacoes:fim,objetivo:30,completo:fim===30,retomadoDe:inicio,condicoes:registros.length,metricas,pareados}
 fs.mkdirSync(saida,{recursive:true})
-const base='grsim-v04-'+new Date().toISOString().replace(/[-:.TZ]/g,'')
+const base='grsim-dominio-'+new Date().toISOString().replace(/[-:.TZ]/g,'')
 let diretorio
 for(let i=0;;i++){
  diretorio=path.join(saida,i?`${base}-${i}`:base)
