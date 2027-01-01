@@ -59,20 +59,29 @@ def run_trial(directory: Path, name: str, trial: dict, image: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
+    parser.add_argument("--caso", choices=cases(), metavar="NOME",
+                        help="repete apenas um caso do manifesto, sem agregar a bateria")
     args = parser.parse_args()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    directory = ROOT / "execucoes" / f"duelos-{stamp}"
+    prefix = "repeticao" if args.caso else "duelos"
+    directory = ROOT / "execucoes" / f"{prefix}-{stamp}"
     directory.mkdir(parents=True)
     print(directory, flush=True)
     image = subprocess.check_output(["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True).strip()
-    manifest = dict(image=image, tag=IMAGE, seconds=DURATION, jobs=args.jobs, cases=cases())
+    planned = cases()
+    if args.caso:
+        planned = {args.caso: planned[args.caso]}
+    manifest = dict(image=image, tag=IMAGE, seconds=DURATION, jobs=args.jobs, cases=planned)
     (directory / "manifesto.json").write_text(json.dumps(manifest, indent=2) + "\n")
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         tasks = [pool.submit(run_trial, directory, name, trial, image)
                  for name, trial in manifest["cases"].items()]
         for task in tasks:
             task.result()
-    print(f"Gerar relatório com python3 -m simulador.webots.auditoria {directory.relative_to(ROOT)}")
+    if args.caso:
+        print(f"Reanalisar com python3 -m simulador.webots.auditoria {directory.relative_to(ROOT) / args.caso / 'replay.json'}")
+    else:
+        print(f"Gerar relatório com python3 -m simulador.webots.auditoria {directory.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
