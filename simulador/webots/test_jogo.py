@@ -3,9 +3,9 @@ import math
 import tempfile
 import unittest
 
-from simulador.webots.analise06 import analyze, passes
-from simulador.webots.fisica06 import DT, guard
-from simulador.webots.jogo06 import matches, formation, receive, summarize
+from simulador.webots.analise_duelos import analyze, passes
+from simulador.webots.fisica import DT, guard
+from simulador.webots.jogo import matches, formation, receive, summarize
 
 DATA = Path(__file__).resolve().parents[2]/"execucoes"
 

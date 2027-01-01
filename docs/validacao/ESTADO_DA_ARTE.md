@@ -5,8 +5,8 @@ Revisão técnica dirigida à RoboCup Soccer Small Size League (SSL), com litera
 **Decisão recomendada.** Priorizar um ambiente que permita ao adversário reagir, medir domínio antes de premiar passes e validar o resultado em jogos inéditos. Manter o planejador como candidato experimental. Usar GPU em buscas grandes de parâmetros, onde houve ganho medido. Para treino coletivo, primeiro validar o ambiente contra outros adversários e modelos da bola.
 
 - [Protocolo local definido antes dos duelos](PROTOCOLO.md)
-- [Diário, resultados e comandos do piloto](../versoes/V051.md)
-- [Reprodução da V0.3](../versoes/V03.md) e [experimentos anteriores da V0.5](../versoes/V05.md)
+- [Diário, resultados e comandos do piloto](../relatorios/validacao_webots.md)
+- [Reprodução da V0.3](../relatorios/interceptacao.md) e [experimentos anteriores da V0.5](../relatorios/planejador.md)
 
 ## 1. Que evidência pesa para cada pergunta?
 
@@ -59,7 +59,7 @@ Fontes locais para conferir as dimensões e ações — [mundo](../../simulador/
 
 ### Fluxo de validação recomendado
 
-1. **Logs reais.** A [coleção da liga](https://ssl.robocup.org/collected-data/) e o [formato SSL_LOG_FILE](https://ssl.robocup.org/game-logs/) incluem mensagens com tempo de visão, arbitragem e rastreamento conforme disponíveis. Manter por partida os hashes, relógios de captura e recepção, conversão de milímetros para metros, orientação, identificação, lacunas e critérios de descarte. O [prefixo disponível](../../dados/The-Bots-ITAndroids.prefixo.gz) cobre somente parte de uma partida. Os [três recortes já analisados](../versoes/RELATORIO.md) servem a regressão.
+1. **Logs reais.** A [coleção da liga](https://ssl.robocup.org/collected-data/) e o [formato SSL_LOG_FILE](https://ssl.robocup.org/game-logs/) incluem mensagens com tempo de visão, arbitragem e rastreamento conforme disponíveis. Manter por partida os hashes, relógios de captura e recepção, conversão de milímetros para metros, orientação, identificação, lacunas e critérios de descarte. O [prefixo disponível](../../dados/The-Bots-ITAndroids.prefixo.gz) cobre somente parte de uma partida. Os [três recortes já analisados](../relatorios/visao.md) servem a regressão.
 2. **Reprodução e contrafactual.** Reproduzir a mesma visão para comparar alvos ou estimativas. Para saber se a ação mudaria o placar, iniciar uma simulação do estado extraído, fornecer histórico suficiente ao rastreador e permitir que ambos os lados reajam. Um replay de trajetória fixa contém só uma continuação observada.
 3. **Duas implementações.** Manter o Webots para inspecionar física e falhas. Usar grSim ou ER-Force como segunda avaliação pela [interface de simulação SSL](https://github.com/RoboCup-SSL/ssl-simulation-protocol). O protocolo permite extensões do simulador. Antes do pareamento, comparar estados iniciais observados, tempo, atrito, controle do driblador e convenção de ângulos. Isolar administradores de cenário dos comandos de equipe. Um adaptador por simulador deve expor o mesmo contrato de estado, ação e relógio.
 4. **Partidas arbitradas.** Integrar [SSL Game Controller](https://github.com/RoboCup-SSL/ssl-game-controller) e árbitro automático compatível. No [torneio virtual de 2021](https://ssl.robocup.org/robocups/robocup-2021/robocup-2021-virtual-tournament/) a liga combinou controle de jogo, arbitragem automática e gravação. Os [desafios históricos de 2021](https://robocup-ssl.github.io/ssl-hardware-challenge-rules/rules.html) fornecem formações de referência. Para pesquisa conservar todas as tentativas, inclusive falhas, mesmo quando uma competição utiliza a melhor.
@@ -88,7 +88,7 @@ T é o menor tempo de chegada do robô i, L inclui captura, decisão e comando. 
 
 Buscar o primeiro trecho onde a margem se torna positiva e refinar a transição. Bisseção sobre todo o horizonte pode saltar uma primeira janela quando o robô passa perto da bola e depois fica para trás. Comparar os tempos de todos os rivais. Medir atraso até interceptação, mudanças de responsável e oscilação do alvo em metros por segundo.
 
-**Separar cinco observações.** Chegada histórica a 13 cm, alinhamento frontal, contato, retenção por 200 ms e próxima ação útil. O [modelo geométrico da V0.4](../versoes/V04.md) usa erro angular ≤0,22 rad, velocidade relativa ≤0,65 m/s, vantagem >2 cm e invalidação por perda de visão >150 ms. É uma estimativa. Na geometria do Webots atual, os raios somam 14 cm. O limiar legado de 13 cm fica dentro da soma dos raios, e a condução imposta fica a 16 cm. Transferir diretamente esse limiar produziria falsos negativos até com contato externo ideal.
+**Separar cinco observações.** Chegada histórica a 13 cm, alinhamento frontal, contato, retenção por 200 ms e próxima ação útil. O [modelo geométrico da V0.4](../relatorios/dominio.md) usa erro angular ≤0,22 rad, velocidade relativa ≤0,65 m/s, vantagem >2 cm e invalidação por perda de visão >150 ms. É uma estimativa. Na geometria do Webots atual, os raios somam 14 cm. O limiar legado de 13 cm fica dentro da soma dos raios, e a condução imposta fica a 16 cm. Transferir diretamente esse limiar produziria falsos negativos até com contato externo ideal.
 
 A [RobôCIn 2023, tabela 2](https://ssl.robocup.org/wp-content/uploads/2023/02/2023_ETDP_RoboCIn.pdf#page=6) relata, no ensaio de passes de robôs autônomos, 12/15 acertos no receptor e 7/15 no driblador. A diferença justifica instrumentar a região de contato. Para o CEFET, usar o estado de contato do simulador e impedir reposicionamento artificial durante a avaliação. Ensaiar aproximação lateral, rebote, bola parada, disputa, visão perdida e toque de primeira. O último exige métrica própria, pois um redirecionamento correto pode durar menos de 200 ms.
 
@@ -175,4 +175,4 @@ Reamostrar blocos completos dentro dos estratos, conservar o pareamento, recalcu
 | 5 | Partidas arbitradas e segundo simulador | Confirmar saldo, infrações e custo contra um painel fixo de adversários em cenários reservados |
 | 6 | Modelo aprendido e treino vetorizado | Ganho sobre o planejador congelado, com orçamento e incerteza publicados. Sem ganho, conservar a política anterior |
 
-O [diário da V0.5.1](../versoes/V051.md) distingue o que já foi medido das hipóteses desta agenda.
+O [diário da V0.5.1](../relatorios/validacao_webots.md) distingue o que já foi medido das hipóteses desta agenda.

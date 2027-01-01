@@ -1,6 +1,6 @@
-const {decidir:decidir04}=require('./src/estrategia04')
+const {decidir:decidirPreditivo}=require('./src/estrategia-preditiva')
 const criarControleBola=require('./src/controle-bola')
-const defender04=require('./src/goleiro04')
+const defenderPreditivo=require('./src/goleiro-preditivo')
 const interceptar=require('./src/prever')
 const udp=require('node:dgram'), pb=require('protobufjs')
 const root=pb.loadSync([__dirname+'/protocolos/control.proto',__dirname+'/protocolos/detection.proto'])
@@ -15,10 +15,10 @@ function comando(id,forward=0,left=0,angular=0,kickSpeed=0,dribblerSpeed=0){
 }
 const parada=()=>Array.from({length:6},(_,i)=>comando(i))
 function plano(s,ang,anterior,contexto){
- const usarV04=s.v04===true
+ const usarPreditivo=s.v04===true
  const base=decidir(s,anterior)
  let dominio=null
- if(usarV04&&base.ativo!==undefined&&contexto?.dominio){
+ if(usarPreditivo&&base.ativo!==undefined&&contexto?.dominio){
   const i=base.ativo,p=s.azul[i],b=s.bola
   if(contexto.dono!==i){contexto.dominio.reset();contexto.dono=i}
   const frente=normal(Math.atan2(b[1]-p[1],b[0]-p[0])-ang[i])
@@ -28,9 +28,9 @@ function plano(s,ang,anterior,contexto){
    alinhamento:frente,velocidadeRelativa:Math.hypot(vb[0]-vr[0],vb[1]-vr[1]),
    rivalDistancia:rival,visivel:true})
  }
- const r=usarV04?decidir04(s,anterior,dominio):base
+ const r=usarPreditivo?decidirPreditivo(s,anterior,dominio):base
  if(s.goleiroPreditivo&&s.v&&r.ativo!==undefined){
-  const goleiro=usarV04?defender04:require('./src/goleiro')
+  const goleiro=usarPreditivo?defenderPreditivo:require('./src/goleiro')
   r.alvos[0]=goleiro(s.bola,s.v,r.alvos[0])
  }
  if(r.ativo===undefined)return {r,cmd:parada()}

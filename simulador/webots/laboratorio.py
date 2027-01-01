@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from .fisica06 import COVERAGE, DT, KEEPERS
+from .fisica import COVERAGE, DT, KEEPERS
 from .run import IMAGE, ROOT
 
 COMMAND = """
@@ -20,7 +20,7 @@ for n in $(seq 1 50); do
   if [ -S /tmp/.X11-unix/X99 ]; then break; fi
   sleep .1
 done
-exec webots --batch --stdout --stderr --no-rendering --mode=fast /workspace/simulador/webots/worlds/ssl06.wbt
+exec webots --batch --stdout --stderr --no-rendering --mode=fast /workspace/simulador/webots/worlds/laboratorio.wbt
 """
 
 
@@ -77,10 +77,10 @@ def audit(path: Path, *, create=False):
             raise ValueError("Condições diferentes do protocolo")
         result = summarize_shots(path, extra)
     elif manifest["suite"] == "recepcao":
-        from .recepcao06 import summarize
+        from .recepcao import summarize
         result = summarize(path, manifest)
     else:
-        from .jogo06 import summarize
+        from .jogo import summarize
         result = summarize(path, manifest)
     report = path / "resumo.json"
     if report.exists():
@@ -107,10 +107,10 @@ def execute(suite, official=False):
     if suite in ("fisica", "cobertura"):
         cases = shots(suite == "cobertura")
     elif suite == "recepcao":
-        from .recepcao06 import trials
+        from .recepcao import trials
         cases = trials()
     else:
-        from .jogo06 import matches
+        from .jogo import matches
         cases = matches(suite)
     manifest = dict(suite=suite, official=official, image=image, step=DT, cases=cases)
     (path / "manifesto.json").write_text(json.dumps(manifest, indent=2) + "\n")

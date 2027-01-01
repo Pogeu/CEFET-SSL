@@ -5,11 +5,11 @@ import random
 from pathlib import Path
 import time
 
-from treinamento import mappo, planejador_tatico as old, taticas06 as tactics
+from treinamento import mappo, planejador_tatico as old, taticas as tactics
 from .arbitro import RefereeClient
-from .autoref07 import AutoRef
-from .jogo06 import Game, STEP, TEAMS, sign
-from .fisica06 import unit
+from .autoref import AutoRef
+from .jogo import Game, STEP, TEAMS, sign
+from .fisica import unit
 
 
 def free_formation(team, ball, seed=0):

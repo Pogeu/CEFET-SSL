@@ -2,13 +2,13 @@
 import math
 import unittest
 
-from simulador.webots.fisica06 import boundary
-from treinamento import taticas06 as policy
-from treinamento.avaliar_taticas06 import LAYOUTS, calibration, marking, observations, scene
+from simulador.webots.fisica import boundary
+from treinamento import taticas as policy
+from treinamento.avaliar_taticas import LAYOUTS, calibration, marking, observations, scene
 from treinamento.planejador_tatico import Robot, World, distance
 
 
-class Tactics06Tests(unittest.TestCase):
+class TacticsTests(unittest.TestCase):
     def test_arrival_rejects_unreachable_target(self):
         v = policy.PASS_SPEED
         stop = v * v / (2 * policy.DRAG)

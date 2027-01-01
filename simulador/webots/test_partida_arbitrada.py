@@ -3,8 +3,8 @@ import itertools
 import math
 import unittest
 
-from simulador.webots.autoref07 import AutoRef, Ruling, free_spot
-from simulador.webots.partida07 import attack, free_formation
+from simulador.webots.autoref import AutoRef, Ruling, free_spot
+from simulador.webots.partida_arbitrada import attack, free_formation
 from simulador.webots.temporada import schedule, summarize
 from treinamento.planejador_tatico import Robot, World
 

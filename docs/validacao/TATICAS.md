@@ -21,9 +21,9 @@ Na primeira checagem a antecipação produziu erros abaixo de um milímetro em m
 
 ## Implementação
 
-[Política](../../treinamento/taticas06.py) · [Avaliador](../../treinamento/avaliar_taticas06.py) · [Testes](../../treinamento/test_taticas06.py) · [Resultados](../../execucoes/taticas06-20270101T170452890294Z/resumo.json) · [Tentativas](../../execucoes/taticas06-20270101T170452890294Z/passes.csv) · [Ablações](../../execucoes/taticas06-20270101T170452890294Z/cenarios.csv)
+[Política](../../treinamento/taticas.py) · [Avaliador](../../treinamento/avaliar_taticas.py) · [Testes](../../treinamento/test_taticas.py) · [Resultados](../../execucoes/taticas06-20270101T170452890294Z/resumo.json) · [Tentativas](../../execucoes/taticas06-20270101T170452890294Z/passes.csv) · [Ablações](../../execucoes/taticas06-20270101T170452890294Z/cenarios.csv)
 
-O modelo usa metros e segundos. A bola tem raio 0,0215 m, o robô 0,09 m e a desaceleração de rolamento é 0,6 m/s², compartilhados com [a física local](../../simulador/webots/fisica06.py). Passe a 4,5 m/s e chute a 6,3 m/s. Para a distância d, velocidade inicial v e desaceleração a, a primeira raiz de **d = vt − at²/2** é **t = 2d / (v + √(v² − 2ad))**. Se o discriminante for negativo a bola para antes do alvo.
+O modelo usa metros e segundos. A bola tem raio 0,0215 m, o robô 0,09 m e a desaceleração de rolamento é 0,6 m/s², compartilhados com [a física local](../../simulador/webots/fisica.py). Passe a 4,5 m/s e chute a 6,3 m/s. Para a distância d, velocidade inicial v e desaceleração a, a primeira raiz de **d = vt − at²/2** é **t = 2d / (v + √(v² − 2ad))**. Se o discriminante for negativo a bola para antes do alvo.
 
 - **Recepção.** Iterar até dez vezes **q ← p + u t(q)**, com velocidade limitada a 1,65 m/s. Tolerar até 2 mm de deslocamento entre iterações. Descartar alvo sem convergência, fora do campo ou dentro da área protegida. Sondar o corredor na projeção de cada obstáculo até 0,6 s. Vetar passagem a menos de 13,15 cm do centro previsto e alvo a menos de 23 cm de adversário. É uma aproximação rápida da maior proximidade, sem garantia contínua.
 - **Chute.** Calcular os ângulos que deixam a bola passar entre as traves, considerando sua largura e 2 cm de margem. Intersectar os intervalos no plano do gol e no plano de travessia completa. Isso restringe finalizações rasantes. Subtrair a sombra angular de cada disco previsto, com margem de 12 mm para a projeção. Reavaliar o centro das janelas acima de 0,008 rad. Comparar abertura e tempo de voo. Se não houver janela livre, retirar chute das opções.
@@ -76,8 +76,8 @@ A memória da marca reduziu oscilações e manteve uma troca de dupla no cruzame
 Na raiz com Python 3.12 e os replays versionados, executar
 
 ```bash
-python3 -m unittest treinamento.test_taticas06 -v
-python3 -m treinamento.avaliar_taticas06
+python3 -m unittest treinamento.test_taticas -v
+python3 -m treinamento.avaliar_taticas
 ```
 
-Os 12 testes passaram. O avaliador recalcula os coeficientes, recusa divergência superior à tolerância e gera uma nova pasta `execucoes/taticas06-<UTC>`. Verificar nas próximas versões o risco por adversário, o efeito isolado dos vetos e a sensibilidade da calibração quando o próprio defensor reage ao plano de passe.
+Os 12 testes passaram. O avaliador recalcula os coeficientes, recusa divergência superior à tolerância e gera uma nova pasta `execucoes/taticas-<UTC>`. Verificar nas próximas versões o risco por adversário, o efeito isolado dos vetos e a sensibilidade da calibração quando o próprio defensor reage ao plano de passe.

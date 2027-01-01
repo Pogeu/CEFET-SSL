@@ -7,7 +7,7 @@ const modoResumo=process.argv[2]==='--resumir'
 let fim,inicio,quantidade,anteriores=[],texto
 if(modoResumo){
  const arquivo=process.argv[3]
- if(!arquivo)throw Error('Uso: experimento-grsim-v04.js --resumir arquivo.jsonl')
+ if(!arquivo)throw Error('Uso: experimento-grsim.js --resumir arquivo.jsonl')
  texto=fs.readFileSync(arquivo,'utf8')
  const linhas=texto.split(/\r?\n/).filter(Boolean).map(x=>JSON.parse(x))
  if(!linhas.length)throw Error('O JSONL não contém ensaios')

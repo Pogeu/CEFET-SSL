@@ -10,7 +10,7 @@ O planejador merece uma bateria mais difícil. Mantê-lo como opção experiment
 
 ## 1. Por que refazer a avaliação
 
-A [comparação da V0.5](V05.md) rodava uma política contra si mesma e depois a outra contra si mesma. Cada partida tinha 30 s. O contador de passes avançava no comando. Corrigimos o relatório ao reconstruir o primeiro evento que encerra cada tentativa, conservando os dados históricos.
+A [comparação da V0.5](planejador.md) rodava uma política contra si mesma e depois a outra contra si mesma. Cada partida tinha 30 s. O contador de passes avançava no comando. Corrigimos o relatório ao reconstruir o primeiro evento que encerra cada tentativa, conservando os dados históricos.
 
 | Registro | Chutes → gols | Gols em menos de 350 ms | Mediana até gol | Passes tentados → outro aliado |
 |---|---:|---:|---:|---:|
@@ -127,7 +127,7 @@ Usar a raiz do projeto, Python 3.12 e Node.js 24. Conferir uma bateria já grava
 npm ci --ignore-scripts
 npm test
 npm run verificar
-npm run experimento:v04
+npm run experimento:dominio
 python3 -m unittest discover -s treinamento -p 'test_*.py'
 python3 -m unittest discover -s simulador/webots -p 'test_*.py'
 python3 -m simulador.webots.auditoria execucoes/duelos-20270101T021806577017Z --conferir

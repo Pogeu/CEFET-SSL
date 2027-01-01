@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict')
 const criarControleBola=require('../src/controle-bola')
-const {decidir,preverReceptor,aberturaDeChute,marcarDinamico}=require('../src/estrategia04')
-const goleiro=require('../src/goleiro04')
+const {decidir,preverReceptor,aberturaDeChute,marcarDinamico}=require('../src/estrategia-preditiva')
+const goleiro=require('../src/goleiro-preditivo')
 
 const controle=criarControleBola()
 let estado

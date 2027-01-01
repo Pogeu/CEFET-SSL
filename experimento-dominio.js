@@ -2,7 +2,7 @@ const fs=require('node:fs')
 const path=require('node:path')
 const {performance}=require('node:perf_hooks')
 const criarControleBola=require('./src/controle-bola')
-const {decidir,preverReceptor,aberturaDeChute,distanciaSegmento}=require('./src/estrategia04')
+const {decidir,preverReceptor,aberturaDeChute,distanciaSegmento}=require('./src/estrategia-preditiva')
 
 function cenarios(){
  const saida=[]

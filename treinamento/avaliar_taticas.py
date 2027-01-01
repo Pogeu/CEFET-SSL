@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from simulador.webots.auditoria import launches, summarize
-from treinamento import taticas06 as policy
+from treinamento import taticas as policy
 from treinamento.planejador_tatico import Robot, World, distance
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -209,7 +209,7 @@ def main() -> None:
                   scenarios={layout: summary([r for r in trials if r["layout"] == layout])
                              for layout in LAYOUTS}, marking=marks)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    out = ROOT / "execucoes" / f"taticas06-{stamp}"
+    out = ROOT / "execucoes" / f"taticas-{stamp}"
     out.mkdir(parents=True)
     with (out / "resumo.json").open("x") as stream:
         json.dump(result, stream, ensure_ascii=False, indent=2, allow_nan=False)

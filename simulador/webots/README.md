@@ -1,8 +1,8 @@
 # Simulador RoboCup SSL em Webots
 
-**[V0.7 · Partidas com arbitragem automática](../../docs/versoes/V07.md)**. Na raiz do projeto, execute `python3 -m simulador.webots.visualizar` e abra o HTML gerado no navegador. Para assistir de outro computador pela rede privada use `python3 -m simulador.webots.visualizar --servir "$(tailscale ip -4)"` e abra o endereço impresso. O servidor exibe replays já gravados. Não é necessário instalar Webots ou CUDA na tela de exibição.
+**[V0.7 · Partidas com arbitragem automática](../../docs/relatorios/partidas.md)**. Na raiz do projeto, execute `python3 -m simulador.webots.visualizar` e abra o HTML gerado no navegador. Para assistir de outro computador pela rede privada use `python3 -m simulador.webots.visualizar --servir "$(tailscale ip -4)"` e abra o endereço impresso. O servidor exibe replays já gravados. Não é necessário instalar Webots ou CUDA na tela de exibição.
 
-Para a V0.6, consulte o [laboratório de física e duelos](../../docs/versoes/V06.md). O comando `python3 -m simulador.webots.laboratorio --suite fisica` abre uma bateria em Docker sem interface e salva os replays em uma nova pasta de `execucoes/`. As instruções seguintes tratam do simulador interativo anterior.
+Para a V0.6, consulte o [laboratório de física e duelos](../../docs/relatorios/fisica_e_recepcao.md). O comando `python3 -m simulador.webots.laboratorio --suite fisica` abre uma bateria em Docker sem interface e salva os replays em uma nova pasta de `execucoes/`. As instruções seguintes tratam do simulador interativo anterior.
 
 O Webots passa a ser o simulador principal para o desenvolvimento futuro. O algoritmo e os experimentos ficam em Python; Webots fornece o mundo 3D, colisões e dinâmica da bola. O HTML atual permanece como visualizador compatível enquanto os replays Python/Webots são ligados à página do projeto.
 

@@ -1,5 +1,5 @@
 #VRML_SIM R2027a utf8
-PROTO Robo06 [
+PROTO RoboLaboratorio [
   field SFString name "Jogador"
   field SFVec3f translation 0 0 0.055
   field SFRotation rotation 0 0 1 0

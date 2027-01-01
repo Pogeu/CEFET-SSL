@@ -5,9 +5,9 @@ import json
 import math
 from pathlib import Path
 
-from .fisica06 import DT
-from .jogo06 import against, summarize
-from treinamento.taticas06 import arrival
+from .fisica import DT
+from .jogo import against, summarize
+from treinamento.taticas import arrival
 
 
 def passes(row):

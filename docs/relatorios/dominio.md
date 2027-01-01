@@ -8,11 +8,11 @@ Manter a chegada em menos de 13 cm como referência histórica e investigar o qu
 
 - `src/controle-bola.js` distingue interceptar, alinhar, adquirir, controlar, disputar e perder. Estima controle quando distância ≤ 13 cm, erro frontal ≤ 0,22 rad, velocidade relativa ≤ 0,65 m/s e vantagem de distância sobre o rival > 2 cm persistem por 200 ms. Uma observação repetida com o mesmo instante não conta como evidência nova; perda de visão por mais de 150 ms invalida o estado.
 - `ponte.js` estima velocidade dos robôs por diferenças entre observações de 10 a 150 ms, limitando o valor a 3 m/s. A lógica antiga permanece como padrão. `--v04` ativa a máquina de estados e `--goleiro` habilita o goleiro preditivo.
-- `src/estrategia04.js` prevê o receptor por velocidade constante, com velocidade limitada a 1,6 m/s, velocidade de passe assumida de 2,6 m/s e horizonte de 0,12 a 1,1 s. A finalização escolhe a melhor abertura entre 11 pontos da boca do gol e só tenta o chute quando a abertura estimada é de pelo menos 24 cm.
+- `src/estrategia-preditiva.js` prevê o receptor por velocidade constante, com velocidade limitada a 1,6 m/s, velocidade de passe assumida de 2,6 m/s e horizonte de 0,12 a 1,1 s. A finalização escolhe a melhor abertura entre 11 pontos da boca do gol e só tenta o chute quando a abertura estimada é de pelo menos 24 cm.
 - A marcação escolhe os dois rivais de maior risco estimado e envia defensores disponíveis para posições entre o rival e o gol azul.
-- `src/goleiro04.js` calcula o cruzamento da linha x = −4,32 m em até 1,2 s e limita a posição lateral a ±0,40 m. `src/goleiro.js` da versão 0.3 não foi alterado.
-- `experimento-v04.js` compara as regras em cenários pareados determinísticos e grava `eventos.jsonl`, `metricas.csv`, `resumo.json`, `relatorio.md` e um replay HTML em uma subpasta nova de `execucoes/`.
-- `treino.js --comparar-versoes` mede 0.3 e 0.4, cada uma com previsão ligada e desligada, nas mesmas formações. `experimento-grsim-v04.js` organiza a série em arquivos JSONL, CSV, resumo, relatório e replay pareado; exige o grSim ativo.
+- `src/goleiro-preditivo.js` calcula o cruzamento da linha x = −4,32 m em até 1,2 s e limita a posição lateral a ±0,40 m. `src/goleiro.js` da versão 0.3 não foi alterado.
+- `experimento-dominio.js` compara as regras em cenários pareados determinísticos e grava `eventos.jsonl`, `metricas.csv`, `resumo.json`, `relatorio.md` e um replay HTML em uma subpasta nova de `execucoes/`.
+- `treino.js --comparar-versoes` mede 0.3 e 0.4, cada uma com previsão ligada e desligada, nas mesmas formações. `experimento-grsim.js` organiza a série em arquivos JSONL, CSV, resumo, relatório e replay pareado; exige o grSim ativo.
 
 ## Ambiente e configuração
 
@@ -27,7 +27,7 @@ Manter a chegada em menos de 13 cm como referência histórica e investigar o qu
 
 `npm run verificar` reproduziu os dados fornecidos sem alterar os originais: azul chegou primeiro em 15/30 disputas sem previsão e 28/30 com previsão; houve 52 e 38 entradas em proximidade, respectivamente; nas 15 vitórias comuns, a vantagem média foi 115 ms. Os três recortes também reproduziram os erros médios documentados: 36,6→7,3 cm, 17,0→2,4 cm e 49,9→9,2 cm.
 
-O comando `npm run experimento:v04` avaliou 30 cenários sintéticos, com 15 casos de controle sustentado e 15 sem controle sustentado:
+O comando `npm run experimento:dominio` avaliou 30 cenários sintéticos, com 15 casos de controle sustentado e 15 sem controle sustentado:
 
 | Métrica | Regra 0.3 | Estimador 0.4 |
 |---|---:|---:|
@@ -49,7 +49,7 @@ Um par novo no grSim reproduziu a direção do ganho histórico: sem previsão v
 
 A comparação automatizada executou 18 das 30 formações (72 de 120 condições) antes de a reposição falhar. Entre as 18 pareadas com previsão ligada, azul venceu 16 com 0.3 e 18 com 0.4; o tempo médio foi 1.623 ms e 1.123 ms. Sem previsão, azul venceu 10 e 12, amarelo venceu 3 em ambas, houve 1 empate em ambas e houve 4 contra 2 tempos esgotados. A versão 0.4 registrou 9 entradas em proximidade contra 23 na versão 0.3 quando a previsão estava ligada. Esses resultados são parciais; os ensaios medem chegada a menos de 13 cm, não domínio sustentado.
 
-O conjunto parcial, suas métricas e replay estão em `execucoes/grsim-v04-20261230160123053/`. Para analisar outro JSONL sem simulador: `node experimento-grsim-v04.js --resumir caminho/ensaios-parciais.jsonl`.
+O conjunto parcial, suas métricas e replay estão em `execucoes/grsim-v04-20261230160123053/`. Para analisar outro JSONL sem simulador: `node experimento-grsim.js --resumir caminho/ensaios-parciais.jsonl`.
 
 ## Falhas e correções
 
@@ -72,7 +72,7 @@ A máquina de estados agora zera o tempo provisório quando duas observações f
 
 O teste de regressão usa uma primeira amostra boa em 0 ms, uma lacuna e a retomada em 500 ms. A v0.4.1 não declara posse na retomada e só volta a declarar após 200 ms de amostras contínuas. No experimento sintético pareado de 30 casos, com lacunas de 500 a 900 ms, o comportamento anterior gerou 30/30 falsas posses; a v0.4.1 gerou 0/30 e readquiriu controle em 200 ms nos 30 casos.
 
-Comando: `npm run experimento:v04`. A execução está em `execucoes/v04-20261230190831209/`, com `lacunas.jsonl`, `lacunas.csv`, `eventos.jsonl`, métricas, relatório e replay. Os 30 casos são programados e usam estimativas geométricas; não comprovam contato físico nem substituem um teste de perda e retomada de pacotes no grSim.
+Comando: `npm run experimento:dominio`. A execução está em `execucoes/v04-20261230190831209/`, com `lacunas.jsonl`, `lacunas.csv`, `eventos.jsonl`, métricas, relatório e replay. Os 30 casos são programados e usam estimativas geométricas; não comprovam contato físico nem substituem um teste de perda e retomada de pacotes no grSim.
 
 Próximo passo: repetir lacunas e readquisições no grSim, revisar falsos domínios em toques e disputa e então calibrar a previsão de receptores contra o movimento dos defensores. Manter finalização, goleiro e marcação em avaliações separadas.
 

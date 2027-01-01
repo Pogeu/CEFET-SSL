@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 from itertools import permutations
 
-from simulador.webots.fisica06 import BALL as BALL_RADIUS, DRAG, ROBOT as ROBOT_RADIUS
+from simulador.webots.fisica import BALL as BALL_RADIUS, DRAG, ROBOT as ROBOT_RADIUS
 from treinamento.planejador_tatico import Decision, Point, Robot, World, clamp, distance, distance_to_segment
 
 CONTACT = ROBOT_RADIUS + BALL_RADIUS

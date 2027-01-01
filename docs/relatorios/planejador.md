@@ -65,7 +65,7 @@ Correção da V0.5.1 por auditoria dos eventos. A versão inicial chamou 12 tent
 - 17 testes Python em `treinamento/` e 4 testes Python do Webots passaram; `py_compile` passou.
 - `npm test` passou: 10 verificações, 10 verificações da ponte/previsão, 30 formações de goleiro e regressões V0.4.1.
 - `npm run verificar` reproduziu os dados históricos: 15/30 e 28/30 chegadas azuis; recortes e CSV foram regenerados em pasta exclusiva.
-- `npm run experimento:v04` passou e criou `execucoes/v04-20261231034646989/`; é uma referência de regressão V0.4, não a avaliação V0.5.
+- `npm run experimento:dominio` passou e criou `execucoes/v04-20261231034646989/`; é uma referência de regressão V0.4, não a avaliação V0.5.
 - Ubuntu 24.04.4, x86_64, Ryzen 7 5700G, 16 CPUs lógicas e 15,4 GiB de RAM. A RTX 5060 tem 8.151 MiB; `nvidia-smi` mostrou 0% de uso e 969 MiB ocupados.
 - Em 300 decisões, a resolução restaurada mediu mediana 13,59 ms e p95 13,97 ms. Está abaixo do passo de 16 ms, com pouca margem. A GPU não foi usada: a decisão é pequena, serial e sensível à latência; não há benefício medido de transferência para GPU. Nenhum driver foi alterado.
 

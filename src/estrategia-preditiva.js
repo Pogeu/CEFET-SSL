@@ -1,4 +1,4 @@
-const {decidir:decidir03,livre}=require('./estrategia')
+const {decidir:decidirBase,livre}=require('./estrategia')
 const distancia=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 const limite=(n,a,b)=>Math.min(b,Math.max(a,n))
 const pontoCampo=p=>[limite(p[0],-4.39,4.39),limite(p[1],-2.89,2.89)]
@@ -71,7 +71,7 @@ function marcarDinamico(alvos,azul,amarelo,ativo,bola,velAmarelo=[]){
 }
 
 function decidir(s,anterior,dominio){
- const r=decidir03(s,anterior)
+ const r=decidirBase(s,anterior)
  if(r.ativo===undefined)return r
  r.dominio=dominio||{fase:'interceptar',dominada:false,confianca:0}
  r.marcas=marcarDinamico(r.alvos,s.azul,s.amarelo,r.ativo,s.bola,s.velAmarelo||[])

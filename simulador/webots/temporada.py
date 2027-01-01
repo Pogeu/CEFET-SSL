@@ -7,10 +7,10 @@ import json
 from pathlib import Path
 import subprocess
 
-from .fisica06 import DT, boundary
+from .fisica import DT, boundary
 from .arbitro import controller_container
 from .laboratorio import COMMAND, IMAGE, ROOT
-from .jogo06 import STEP, TEAMS, against
+from .jogo import STEP, TEAMS, against
 
 
 def schedule(seconds):

@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import math
 
-from .fisica06 import BALL, ROBOT, boundary, clamp
+from .fisica import BALL, ROBOT, boundary, clamp
 
 
 @dataclass(frozen=True)

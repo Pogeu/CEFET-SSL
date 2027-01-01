@@ -2,7 +2,7 @@
 import json
 import math
 
-from .fisica06 import DT, BALL, ROBOT, DRAG, Control, dribbler, rolling, unit
+from .fisica import DT, BALL, ROBOT, DRAG, Control, dribbler, rolling, unit
 
 MODES = ("livre", "lento", "amortecido")
 FRONTAL = ("parado", "movel")

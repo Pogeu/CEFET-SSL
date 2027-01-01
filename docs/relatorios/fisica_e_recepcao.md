@@ -1,16 +1,16 @@
 # CEFET SSL V0.6 experimental · da decisão ao contato
 
-1º de janeiro de 2027. Trabalho exclusivamente em simulação, sem alterar a política padrão da V0.5.1. A V0.6 roda pelo [laboratório Webots](../../simulador/webots/laboratorio.py) em um [mundo próprio](../../simulador/webots/worlds/ssl06.wbt). As saídas de cada execução têm uma pasta exclusiva. Não enviamos comandos para robôs físicos, não alteramos drivers e não publicamos no site.
+1º de janeiro de 2027. Trabalho exclusivamente em simulação, sem alterar a política padrão da V0.5.1. A V0.6 roda pelo [laboratório Webots](../../simulador/webots/laboratorio.py) em um [mundo próprio](../../simulador/webots/worlds/laboratorio.wbt). As saídas de cada execução têm uma pasta exclusiva. Não enviamos comandos para robôs físicos, não alteramos drivers e não publicamos no site.
 
 **Decisão de engenharia.** Usar a recepção com frenagem como referência experimental para jogo aberto. Continuar testando a cobertura de trave. Manter a política aprendida na condição de sugestão com veto tático. Os ganhos de saldo no modelo simplificado 3 × 3 ainda não se repetiram com regularidade no Webots 6 × 6. As baterias curtas revelaram pouca finalização.
 
-[Fundamentação e fontes](../validacao/ESTADO_DA_ARTE.md) · [Protocolo de física](../validacao/PROTOCOLO06.md) · [Desenho dos duelos](../validacao/DUELOS06.md) · [Treino e avaliação na GPU](../validacao/MAPPO.md)
+[Fundamentação e fontes](../validacao/ESTADO_DA_ARTE.md) · [Protocolo de física](../validacao/PROTOCOLO_FISICA.md) · [Desenho dos duelos](../validacao/DUELOS.md) · [Treino e avaliação na GPU](../validacao/MAPPO.md)
 
 ## 1. Física, contato e goleiro
 
 O controlador antigo mantinha a bola a 16 cm do robô, reposicionava no chute, inferia posse pela proximidade e congelava a defesa após o chute. No [Supervisor V0.6](../../simulador/webots/controllers/laboratorio/laboratorio.py) a bola só muda de posição por reposição na preparação do lance ou reinício. O motor do Webots resolve impactos com o piso, corpos e postes. Usamos passo de 8 ms, bola de 43 mm, robô cilíndrico de 180 mm e abertura de 1 m. A regra de gol interpola a primeira passagem da bola inteira pela linha, considerando largura no plano do campo. Não testamos chutes aéreos. Ver [regulamento SSL](https://robocup-ssl.github.io/ssl-rules/sslrules.html).
 
-O [modelo de movimento](../../simulador/webots/fisica06.py) aplica desaceleração horizontal constante de 0,6 m/s², limitada para evitar inversão. Na [rolagem livre](../../execucoes/v06-fisica-20270101T170317259855Z/rolagem.json), com 1, 3 e 6,3 m/s, a distância observada aos 0,8 s excedeu a solução contínua em 1,92 mm nos três casos. É o erro esperado ao integrar com a velocidade do início de cada passo, a × tempo × passo / 2. Isso verifica a implementação. O atrito real de um carpete continua por medir.
+O [modelo de movimento](../../simulador/webots/fisica.py) aplica desaceleração horizontal constante de 0,6 m/s², limitada para evitar inversão. Na [rolagem livre](../../execucoes/v06-fisica-20270101T170317259855Z/rolagem.json), com 1, 3 e 6,3 m/s, a distância observada aos 0,8 s excedeu a solução contínua em 1,92 mm nos três casos. É o erro esperado ao integrar com a velocidade do início de cada passo, a × tempo × passo / 2. Isso verifica a implementação. O atrito real de um carpete continua por medir.
 
 Na primeira bateria, os desvios visíveis não geraram contatos na telemetria. O ID consultado não identificava o outro corpo como esperávamos. A correção cruza pontos globais dos dois sólidos acima do piso e no mesmo passo. A primeira tentativa falha ficou preservada localmente em `execucoes/v06-fisica-20270101T170241239882Z`. A bateria corrigida tem 40 lançamentos por estratégia, dos quais 28 entram sem goleiro. Só contamos como defesa quando houve toque do goleiro e a bola saiu ou permaneceu em campo após o período de observação. Não somamos chutes errados ou bloqueados pela trave no controle.
 
@@ -26,7 +26,7 @@ Na primeira bateria, os desvios visíveis não geraram contatos na telemetria. O
 
 ## 2. Domínio e passes
 
-A chegada a 13 cm continua registrada. Para o evento de posse a [máquina de estados](../../simulador/webots/fisica06.py) exige toque frontal, geometria compatível, velocidade relativa até 0,65 m/s e 200 ms de evidência. Uma disputa ou perda de visibilidade invalida a evidência. O driblador usa um servo de velocidade em torno da face, sem teletransportar a bola. É uma aproximação de atuação, sem torque, deformação, rodas ou simulação completa do hardware. O teste de perda visual é unitário. No Webots os jogadores recebem estado do Supervisor sem ruído.
+A chegada a 13 cm continua registrada. Para o evento de posse a [máquina de estados](../../simulador/webots/fisica.py) exige toque frontal, geometria compatível, velocidade relativa até 0,65 m/s e 200 ms de evidência. Uma disputa ou perda de visibilidade invalida a evidência. O driblador usa um servo de velocidade em torno da face, sem teletransportar a bola. É uma aproximação de atuação, sem torque, deformação, rodas ou simulação completa do hardware. O teste de perda visual é unitário. No Webots os jogadores recebem estado do Supervisor sem ruído.
 
 Nos [48 ensaios específicos](../../execucoes/v06-recepcao-20270101T221312472641Z/resumo.json), a bola livre teve 8/8 contatos frontais e 0/8 retenções. Com o servo condicionado à baixa velocidade ou com amortecimento imediato após toque, houve 8/8 retenções por modo e nenhuma aquisição em oito negativos por modo. Os cenários simples não distinguiram os servos. As disputas em movimento revelaram um limite do controle.
 
@@ -39,19 +39,19 @@ A primeira bateria de centro produziu só um passe em 36 episódios. No [jogo ab
 | [Formações reservadas anteriores](../../execucoes/v06-reserva-20270101T221719614498Z/resumo.json) | 8 × 16 s | 0/26 | 0 | 12 | 0 | 0 |
 | [Formações reservadas com frenagem](../../execucoes/v06-reserva-freio-20270101T221738714375Z/resumo.json) | 8 × 16 s | 19/25 | 19 | 3 | 8 | 1 |
 
-Domínio é a primeira posse sustentada depois do passe e antes de encerramento ou novo lançamento. Rápido significa até o tempo de voo previsto mais 0,5 s. Para a análise temporal usamos o quadro anterior ou coincidente com o lançamento a cada 80 ms em todos os braços. Uma recepção tardia pode incluir rebote. O [analisador](../../simulador/webots/analise06.py) separa rival, outro aliado, recuperação do próprio passador e falta de desfecho.
+Domínio é a primeira posse sustentada depois do passe e antes de encerramento ou novo lançamento. Rápido significa até o tempo de voo previsto mais 0,5 s. Para a análise temporal usamos o quadro anterior ou coincidente com o lançamento a cada 80 ms em todos os braços. Uma recepção tardia pode incluir rebote. O [analisador](../../simulador/webots/analise_duelos.py) separa rival, outro aliado, recuperação do próprio passador e falta de desfecho.
 
 As formações reservadas mudam deslocamentos, posições de apoio e adversários, mantêm as mesmas duas políticas e alternam a saída e a cor. Os dois times recebem a mesma intervenção. As posses dentro de um episódio são dependentes. O total de passes varia porque as trajetórias passam a divergir. A comparação não identifica o efeito individual de cada modificação do recebedor.
 
 ## 3. Finalização, marcação e aprendizado
 
-No [experimento tático](../validacao/TATICAS06.md), previsão de passe reduziu o erro médio de alvo de 182,77 para 101,25 mm. Dez de 72 passes forçados foram bloqueados. O seletor só aceitou oito desses 72 lances, nenhum bloqueado. Para o chute, a mira angular teve 2 bloqueios em 72 casos contra 20 ao centro. Na sequência de cruzamento, o custo de troca reduziu as mudanças individuais de marca de 10 para 2, aumentando a distância média à marca de 0,576 para 0,580 m. São exercícios cinemáticos. A calibração de recepção foi feita com posse da V0.5.1 e precisa ser refeita com os novos rótulos de domínio.
+No [experimento tático](../validacao/TATICAS.md), previsão de passe reduziu o erro médio de alvo de 182,77 para 101,25 mm. Dez de 72 passes forçados foram bloqueados. O seletor só aceitou oito desses 72 lances, nenhum bloqueado. Para o chute, a mira angular teve 2 bloqueios em 72 casos contra 20 ao centro. Na sequência de cruzamento, o custo de troca reduziu as mudanças individuais de marca de 10 para 2, aumentando a distância média à marca de 0,576 para 0,580 m. São exercícios cinemáticos. A calibração de recepção foi feita com posse da V0.5.1 e precisa ser refeita com os novos rótulos de domínio.
 
 Na RTX 5060 foram seis treinos de MAPPO, duas recompensas e três sementes por recompensa, 78.643.200 passos no total. A [análise detalhada](../validacao/MAPPO.md) apresenta parâmetros, comparação de CPU e GPU, resultados adversos, arquivos de pesos, comandos e matriz de adversários. Os 24 replays amostrais permitiram conferir 272 decisões do portador em Python sem PyTorch. Depois repetimos os três painéis em CUDA e conferimos as saídas byte a byte.
 
 ### Transferência ao controlador 6 × 6
 
-O [controlador](../../simulador/webots/jogo06.py) aceita sugestões de um ator congelado da semente 601. O bônus só influencia escolhas viáveis. A V0.5 deste contraste usa o seletor e atribuição anteriores dentro da mesma física e das mesmas restrições de execução dos demais. Não comparar diretamente os números com V0.5.1. A primeira equipe de cada par é a candidata.
+O [controlador](../../simulador/webots/jogo.py) aceita sugestões de um ator congelado da semente 601. O bônus só influencia escolhas viáveis. A V0.5 deste contraste usa o seletor e atribuição anteriores dentro da mesma física e das mesmas restrições de execução dos demais. Não comparar diretamente os números com V0.5.1. A primeira equipe de cada par é a candidata.
 
 | Contraste | [Centro](../../execucoes/v06-duelos-20270101T221045822781Z/resumo.json) | [Aberto](../../execucoes/v06-transicao-20270101T221339253733Z/resumo.json) | [Aberto com frenagem](../../execucoes/v06-aproximacao-20270101T221552387030Z/resumo.json) |
 |---|---:|---:|---:|
@@ -71,14 +71,14 @@ O Supervisor indica os gols. A bateria de desempenho usa reinícios locais e o t
 
 ## 5. Reprodução e próximos testes
 
-Na raiz do projeto, Python 3.12, Node 24 e Docker com a imagem `cyberbotics/webots:R2027a-ubuntu26.04`. Os manifestos registram o ID da imagem. As instruções de instalação do PyTorch em ambiente isolado estão na [V0.5.1](V051.md). Conferir resultados salvos não exige simular novamente.
+Na raiz do projeto, Python 3.12, Node 24 e Docker com a imagem `cyberbotics/webots:R2027a-ubuntu26.04`. Os manifestos registram o ID da imagem. As instruções de instalação do PyTorch em ambiente isolado estão na [V0.5.1](validacao_webots.md). Conferir resultados salvos não exige simular novamente.
 
 ```bash
 .venv/bin/python -m unittest discover -s treinamento
 python3 -m unittest discover -s simulador/webots
 python3 -m treinamento.mappo.conferir
 python3 -m simulador.webots.laboratorio --conferir execucoes/v06-cobertura-20270101T170521181723Z
-python3 -m simulador.webots.analise06 execucoes/v06-duelos-20270101T221045822781Z execucoes/v06-transicao-20270101T221339253733Z execucoes/v06-aproximacao-20270101T221552387030Z execucoes/v06-reserva-20270101T221719614498Z execucoes/v06-reserva-freio-20270101T221738714375Z
+python3 -m simulador.webots.analise_duelos execucoes/v06-duelos-20270101T221045822781Z execucoes/v06-transicao-20270101T221339253733Z execucoes/v06-aproximacao-20270101T221552387030Z execucoes/v06-reserva-20270101T221719614498Z execucoes/v06-reserva-freio-20270101T221738714375Z
 npm test
 npm run verificar
 ```

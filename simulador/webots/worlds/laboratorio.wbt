@@ -1,5 +1,5 @@
 #VRML_SIM R2027a utf8
-EXTERNPROTO "../protos/Robo06.proto"
+EXTERNPROTO "../protos/RoboLaboratorio.proto"
 WorldInfo {
   coordinateSystem "ENU"
   basicTimeStep 8
@@ -106,18 +106,18 @@ DEF BOLA Solid {
   boundingObject Sphere { radius 0.0215 }
   physics Physics { density -1 mass 0.046 }
 }
-DEF BLUE_0 Robo06 { name "BLUE 0" translation -3 -2.5 0.055 }
-DEF BLUE_1 Robo06 { name "BLUE 1" translation -3 -1.5 0.055 }
-DEF BLUE_2 Robo06 { name "BLUE 2" translation -3 -0.5 0.055 }
-DEF BLUE_3 Robo06 { name "BLUE 3" translation -3 0.5 0.055 }
-DEF BLUE_4 Robo06 { name "BLUE 4" translation -3 1.5 0.055 }
-DEF BLUE_5 Robo06 { name "BLUE 5" translation -3 2.5 0.055 }
-DEF YELLOW_0 Robo06 { name "YELLOW 0" translation 3 -2.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
-DEF YELLOW_1 Robo06 { name "YELLOW 1" translation 3 -1.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
-DEF YELLOW_2 Robo06 { name "YELLOW 2" translation 3 -0.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
-DEF YELLOW_3 Robo06 { name "YELLOW 3" translation 3 0.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
-DEF YELLOW_4 Robo06 { name "YELLOW 4" translation 3 1.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
-DEF YELLOW_5 Robo06 { name "YELLOW 5" translation 3 2.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
+DEF BLUE_0 RoboLaboratorio { name "BLUE 0" translation -3 -2.5 0.055 }
+DEF BLUE_1 RoboLaboratorio { name "BLUE 1" translation -3 -1.5 0.055 }
+DEF BLUE_2 RoboLaboratorio { name "BLUE 2" translation -3 -0.5 0.055 }
+DEF BLUE_3 RoboLaboratorio { name "BLUE 3" translation -3 0.5 0.055 }
+DEF BLUE_4 RoboLaboratorio { name "BLUE 4" translation -3 1.5 0.055 }
+DEF BLUE_5 RoboLaboratorio { name "BLUE 5" translation -3 2.5 0.055 }
+DEF YELLOW_0 RoboLaboratorio { name "YELLOW 0" translation 3 -2.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
+DEF YELLOW_1 RoboLaboratorio { name "YELLOW 1" translation 3 -1.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
+DEF YELLOW_2 RoboLaboratorio { name "YELLOW 2" translation 3 -0.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
+DEF YELLOW_3 RoboLaboratorio { name "YELLOW 3" translation 3 0.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
+DEF YELLOW_4 RoboLaboratorio { name "YELLOW 4" translation 3 1.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
+DEF YELLOW_5 RoboLaboratorio { name "YELLOW 5" translation 3 2.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
 Robot {
   name "Laboratório SSL"
   translation 0 0 20

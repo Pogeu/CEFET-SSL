@@ -1,6 +1,6 @@
 # CEFET SSL V0.7 experimental · gols e arbitragem automática
 
-1º de janeiro de 2027. A [rodada planejada](../validacao/PROTOCOLO07.md) teve 16 gols em 12 minutos ativos no Webots. A partida adicional de exibição terminou 2 a 2. O ganho apareceu principalmente nas reposições. A política continua experimental, sem mudar o controle manual ou publicar no site.
+1º de janeiro de 2027. A [rodada planejada](../validacao/PROTOCOLO_ATAQUE.md) teve 16 gols em 12 minutos ativos no Webots. A partida adicional de exibição terminou 2 a 2. O ganho apareceu principalmente nas reposições. A política continua experimental, sem mudar o controle manual ou publicar no site.
 
 ## Assistir
 
@@ -18,7 +18,7 @@ O [servidor](../../simulador/webots/visualizar.py) escuta por padrão na porta 8
 
 ## Confronto físico simulado
 
-A hipótese era que mirar os cantos livres, distribuir apoios e soltar a bola antes da infração aumentaria as finalizações. O [controlador](../../simulador/webots/partida07.py) mantém campo, bola, velocidades de chute de 6,3 m/s e passe de 4,5 m/s, frenagem na recepção e goleiro de cobertura da [V0.6](V06.md). O ator de cada versão sugere avançar, passar ou chutar. O planejador pode vetar a sugestão. Para a V0.7 ele compara o centro da janela livre com dois alvos a 42 cm do centro da meta. Estima a distância lateral exigida do goleiro pela projeção da trajetória no plano a 15 cm da linha e pela velocidade atual do goleiro durante o voo. Rejeita alvos bloqueados ou rasantes à trave. Em posição aberta pela lateral, considera o passe para um companheiro próximo da meta. Após 48 cm de condução, procura passe ou chute antes de seguir avançando.
+A hipótese era que mirar os cantos livres, distribuir apoios e soltar a bola antes da infração aumentaria as finalizações. O [controlador](../../simulador/webots/partida_arbitrada.py) mantém campo, bola, velocidades de chute de 6,3 m/s e passe de 4,5 m/s, frenagem na recepção e goleiro de cobertura da [V0.6](fisica_e_recepcao.md). O ator de cada versão sugere avançar, passar ou chutar. O planejador pode vetar a sugestão. Para a V0.7 ele compara o centro da janela livre com dois alvos a 42 cm do centro da meta. Estima a distância lateral exigida do goleiro pela projeção da trajetória no plano a 15 cm da linha e pela velocidade atual do goleiro durante o voo. Rejeita alvos bloqueados ou rasantes à trave. Em posição aberta pela lateral, considera o passe para um companheiro próximo da meta. Após 48 cm de condução, procura passe ou chute antes de seguir avançando.
 
 | Jogo e dados | Azul | Amarelo | Saída | Placar azul × amarelo |
 |---|---|---|---|---|
@@ -42,11 +42,11 @@ Os jogos 1 a 6 usam a semente 707 e 120 s ativos cada. A orientação do cobrado
 | Perdas detectadas pelo controlador | 33 | 38 |
 | Infrações marcadas | 8 | 42 |
 
-O [comparador](../../simulador/webots/analise07.py) identifica a última reposição antes de cada gol. Oito gols da V0.7 vieram após drible longo do rival, dois após escanteio e um após lateral. O único gol da V0.6 veio após saída de centro. A V0.7 ganhou os quatro jogos, mas a amostra compartilha uma semente e o adversário cede muitas cobranças. Não há evidência suficiente de superioridade em jogo aberto. O contraste reúne treino, tática e posicionamento. Perda é a transição que o controlador registra ao perder domínio, excluindo chutes e passes deliberados.
+O [comparador](../../simulador/webots/analise_rodada.py) identifica a última reposição antes de cada gol. Oito gols da V0.7 vieram após drible longo do rival, dois após escanteio e um após lateral. O único gol da V0.6 veio após saída de centro. A V0.7 ganhou os quatro jogos, mas a amostra compartilha uma semente e o adversário cede muitas cobranças. Não há evidência suficiente de superioridade em jogo aberto. O contraste reúne treino, tática e posicionamento. Perda é a transição que o controlador registra ao perder domínio, excluindo chutes e passes deliberados.
 
 ## Arbitragem e falhas encontradas
 
-O [árbitro local](../../simulador/webots/autoref07.py) usa posições e contatos do Webots. O [SSL Game Controller](../../simulador/webots/arbitro.py) em modo CI recebe o rastreamento e os pedidos de comando, confirma interrupções, placar e reinícios. A decisão de infração é local. Cada jogo tem contêineres isolados e relógio ativo próprio. A auditoria verifica os comandos em ordem, a cor da reposição, o cruzamento completo nos gols, as quantidades de ciclos e quadros, o placar final e HALT.
+O [árbitro local](../../simulador/webots/autoref.py) usa posições e contatos do Webots. O [SSL Game Controller](../../simulador/webots/arbitro.py) em modo CI recebe o rastreamento e os pedidos de comando, confirma interrupções, placar e reinícios. A decisão de infração é local. Cada jogo tem contêineres isolados e relógio ativo próprio. A auditoria verifica os comandos em ordem, a cor da reposição, o cruzamento completo nos gols, as quantidades de ciclos e quadros, o placar final e HALT.
 
 A referência é o [regulamento da SSL](https://robocup-ssl.github.io/ssl-rules/sslrules.html), especialmente as regras de bola fora, reinícios, toque duplo e condução acima de 1 m. O ensaio simplifica o regulamento. A separação exige 25 mm além do contato, os contatos simultâneos são ambíguos, os jogadores são reposicionados nas interrupções e o Supervisor usa tiro direto nas reposições fora do centro. A parada por 5 s sem deslocamento superior a 5 cm é uma convenção do laboratório. Faltam detecção de colisões faltosas, invasão de área, cartões, impedimentos à reposição e fases oficiais. Não é uma partida oficial.
 
@@ -57,7 +57,7 @@ A referência é o [regulamento da SSL](https://robocup-ssl.github.io/ssl-rules/
 
 ## Treinamento em GPU
 
-O [treino](../../treinamento/mappo/continuar07.py) partiu dos atores progressivos 601, 602 e 603 da [etapa anterior](../validacao/MAPPO.md), com críticos e otimizadores novos. O lote anterior mediu 4,86× de ganho na GPU sobre oito threads da CPU. Desta vez, cada ator fez 200 atualizações de 4.096 ambientes por 20 decisões, 142 contra cópias anteriores, 33 contra a referência e 25 contra bloco baixo. Peso do gol de 1 para 1,5 e bônus de progressão de 0,20 para 0,10. Sem prêmio por tentativa. Foram **49.152.000 passos** em 59,20 s acumulados nas atualizações, aproximadamente 830 mil passos/s na RTX 5060, com PyTorch 2.11 e CUDA 12.8. Esse tempo exclui preparação, avaliação e gravação.
+O [treino](../../treinamento/mappo/continuar_ataque.py) partiu dos atores progressivos 601, 602 e 603 da [etapa anterior](../validacao/MAPPO.md), com críticos e otimizadores novos. O lote anterior mediu 4,86× de ganho na GPU sobre oito threads da CPU. Desta vez, cada ator fez 200 atualizações de 4.096 ambientes por 20 decisões, 142 contra cópias anteriores, 33 contra a referência e 25 contra bloco baixo. Peso do gol de 1 para 1,5 e bônus de progressão de 0,20 para 0,10. Sem prêmio por tentativa. Foram **49.152.000 passos** em 59,20 s acumulados nas atualizações, aproximadamente 830 mil passos/s na RTX 5060, com PyTorch 2.11 e CUDA 12.8. Esse tempo exclui preparação, avaliação e gravação.
 
 O [painel](../../execucoes/mappo07-20270101T222759976605Z/avaliacao.json) usa o ambiente reduzido 3 × 3, duas formações reservadas, os dois lados, bloco baixo conhecido e adversário misto fora do treino. Há 8.192 episódios por semente e versão. Reavaliamos os atores congelados na GPU e conferimos as métricas e as [16 amostras](../../execucoes/mappo07-20270101T222759976605Z/amostras.json).
 
@@ -76,8 +76,8 @@ Use a raiz do checkout. Para simular, use Docker com as imagens indicadas em `si
 
 ```bash
 python3 -m simulador.webots.temporada --conferir execucoes/v07-rodada-* execucoes/v07-exibicao-*
-python3 -m simulador.webots.analise07 execucoes/v07-rodada-*
-.venv/bin/python -m treinamento.mappo.continuar07 --conferir execucoes/mappo07-20270101T222759976605Z
+python3 -m simulador.webots.analise_rodada execucoes/v07-rodada-*
+.venv/bin/python -m treinamento.mappo.continuar_ataque --conferir execucoes/mappo07-20270101T222759976605Z
 python3 -m unittest discover -s simulador/webots
 .venv/bin/python -m unittest discover -s treinamento
 npm test
@@ -86,7 +86,7 @@ npm run verificar
 # Novos experimentos em diretórios próprios
 python3 -m simulador.webots.temporada --rodada --segundos 120
 python3 -m simulador.webots.temporada --exibicao --segundos 300
-.venv/bin/python -m treinamento.mappo.continuar07
+.venv/bin/python -m treinamento.mappo.continuar_ataque
 ```
 
 Se houver mais de uma rodada, passe ao comparador os seis diretórios de uma única rodada. O novo treino salva os atores sem instalar automaticamente pesos na simulação. As verificações passaram em 42 testes do simulador e 39 do treinamento, além da suíte Node e da reprodução dos recortes e CSVs anteriores. No navegador conferimos troca de partida, salto ao próximo gol, pausa, velocidade 4×, tela cheia e placar.

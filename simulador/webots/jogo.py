@@ -7,9 +7,9 @@ import math
 from pathlib import Path
 import time
 
-from simulador.webots.fisica06 import Control, DEPTH, DT, boundary, clamp, dribbler, guard, rolling
+from simulador.webots.fisica import Control, DEPTH, DT, boundary, clamp, dribbler, guard, rolling
 from treinamento import planejador_tatico as old
-from treinamento import taticas06 as tactics
+from treinamento import taticas as tactics
 from treinamento.mappo import hint, hint_progressive
 
 TEAMS = ("blue", "yellow")

@@ -10,7 +10,7 @@ import traceback
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 from controller import Supervisor
-from simulador.webots.fisica06 import (
+from simulador.webots.fisica import (
     BALL, COVERAGE, DEPTH, DRAG, DT, KEEPERS, Control, boundary, guard, rolling, unit,
 )
 
@@ -135,13 +135,13 @@ def main():
                     for mode in modes:
                         print(json.dumps(launch(pitch, case, mode), separators=(",", ":")), file=out, flush=True)
         elif manifest["suite"] == "longa":
-            from simulador.webots.partida07 import run
+            from simulador.webots.partida_arbitrada import run
             run(pitch, manifest, path)
         elif manifest["suite"] == "recepcao":
-            from simulador.webots.recepcao06 import run
+            from simulador.webots.recepcao import run
             run(pitch, manifest, path)
         else:
-            from simulador.webots.jogo06 import run
+            from simulador.webots.jogo import run
             run(pitch, manifest, path)
         (path / "concluido").touch()
     except Exception:

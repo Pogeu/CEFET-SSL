@@ -50,7 +50,7 @@ Houve melhora de saldo nas duas estratégias adversárias do segundo painel, nas
 
 ## Reprodução
 
-Usar a [.venv de PyTorch do projeto](../versoes/V051.md). O manifesto original foi salvo antes da inclusão da opção de bônus. O código atual usa zero por padrão. Executar a partir da raiz. Os comandos de treino criam diretórios novos. Para avaliar novos pesos, substituir a pasta e omitir `--conferir`.
+Usar a [.venv de PyTorch do projeto](../relatorios/validacao_webots.md). O manifesto original foi salvo antes da inclusão da opção de bônus. O código atual usa zero por padrão. Executar a partir da raiz. Os comandos de treino criam diretórios novos. Para avaliar novos pesos, substituir a pasta e omitir `--conferir`.
 
 ```bash
 .venv/bin/python -m treinamento.mappo.treinar --medir

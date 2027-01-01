@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from simulador.webots.fisica06 import (
+from simulador.webots.fisica import (
     BALL, Control, DT, crossing, rolling, keeper_velocity, boundary,
 )
 

@@ -328,7 +328,7 @@ def run(output: Path | None = None) -> Path:
         "",
         "Arquivos: `metricas.json`, `decisoes.csv` e `replay.jsonl`.",
     ]
-    (output / "RELATORIO.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+    (output / "visao.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     print(json.dumps({"output": str(output), **metrics}, ensure_ascii=False, indent=2))
     return output
 
