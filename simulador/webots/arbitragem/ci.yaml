@@ -1,0 +1,4 @@
+# O cliente só recebe CiOutput pelo TCP interno à simulação.
+network:
+  publish-address: ""
+  bc-publish-address: ""

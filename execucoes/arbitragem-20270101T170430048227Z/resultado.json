@@ -1,0 +1,183 @@
+{
+  "gc": "robocupssl/ssl-game-controller@sha256:18c6b1b47fe994bdd80dd1f3b24e654a557974e46567b64d972ca40e8e8f13e2",
+  "client_image": "cyberbotics/webots:R2027a-ubuntu26.04",
+  "replay": "execucoes/duelos-20270101T021806577017Z/ativo-+0.0-blue-blue/replay.json",
+  "frames_per_side": 142,
+  "calls": 422,
+  "simulated_ms": 33824,
+  "response_p95_us": 557.05,
+  "goal_delay_ms": [
+    1008,
+    1008
+  ],
+  "transitions": [
+    {
+      "ms": 16,
+      "request": "HALT",
+      "reply": "HALT",
+      "counter": 1,
+      "score": [
+        0,
+        0
+      ],
+      "restart": null,
+      "playing": false
+    },
+    {
+      "ms": 32,
+      "request": "STOP",
+      "reply": "STOP",
+      "counter": 2,
+      "score": [
+        0,
+        0
+      ],
+      "restart": null,
+      "playing": false
+    },
+    {
+      "ms": 48,
+      "request": "PREPARE_KICKOFF_BLUE",
+      "reply": "PREPARE_KICKOFF_BLUE",
+      "counter": 3,
+      "score": [
+        0,
+        0
+      ],
+      "restart": "blue",
+      "playing": false
+    },
+    {
+      "ms": 64,
+      "request": "NORMAL_START",
+      "reply": "NORMAL_START",
+      "counter": 4,
+      "score": [
+        0,
+        0
+      ],
+      "restart": "blue",
+      "playing": true
+    },
+    {
+      "ms": 15888,
+      "request": "GOAL_BLUE",
+      "reply": "NORMAL_START",
+      "counter": 4,
+      "score": [
+        0,
+        0
+      ],
+      "restart": "blue",
+      "playing": true
+    },
+    {
+      "ms": 16896,
+      "request": null,
+      "reply": "STOP",
+      "counter": 6,
+      "score": [
+        1,
+        0
+      ],
+      "restart": null,
+      "playing": false
+    },
+    {
+      "ms": 16912,
+      "request": "PREPARE_KICKOFF_YELLOW",
+      "reply": "PREPARE_KICKOFF_YELLOW",
+      "counter": 7,
+      "score": [
+        1,
+        0
+      ],
+      "restart": "yellow",
+      "playing": false
+    },
+    {
+      "ms": 16928,
+      "request": "NORMAL_START",
+      "reply": "NORMAL_START",
+      "counter": 8,
+      "score": [
+        1,
+        0
+      ],
+      "restart": "yellow",
+      "playing": true
+    },
+    {
+      "ms": 32752,
+      "request": "GOAL_YELLOW",
+      "reply": "NORMAL_START",
+      "counter": 8,
+      "score": [
+        1,
+        0
+      ],
+      "restart": "yellow",
+      "playing": true
+    },
+    {
+      "ms": 33760,
+      "request": null,
+      "reply": "STOP",
+      "counter": 10,
+      "score": [
+        1,
+        1
+      ],
+      "restart": null,
+      "playing": false
+    },
+    {
+      "ms": 33776,
+      "request": "DIRECT_FREE_YELLOW",
+      "reply": "DIRECT_FREE_YELLOW",
+      "counter": 11,
+      "score": [
+        1,
+        1
+      ],
+      "restart": "yellow",
+      "playing": true
+    },
+    {
+      "ms": 33792,
+      "request": "STOP",
+      "reply": "STOP",
+      "counter": 12,
+      "score": [
+        1,
+        1
+      ],
+      "restart": null,
+      "playing": false
+    },
+    {
+      "ms": 33808,
+      "request": "FORCE_START",
+      "reply": "FORCE_START",
+      "counter": 13,
+      "score": [
+        1,
+        1
+      ],
+      "restart": null,
+      "playing": true
+    },
+    {
+      "ms": 33824,
+      "request": "HALT",
+      "reply": "HALT",
+      "counter": 14,
+      "score": [
+        1,
+        1
+      ],
+      "restart": null,
+      "playing": false
+    }
+  ]
+}
