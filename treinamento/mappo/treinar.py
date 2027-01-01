@@ -51,7 +51,7 @@ def sample(logits: torch.Tensor) -> torch.Tensor:
 
 
 @torch.no_grad()
-def rollout(actor, critic, opponent, n, device, seed, progress_bonus):
+def rollout(actor, critic, opponent, n, device, seed, progress_bonus, style=TRAIN, goal_weight=1.):
     env = Arena(n, device, seed, progress_bonus=progress_bonus)
     local_list, global_list, actions, logp, rewards, scores = [], [], [], [], [], []
     for _ in range(HORIZON):
@@ -59,7 +59,7 @@ def rollout(actor, critic, opponent, n, device, seed, progress_bonus):
         local = obs[:, 0]
         logits = actor(local)
         act = sample(logits)
-        other = sample(opponent(obs[:, 1])) if opponent is not None else env.scripted(obs[:, 1])
+        other = sample(opponent(obs[:, 1])) if opponent is not None else env.scripted(obs[:, 1], style)
         side = 1 - 2 * (env.owner // 3)
         reward, events = env.step(torch.stack((act, other), dim=1))
         scores.append(events[:, 4] * side)
@@ -67,7 +67,7 @@ def rollout(actor, critic, opponent, n, device, seed, progress_bonus):
         global_list.append(state)
         actions.append(act)
         logp.append(logits.log_softmax(-1).gather(-1, act.unsqueeze(-1)).squeeze(-1))
-        rewards.append(reward)
+        rewards.append(reward + (goal_weight - 1.) * scores[-1])
     states = torch.stack(global_list)
     values = critic(states).squeeze(-1)
     # O fim do horizonte é terminal na definição do jogo de 20 decisões.
@@ -114,10 +114,11 @@ def sync(device: str) -> None:
         torch.cuda.synchronize()
 
 
-def train(seed: int, device: str, n: int, updates: int, progress_bonus: float = 0.) -> tuple[nn.Module, list[dict]]:
+def train(seed: int, device: str, n: int, updates: int, progress_bonus: float = 0.,
+          *, initial=None, goal_weight=1.) -> tuple[nn.Module, list[dict]]:
     torch.manual_seed(seed)
     choose = random.Random(seed)
-    actor = network(INPUTS, len(ACTIONS)).to(device)
+    actor = network(INPUTS, len(ACTIONS)).to(device) if initial is None else initial.train().requires_grad_(True)
     critic = network(19, 1).to(device)
     optimizer = torch.optim.Adam([*actor.parameters(), *critic.parameters()], lr=LR)
     archive = {}
@@ -127,17 +128,18 @@ def train(seed: int, device: str, n: int, updates: int, progress_bonus: float = 
             archive[update - 1] = copy.deepcopy(actor).eval().requires_grad_(False)
         # Currículo inicial só contra referência. Depois mistura com o próprio histórico.
         generation = choose.choice(list(archive)) if archive and update % 4 else None
+        style = "bloco" if initial is not None and update % 8 == 0 else TRAIN
         sync(device)
         start = perf_counter()
         batch, metrics = rollout(actor, critic, archive.get(generation), n, device,
-                                 seed * 10000 + update, progress_bonus)
+                                 seed * 10000 + update, progress_bonus, style, goal_weight)
         losses = optimize(actor, critic, optimizer, batch)
         sync(device)
         elapsed = perf_counter() - start
         saldo, reward, policy_loss, value_loss, entropy = torch.cat([metrics, losses]).tolist()
         if not all(map(math.isfinite, [saldo, reward, policy_loss, value_loss, entropy])):
             raise ArithmeticError("Treino MAPPO com valores não finitos")
-        history.append(dict(update=update, scenario=TRAIN if not generation else f"snapshot-{generation}",
+        history.append(dict(update=update, scenario=style if not generation else f"snapshot-{generation}",
                             seconds=elapsed, goal_diff=saldo, reward=reward, policy_loss=policy_loss,
                             value_loss=value_loss, entropy=entropy))
         if update % 20 == 0:
