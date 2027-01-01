@@ -1,0 +1,46 @@
+{
+  "natureza": "cenários sintéticos; estimativas geométricas sem sensor de contato",
+  "casos": 30,
+  "controle": {
+    "v03": {
+      "tp": 15,
+      "fp": 10,
+      "fn": 0,
+      "tn": 5,
+      "precisao": 0.6,
+      "revocacao": 1,
+      "f1": 0.7499999999999999,
+      "atrasoMedioMs": 150
+    },
+    "v04": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "tn": 15,
+      "precisao": 1,
+      "revocacao": 1,
+      "f1": 1,
+      "atrasoMedioMs": 350
+    }
+  },
+  "passes": {
+    "casos": 30,
+    "erroMedio03": 0.4293533593685495,
+    "erroMedio04": 0.05687642000780906
+  },
+  "chutes": {
+    "casos": 30,
+    "bloqueadosCentro03": 30,
+    "bloqueados04": 0
+  },
+  "lacunas": {
+    "casos": 30,
+    "intervaloSemVisaoMinMs": 500,
+    "intervaloSemVisaoMaxMs": 900,
+    "falsosPositivos040": 30,
+    "falsosPositivos041": 0,
+    "recuperacoes041": 30,
+    "latenciaMediaRecuperacaoMs": 200
+  },
+  "cpuMsPorDecisao": 0.00524926955
+}

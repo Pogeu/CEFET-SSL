@@ -1,0 +1,105 @@
+scenario,method,action,receiver_id,target_x,target_y,sequence,utility,outcome,value,metrics
+a-1-x-0.2-y-1.0-p0,v04_heuristic,advance,,-0.15,-1.0,['advance'],0.0,turnover,0.0,{}
+a-1-x-0.2-y-1.0-p0,v05_planner,pass,3,-0.85,-1.65,"['pass', 'advance', 'advance']",0.226482,pass_success+retained+turnover,0.48207999999999995,"{""goal_probability_after_receive"": 0.026814399975410064, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.7279573227941385}"
+a-1-x-0.2-y-1.0-p1,v04_heuristic,pass,3,-0.85,-1.65,"['pass', 'advance', 'advance']",0.0,pass_success+retained+retained,0.5777365999999999,{}
+a-1-x-0.2-y-1.0-p1,v05_planner,pass,3,-0.85,-1.65,"['pass', 'advance', 'advance']",0.190833,pass_success+retained+turnover,0.48207999999999995,"{""goal_probability_after_receive"": 0.028086636980199354, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.6421970427254}"
+a-1-x-0.2-y+0.0-p0,v04_heuristic,advance,,-0.15,0.0,['advance'],0.0,turnover,0.0,{}
+a-1-x-0.2-y+0.0-p0,v05_planner,pass,3,-0.85,-0.65,"['pass', 'advance']",0.17738,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.026135770012793495, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.6118830543099243}"
+a-1-x-0.2-y+0.0-p1,v04_heuristic,pass,3,-0.85,-0.65,"['pass', 'advance']",0.0,pass_success+turnover,0.35,{}
+a-1-x-0.2-y+0.0-p1,v05_planner,pass,3,-0.85,-0.65,"['pass', 'advance']",0.147275,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.02685334926594627, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.539797424474487}"
+a-1-x-0.2-y+1.0-p0,v04_heuristic,advance,,-0.15,1.0,['advance'],0.0,turnover,0.0,{}
+a-1-x-0.2-y+1.0-p0,v05_planner,pass,3,-0.85,0.35,"['pass', 'protect']",0.133463,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.02519068420370167, ""next_shot_y"": 0.43, ""progress"": 0.525, ""receive_probability"": 0.5081152246716257}"
+a-1-x-0.2-y+1.0-p1,v04_heuristic,pass,3,-0.85,0.35,['pass'],0.0,blocked,0.0,{}
+a-1-x-0.2-y+1.0-p1,v05_planner,pass,3,-0.85,0.35,['pass'],0.111395,blocked,0.0,"{""goal_probability_after_receive"": 0.027427594594581287, ""next_shot_y"": 0.43, ""progress"": 0.525, ""receive_probability"": 0.4542323305938761}"
+a-1-x+0.8-y-1.0-p0,v04_heuristic,advance,,-1.15,-1.0,['advance'],0.0,turnover,0.0,{}
+a-1-x+0.8-y-1.0-p0,v05_planner,pass,3,-1.85,-1.65,"['pass', 'advance', 'advance']",0.268665,pass_success+retained+turnover,0.48207999999999995,"{""goal_probability_after_receive"": 0.13029083901557545, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.7279573227941385}"
+a-1-x+0.8-y-1.0-p1,v04_heuristic,pass,3,-1.85,-1.65,"['pass', 'advance', 'advance']",0.0,pass_success+retained+retained,0.5777365999999999,{}
+a-1-x+0.8-y-1.0-p1,v05_planner,pass,3,-1.85,-1.65,"['pass', 'advance', 'advance']",0.230547,pass_success+retained+turnover,0.48207999999999995,"{""goal_probability_after_receive"": 0.13851738352993845, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.6421970427254}"
+a-1-x+0.8-y+0.0-p0,v04_heuristic,advance,,-1.15,0.0,['advance'],0.0,turnover,0.0,{}
+a-1-x+0.8-y+0.0-p0,v05_planner,pass,3,-1.85,-0.65,"['pass', 'advance']",0.209186,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.11895897110331709, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.6118830543099243}"
+a-1-x+0.8-y+0.0-p1,v04_heuristic,pass,3,-1.85,-0.65,"['pass', 'advance']",0.0,pass_success+turnover,0.35,{}
+a-1-x+0.8-y+0.0-p1,v05_planner,pass,3,-1.85,-0.65,"['pass', 'advance']",0.176136,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.12232744918376252, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.539797424474487}"
+a-1-x+0.8-y+1.0-p0,v04_heuristic,advance,,-1.15,1.0,['advance'],0.0,turnover,0.0,{}
+a-1-x+0.8-y+1.0-p0,v05_planner,pass,3,-1.85,0.35,"['pass', 'protect']",0.158465,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.11305887285491192, ""next_shot_y"": 0.43, ""progress"": 0.525, ""receive_probability"": 0.5081152246716257}"
+a-1-x+0.8-y+1.0-p1,v04_heuristic,pass,3,-1.85,0.35,['pass'],0.0,blocked,0.0,{}
+a-1-x+0.8-y+1.0-p1,v05_planner,pass,3,-1.85,0.35,['pass'],0.135745,blocked,0.0,"{""goal_probability_after_receive"": 0.12315436644993369, ""next_shot_y"": 0.43, ""progress"": 0.525, ""receive_probability"": 0.4542323305938761}"
+a-1-x+1.8-y-1.0-p0,v04_heuristic,shoot,,-4.52,0.38,['shoot'],0.0,blocked,0.0,"{""legacy_clearance"": 0.14727198656270257}"
+a-1-x+1.8-y-1.0-p0,v05_planner,pass,3,-2.85,-1.65,"['pass', 'advance', 'advance']",0.358474,pass_success+retained+turnover,0.48207999999999995,"{""goal_probability_after_receive"": 0.35059745845560397, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.7279573227941385}"
+a-1-x+1.8-y-1.0-p1,v04_heuristic,pass,3,-2.85,-1.65,"['pass', 'advance', 'advance']",0.0,pass_success+retained+retained,0.5777365999999999,{}
+a-1-x+1.8-y-1.0-p1,v05_planner,pass,3,-2.85,-1.65,"['pass', 'advance', 'advance']",0.321086,pass_success+retained+turnover,0.48207999999999995,"{""goal_probability_after_receive"": 0.3902717000406599, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.6421970427254}"
+a-1-x+1.8-y+0.0-p0,v04_heuristic,shoot,,-4.52,-0.38,['shoot'],0.0,blocked,0.0,"{""legacy_clearance"": 0.22790755756999187}"
+a-1-x+1.8-y+0.0-p0,v05_planner,pass,3,-2.85,-0.65,"['pass', 'advance']",0.285395,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.34136621470495193, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.6118830543099242}"
+a-1-x+1.8-y+0.0-p1,v04_heuristic,pass,3,-2.85,-0.65,"['pass', 'advance']",0.0,pass_success+turnover,0.35,{}
+a-1-x+1.8-y+0.0-p1,v05_planner,pass,3,-2.85,-0.65,"['pass', 'advance']",0.245539,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.3519215812980524, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.539797424474487}"
+a-1-x+1.8-y+1.0-p0,v04_heuristic,shoot,,-4.52,-0.38,['shoot'],0.0,blocked,0.0,"{""legacy_clearance"": 0.14727198656270257}"
+a-1-x+1.8-y+1.0-p0,v05_planner,pass,3,-2.85,0.35,"['pass', 'shoot']",0.222852,pass_success+blocked,0.35,"{""goal_probability_after_receive"": 0.3393382859837229, ""next_shot_y"": 0.43, ""progress"": 0.525, ""receive_probability"": 0.5081152246716257}"
+a-1-x+1.8-y+1.0-p1,v04_heuristic,pass,3,-2.85,0.35,['pass'],0.0,blocked,0.0,{}
+a-1-x+1.8-y+1.0-p1,v05_planner,pass,3,-2.85,0.35,['pass'],0.19843,blocked,0.0,"{""goal_probability_after_receive"": 0.3695846369974373, ""next_shot_y"": 0.43, ""progress"": 0.525, ""receive_probability"": 0.4542323305938761}"
+a-1-x+2.8-y-1.0-p0,v04_heuristic,shoot,,-4.52,0.0,['shoot'],0.0,blocked,0.0,"{""legacy_clearance"": 0.21295583693977663}"
+a-1-x+2.8-y-1.0-p0,v05_planner,pass,3,-3.8,-1.65,"['pass', 'advance', 'advance']",0.405898,pass_success+retained+retained,0.566138,"{""goal_probability_after_receive"": 0.4751668507721651, ""next_shot_y"": -0.43, ""progress"": 0.5, ""receive_probability"": 0.7294735938062054}"
+a-1-x+2.8-y-1.0-p1,v04_heuristic,pass,3,-3.8,-1.65,"['pass', 'advance', 'advance']",0.0,pass_success+retained+retained,0.5777365999999999,{}
+a-1-x+2.8-y-1.0-p1,v05_planner,pass,3,-3.8,-1.65,"['pass', 'advance', 'advance']",0.431694,pass_success+retained+retained,0.566138,"{""goal_probability_after_receive"": 0.7157525613024255, ""next_shot_y"": -0.43, ""progress"": 0.5, ""receive_probability"": 0.6389611575258024}"
+a-1-x+2.8-y+0.0-p0,v04_heuristic,shoot,,-4.52,-0.38,['shoot'],0.0,blocked,0.0,"{""legacy_clearance"": 0.17898451731045598}"
+a-1-x+2.8-y+0.0-p0,v05_planner,pass,3,-3.8,-0.65,"['pass', 'shoot']",0.316775,pass_success+goal,1.0,"{""goal_probability_after_receive"": 0.6831257841370559, ""next_shot_y"": -0.43, ""progress"": 0.5, ""receive_probability"": 0.5070285087713998}"
+a-1-x+2.8-y+0.0-p1,v04_heuristic,pass,3,-3.8,-0.65,"['pass', 'advance']",0.0,pass_success+turnover,0.35,{}
+a-1-x+2.8-y+0.0-p1,v05_planner,pass,3,-3.8,-0.65,"['pass', 'shoot']",0.276327,pass_success+goal,1.0,"{""goal_probability_after_receive"": 0.7184398525333832, ""next_shot_y"": -0.43, ""progress"": 0.5, ""receive_probability"": 0.44411686127355876}"
+a-1-x+2.8-y+1.0-p0,v04_heuristic,shoot,,-4.52,0.0,['shoot'],0.0,blocked,0.0,"{""legacy_clearance"": 0.21295583693977663}"
+a-1-x+2.8-y+1.0-p0,v05_planner,pass,3,-3.8,0.35,"['pass', 'shoot']",0.270256,pass_success+blocked,0.35,"{""goal_probability_after_receive"": 0.6269762894116772, ""next_shot_y"": 0.43, ""progress"": 0.5, ""receive_probability"": 0.4663205413379339}"
+a-1-x+2.8-y+1.0-p1,v04_heuristic,pass,3,-3.8,0.35,['pass'],0.0,blocked,0.0,{}
+a-1-x+2.8-y+1.0-p1,v05_planner,pass,3,-3.8,0.35,['pass'],0.239995,blocked,0.0,"{""goal_probability_after_receive"": 0.6908135335249701, ""next_shot_y"": 0.43, ""progress"": 0.5, ""receive_probability"": 0.40667597080544077}"
+a+1-x-0.2-y-1.0-p0,v04_heuristic,advance,,0.15,-1.0,['advance'],0.0,turnover,0.0,{}
+a+1-x-0.2-y-1.0-p0,v05_planner,pass,3,0.85,-1.65,"['pass', 'advance', 'advance']",0.226482,pass_success+retained+turnover,0.48207999999999995,"{""goal_probability_after_receive"": 0.026814399975410064, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.7279573227941385}"
+a+1-x-0.2-y-1.0-p1,v04_heuristic,pass,3,0.85,-1.65,"['pass', 'advance', 'advance']",0.0,pass_success+retained+retained,0.5777365999999999,{}
+a+1-x-0.2-y-1.0-p1,v05_planner,pass,3,0.85,-1.65,"['pass', 'advance', 'advance']",0.190833,pass_success+retained+turnover,0.48207999999999995,"{""goal_probability_after_receive"": 0.028086636980199354, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.6421970427254}"
+a+1-x-0.2-y+0.0-p0,v04_heuristic,advance,,0.15,0.0,['advance'],0.0,turnover,0.0,{}
+a+1-x-0.2-y+0.0-p0,v05_planner,pass,3,0.85,-0.65,"['pass', 'advance']",0.17738,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.026135770012793495, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.6118830543099243}"
+a+1-x-0.2-y+0.0-p1,v04_heuristic,pass,3,0.85,-0.65,"['pass', 'advance']",0.0,pass_success+turnover,0.35,{}
+a+1-x-0.2-y+0.0-p1,v05_planner,pass,3,0.85,-0.65,"['pass', 'advance']",0.147275,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.02685334926594627, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.539797424474487}"
+a+1-x-0.2-y+1.0-p0,v04_heuristic,advance,,0.15,1.0,['advance'],0.0,turnover,0.0,{}
+a+1-x-0.2-y+1.0-p0,v05_planner,pass,3,0.85,0.35,"['pass', 'protect']",0.133463,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.02519068420370167, ""next_shot_y"": 0.43, ""progress"": 0.525, ""receive_probability"": 0.5081152246716257}"
+a+1-x-0.2-y+1.0-p1,v04_heuristic,pass,3,0.85,0.35,['pass'],0.0,blocked,0.0,{}
+a+1-x-0.2-y+1.0-p1,v05_planner,pass,3,0.85,0.35,['pass'],0.111395,blocked,0.0,"{""goal_probability_after_receive"": 0.027427594594581287, ""next_shot_y"": 0.43, ""progress"": 0.525, ""receive_probability"": 0.4542323305938761}"
+a+1-x+0.8-y-1.0-p0,v04_heuristic,advance,,1.15,-1.0,['advance'],0.0,turnover,0.0,{}
+a+1-x+0.8-y-1.0-p0,v05_planner,pass,3,1.85,-1.65,"['pass', 'advance', 'advance']",0.268665,pass_success+retained+turnover,0.48207999999999995,"{""goal_probability_after_receive"": 0.13029083901557545, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.7279573227941385}"
+a+1-x+0.8-y-1.0-p1,v04_heuristic,pass,3,1.85,-1.65,"['pass', 'advance', 'advance']",0.0,pass_success+retained+retained,0.5777365999999999,{}
+a+1-x+0.8-y-1.0-p1,v05_planner,pass,3,1.85,-1.65,"['pass', 'advance', 'advance']",0.230547,pass_success+retained+turnover,0.48207999999999995,"{""goal_probability_after_receive"": 0.13851738352993845, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.6421970427254}"
+a+1-x+0.8-y+0.0-p0,v04_heuristic,advance,,1.15,0.0,['advance'],0.0,turnover,0.0,{}
+a+1-x+0.8-y+0.0-p0,v05_planner,pass,3,1.85,-0.65,"['pass', 'advance']",0.209186,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.11895897110331709, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.6118830543099243}"
+a+1-x+0.8-y+0.0-p1,v04_heuristic,pass,3,1.85,-0.65,"['pass', 'advance']",0.0,pass_success+turnover,0.35,{}
+a+1-x+0.8-y+0.0-p1,v05_planner,pass,3,1.85,-0.65,"['pass', 'advance']",0.176136,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.12232744918376252, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.539797424474487}"
+a+1-x+0.8-y+1.0-p0,v04_heuristic,advance,,1.15,1.0,['advance'],0.0,turnover,0.0,{}
+a+1-x+0.8-y+1.0-p0,v05_planner,pass,3,1.85,0.35,"['pass', 'protect']",0.158465,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.11305887285491192, ""next_shot_y"": 0.43, ""progress"": 0.525, ""receive_probability"": 0.5081152246716257}"
+a+1-x+0.8-y+1.0-p1,v04_heuristic,pass,3,1.85,0.35,['pass'],0.0,blocked,0.0,{}
+a+1-x+0.8-y+1.0-p1,v05_planner,pass,3,1.85,0.35,['pass'],0.135745,blocked,0.0,"{""goal_probability_after_receive"": 0.12315436644993369, ""next_shot_y"": 0.43, ""progress"": 0.525, ""receive_probability"": 0.4542323305938761}"
+a+1-x+1.8-y-1.0-p0,v04_heuristic,shoot,,4.52,0.38,['shoot'],0.0,blocked,0.0,"{""legacy_clearance"": 0.14727198656270257}"
+a+1-x+1.8-y-1.0-p0,v05_planner,pass,3,2.85,-1.65,"['pass', 'advance', 'advance']",0.358474,pass_success+retained+turnover,0.48207999999999995,"{""goal_probability_after_receive"": 0.35059745845560397, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.7279573227941385}"
+a+1-x+1.8-y-1.0-p1,v04_heuristic,pass,3,2.85,-1.65,"['pass', 'advance', 'advance']",0.0,pass_success+retained+retained,0.5777365999999999,{}
+a+1-x+1.8-y-1.0-p1,v05_planner,pass,3,2.85,-1.65,"['pass', 'advance', 'advance']",0.321086,pass_success+retained+turnover,0.48207999999999995,"{""goal_probability_after_receive"": 0.3902717000406599, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.6421970427254}"
+a+1-x+1.8-y+0.0-p0,v04_heuristic,shoot,,4.52,-0.38,['shoot'],0.0,blocked,0.0,"{""legacy_clearance"": 0.22790755756999187}"
+a+1-x+1.8-y+0.0-p0,v05_planner,pass,3,2.85,-0.65,"['pass', 'advance']",0.285395,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.34136621470495193, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.6118830543099242}"
+a+1-x+1.8-y+0.0-p1,v04_heuristic,pass,3,2.85,-0.65,"['pass', 'advance']",0.0,pass_success+turnover,0.35,{}
+a+1-x+1.8-y+0.0-p1,v05_planner,pass,3,2.85,-0.65,"['pass', 'advance']",0.245539,pass_success+turnover,0.35,"{""goal_probability_after_receive"": 0.3519215812980524, ""next_shot_y"": -0.43, ""progress"": 0.525, ""receive_probability"": 0.539797424474487}"
+a+1-x+1.8-y+1.0-p0,v04_heuristic,shoot,,4.52,-0.38,['shoot'],0.0,blocked,0.0,"{""legacy_clearance"": 0.14727198656270257}"
+a+1-x+1.8-y+1.0-p0,v05_planner,pass,3,2.85,0.35,"['pass', 'shoot']",0.222852,pass_success+blocked,0.35,"{""goal_probability_after_receive"": 0.3393382859837229, ""next_shot_y"": 0.43, ""progress"": 0.525, ""receive_probability"": 0.5081152246716257}"
+a+1-x+1.8-y+1.0-p1,v04_heuristic,pass,3,2.85,0.35,['pass'],0.0,blocked,0.0,{}
+a+1-x+1.8-y+1.0-p1,v05_planner,pass,3,2.85,0.35,['pass'],0.19843,blocked,0.0,"{""goal_probability_after_receive"": 0.3695846369974373, ""next_shot_y"": 0.43, ""progress"": 0.525, ""receive_probability"": 0.4542323305938761}"
+a+1-x+2.8-y-1.0-p0,v04_heuristic,shoot,,4.52,0.0,['shoot'],0.0,blocked,0.0,"{""legacy_clearance"": 0.21295583693977663}"
+a+1-x+2.8-y-1.0-p0,v05_planner,pass,3,3.8,-1.65,"['pass', 'advance', 'advance']",0.405898,pass_success+retained+retained,0.566138,"{""goal_probability_after_receive"": 0.4751668507721651, ""next_shot_y"": -0.43, ""progress"": 0.5, ""receive_probability"": 0.7294735938062054}"
+a+1-x+2.8-y-1.0-p1,v04_heuristic,pass,3,3.8,-1.65,"['pass', 'advance', 'advance']",0.0,pass_success+retained+retained,0.5777365999999999,{}
+a+1-x+2.8-y-1.0-p1,v05_planner,pass,3,3.8,-1.65,"['pass', 'advance', 'advance']",0.431694,pass_success+retained+retained,0.566138,"{""goal_probability_after_receive"": 0.7157525613024255, ""next_shot_y"": -0.43, ""progress"": 0.5, ""receive_probability"": 0.6389611575258024}"
+a+1-x+2.8-y+0.0-p0,v04_heuristic,shoot,,4.52,-0.38,['shoot'],0.0,blocked,0.0,"{""legacy_clearance"": 0.17898451731045598}"
+a+1-x+2.8-y+0.0-p0,v05_planner,pass,3,3.8,-0.65,"['pass', 'shoot']",0.316775,pass_success+goal,1.0,"{""goal_probability_after_receive"": 0.6831257841370559, ""next_shot_y"": -0.43, ""progress"": 0.5, ""receive_probability"": 0.5070285087713998}"
+a+1-x+2.8-y+0.0-p1,v04_heuristic,pass,3,3.8,-0.65,"['pass', 'advance']",0.0,pass_success+turnover,0.35,{}
+a+1-x+2.8-y+0.0-p1,v05_planner,pass,3,3.8,-0.65,"['pass', 'shoot']",0.276327,pass_success+goal,1.0,"{""goal_probability_after_receive"": 0.7184398525333832, ""next_shot_y"": -0.43, ""progress"": 0.5, ""receive_probability"": 0.44411686127355876}"
+a+1-x+2.8-y+1.0-p0,v04_heuristic,shoot,,4.52,0.0,['shoot'],0.0,blocked,0.0,"{""legacy_clearance"": 0.21295583693977663}"
+a+1-x+2.8-y+1.0-p0,v05_planner,pass,3,3.8,0.35,"['pass', 'shoot']",0.270256,pass_success+blocked,0.35,"{""goal_probability_after_receive"": 0.6269762894116772, ""next_shot_y"": 0.43, ""progress"": 0.5, ""receive_probability"": 0.4663205413379339}"
+a+1-x+2.8-y+1.0-p1,v04_heuristic,pass,3,3.8,0.35,['pass'],0.0,blocked,0.0,{}
+a+1-x+2.8-y+1.0-p1,v05_planner,pass,3,3.8,0.35,['pass'],0.239995,blocked,0.0,"{""goal_probability_after_receive"": 0.6908135335249701, ""next_shot_y"": 0.43, ""progress"": 0.5, ""receive_probability"": 0.40667597080544077}"
+terminal-open-shot-a-1,v04_heuristic,advance,,-4.0,-0.1,['advance'],0.0,turnover,0.0,{}
+terminal-open-shot-a-1,v05_planner,shoot,,-4.5,0.43,['shoot'],0.790679,goal,1.0,"{""goal_probability"": 0.8131059079084676}"
+terminal-open-shot-a+1,v04_heuristic,advance,,4.0,-0.1,['advance'],0.0,turnover,0.0,{}
+terminal-open-shot-a+1,v05_planner,shoot,,4.5,0.43,['shoot'],0.790679,goal,1.0,"{""goal_probability"": 0.8131059079084676}"
+moving-receiver-crossing-lane,v04_heuristic,advance,,0.95,-0.5,['advance'],0.0,turnover,0.0,{}
+moving-receiver-crossing-lane,v05_planner,pass,3,1.7299,0.5698,['pass'],0.102559,blocked,0.0,"{""goal_probability_after_receive"": 0.12426078679486965, ""next_shot_y"": 0.43, ""progress"": 0.5649324684178156, ""receive_probability"": 0.3762783083196092}"
+counter-press-tight,v04_heuristic,pass,3,2.1,-0.4,['pass'],0.0,blocked,0.0,{}
+counter-press-tight,v05_planner,pass,3,2.1689,-0.4,['pass'],0.224972,blocked,0.0,"{""goal_probability_after_receive"": 0.2045271076290171, ""next_shot_y"": -0.43, ""progress"": 0.559471395437445, ""receive_probability"": 0.5767161683641022}"

@@ -1,0 +1,390 @@
+{"caso":1,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":1,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":1,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":1,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":1,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":1,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":1,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":1,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":1,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":1,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":1,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":1,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":1,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":2,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":2,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":2,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":2,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":2,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":2,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":2,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":2,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":2,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":2,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":2,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":2,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":2,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":3,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":3,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":3,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":3,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":3,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":3,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":3,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":3,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":3,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":3,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":3,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":3,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":3,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":4,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":4,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":4,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":4,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":4,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":4,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":4,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":4,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":4,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":4,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":4,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":4,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":4,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":5,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":5,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":5,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":5,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":5,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":5,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":5,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":5,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":5,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":5,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":5,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":5,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":5,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":6,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":6,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":6,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":6,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":6,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":6,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":6,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":6,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":6,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":6,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":6,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":6,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":6,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":7,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":7,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":7,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":7,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":7,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":7,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":7,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":7,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":7,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":7,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":7,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":7,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":7,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":8,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":8,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":8,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":8,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":8,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":8,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":8,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":8,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":8,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":8,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":8,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":8,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":8,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":9,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":9,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":9,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":9,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":9,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":9,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":9,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":9,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":9,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":9,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":9,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":9,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":9,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":10,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":10,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":10,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":10,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":10,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":10,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":10,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":10,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":10,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":10,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":10,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":10,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":10,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":11,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":11,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":11,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":11,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":11,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":11,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":11,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":11,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":11,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":11,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":11,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":11,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":11,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":12,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":12,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":12,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":12,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":12,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":12,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":12,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":12,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":12,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":12,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":12,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":12,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":12,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":13,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":13,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":13,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":13,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":13,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":13,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":13,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":13,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":13,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":13,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":13,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":13,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":13,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":14,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":14,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":14,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":14,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":14,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":14,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":14,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":14,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":14,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":14,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":14,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":14,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":14,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":15,"rotulo":"controle sustentado","t":0,"distancia":0.38,"alinhamento":0.9,"velocidadeRelativa":1.1,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":15,"rotulo":"controle sustentado","t":50,"distancia":0.29333333333333333,"alinhamento":0.65,"velocidadeRelativa":0.8333333333333335,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":15,"rotulo":"controle sustentado","t":100,"distancia":0.20666666666666667,"alinhamento":0.4,"velocidadeRelativa":0.5666666666666668,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":15,"rotulo":"controle sustentado","t":150,"distancia":0.12,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":15,"rotulo":"controle sustentado","t":200,"distancia":0.118,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":15,"rotulo":"controle sustentado","t":250,"distancia":0.11599999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":15,"rotulo":"controle sustentado","t":300,"distancia":0.11399999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":15,"rotulo":"controle sustentado","t":350,"distancia":0.11199999999999999,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":15,"rotulo":"controle sustentado","t":400,"distancia":0.11,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":15,"rotulo":"controle sustentado","t":450,"distancia":0.108,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":15,"rotulo":"controle sustentado","t":500,"distancia":0.106,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":15,"rotulo":"controle sustentado","t":550,"distancia":0.104,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":15,"rotulo":"controle sustentado","t":600,"distancia":0.102,"alinhamento":0.15,"velocidadeRelativa":0.25,"rivalDistancia":0.8,"v03":true,"v04":true,"fase":"controlar"}
+{"caso":16,"rotulo":"sem controle sustentado","t":0,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":16,"rotulo":"sem controle sustentado","t":50,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":16,"rotulo":"sem controle sustentado","t":100,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":16,"rotulo":"sem controle sustentado","t":150,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":16,"rotulo":"sem controle sustentado","t":200,"distancia":0.12,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":16,"rotulo":"sem controle sustentado","t":250,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":16,"rotulo":"sem controle sustentado","t":300,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":16,"rotulo":"sem controle sustentado","t":350,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":16,"rotulo":"sem controle sustentado","t":400,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":16,"rotulo":"sem controle sustentado","t":450,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":16,"rotulo":"sem controle sustentado","t":500,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":16,"rotulo":"sem controle sustentado","t":550,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":16,"rotulo":"sem controle sustentado","t":600,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":17,"rotulo":"sem controle sustentado","t":0,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":17,"rotulo":"sem controle sustentado","t":50,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":17,"rotulo":"sem controle sustentado","t":100,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":17,"rotulo":"sem controle sustentado","t":150,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":17,"rotulo":"sem controle sustentado","t":200,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":17,"rotulo":"sem controle sustentado","t":250,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":17,"rotulo":"sem controle sustentado","t":300,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":17,"rotulo":"sem controle sustentado","t":350,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":17,"rotulo":"sem controle sustentado","t":400,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":17,"rotulo":"sem controle sustentado","t":450,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":17,"rotulo":"sem controle sustentado","t":500,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":17,"rotulo":"sem controle sustentado","t":550,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":17,"rotulo":"sem controle sustentado","t":600,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":0,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":50,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":100,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":150,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":200,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":250,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":300,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":350,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":400,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":450,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":500,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":550,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":18,"rotulo":"sem controle sustentado","t":600,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":19,"rotulo":"sem controle sustentado","t":0,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":19,"rotulo":"sem controle sustentado","t":50,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":19,"rotulo":"sem controle sustentado","t":100,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":19,"rotulo":"sem controle sustentado","t":150,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":19,"rotulo":"sem controle sustentado","t":200,"distancia":0.12,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":19,"rotulo":"sem controle sustentado","t":250,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":19,"rotulo":"sem controle sustentado","t":300,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":19,"rotulo":"sem controle sustentado","t":350,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":19,"rotulo":"sem controle sustentado","t":400,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":19,"rotulo":"sem controle sustentado","t":450,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":19,"rotulo":"sem controle sustentado","t":500,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":19,"rotulo":"sem controle sustentado","t":550,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":19,"rotulo":"sem controle sustentado","t":600,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":20,"rotulo":"sem controle sustentado","t":0,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":20,"rotulo":"sem controle sustentado","t":50,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":20,"rotulo":"sem controle sustentado","t":100,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":20,"rotulo":"sem controle sustentado","t":150,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":20,"rotulo":"sem controle sustentado","t":200,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":20,"rotulo":"sem controle sustentado","t":250,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":20,"rotulo":"sem controle sustentado","t":300,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":20,"rotulo":"sem controle sustentado","t":350,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":20,"rotulo":"sem controle sustentado","t":400,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":20,"rotulo":"sem controle sustentado","t":450,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":20,"rotulo":"sem controle sustentado","t":500,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":20,"rotulo":"sem controle sustentado","t":550,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":20,"rotulo":"sem controle sustentado","t":600,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":0,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":50,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":100,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":150,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":200,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":250,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":300,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":350,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":400,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":450,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":500,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":550,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":21,"rotulo":"sem controle sustentado","t":600,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":22,"rotulo":"sem controle sustentado","t":0,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":22,"rotulo":"sem controle sustentado","t":50,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":22,"rotulo":"sem controle sustentado","t":100,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":22,"rotulo":"sem controle sustentado","t":150,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":22,"rotulo":"sem controle sustentado","t":200,"distancia":0.12,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":22,"rotulo":"sem controle sustentado","t":250,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":22,"rotulo":"sem controle sustentado","t":300,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":22,"rotulo":"sem controle sustentado","t":350,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":22,"rotulo":"sem controle sustentado","t":400,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":22,"rotulo":"sem controle sustentado","t":450,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":22,"rotulo":"sem controle sustentado","t":500,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":22,"rotulo":"sem controle sustentado","t":550,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":22,"rotulo":"sem controle sustentado","t":600,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":23,"rotulo":"sem controle sustentado","t":0,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":23,"rotulo":"sem controle sustentado","t":50,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":23,"rotulo":"sem controle sustentado","t":100,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":23,"rotulo":"sem controle sustentado","t":150,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":23,"rotulo":"sem controle sustentado","t":200,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":23,"rotulo":"sem controle sustentado","t":250,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":23,"rotulo":"sem controle sustentado","t":300,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":23,"rotulo":"sem controle sustentado","t":350,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":23,"rotulo":"sem controle sustentado","t":400,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":23,"rotulo":"sem controle sustentado","t":450,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":23,"rotulo":"sem controle sustentado","t":500,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":23,"rotulo":"sem controle sustentado","t":550,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":23,"rotulo":"sem controle sustentado","t":600,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":0,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":50,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":100,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":150,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":200,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":250,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":300,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":350,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":400,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":450,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":500,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":550,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":24,"rotulo":"sem controle sustentado","t":600,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":25,"rotulo":"sem controle sustentado","t":0,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":25,"rotulo":"sem controle sustentado","t":50,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":25,"rotulo":"sem controle sustentado","t":100,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":25,"rotulo":"sem controle sustentado","t":150,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":25,"rotulo":"sem controle sustentado","t":200,"distancia":0.12,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":25,"rotulo":"sem controle sustentado","t":250,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":25,"rotulo":"sem controle sustentado","t":300,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":25,"rotulo":"sem controle sustentado","t":350,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":25,"rotulo":"sem controle sustentado","t":400,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":25,"rotulo":"sem controle sustentado","t":450,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":25,"rotulo":"sem controle sustentado","t":500,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":25,"rotulo":"sem controle sustentado","t":550,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":25,"rotulo":"sem controle sustentado","t":600,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":26,"rotulo":"sem controle sustentado","t":0,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":26,"rotulo":"sem controle sustentado","t":50,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":26,"rotulo":"sem controle sustentado","t":100,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":26,"rotulo":"sem controle sustentado","t":150,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":26,"rotulo":"sem controle sustentado","t":200,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":26,"rotulo":"sem controle sustentado","t":250,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":26,"rotulo":"sem controle sustentado","t":300,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":26,"rotulo":"sem controle sustentado","t":350,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":26,"rotulo":"sem controle sustentado","t":400,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":26,"rotulo":"sem controle sustentado","t":450,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":26,"rotulo":"sem controle sustentado","t":500,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":26,"rotulo":"sem controle sustentado","t":550,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":26,"rotulo":"sem controle sustentado","t":600,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":0,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":50,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":100,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":150,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":200,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":250,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":300,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":350,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":400,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":450,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":500,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":550,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":27,"rotulo":"sem controle sustentado","t":600,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":28,"rotulo":"sem controle sustentado","t":0,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":28,"rotulo":"sem controle sustentado","t":50,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":28,"rotulo":"sem controle sustentado","t":100,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":28,"rotulo":"sem controle sustentado","t":150,"distancia":0.3,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"interceptar"}
+{"caso":28,"rotulo":"sem controle sustentado","t":200,"distancia":0.12,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":true,"v04":false,"fase":"adquirir"}
+{"caso":28,"rotulo":"sem controle sustentado","t":250,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":28,"rotulo":"sem controle sustentado","t":300,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":28,"rotulo":"sem controle sustentado","t":350,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":28,"rotulo":"sem controle sustentado","t":400,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":28,"rotulo":"sem controle sustentado","t":450,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":28,"rotulo":"sem controle sustentado","t":500,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":28,"rotulo":"sem controle sustentado","t":550,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":28,"rotulo":"sem controle sustentado","t":600,"distancia":0.25,"alinhamento":0.1,"velocidadeRelativa":0.2,"rivalDistancia":0.8,"v03":false,"v04":false,"fase":"perdido"}
+{"caso":29,"rotulo":"sem controle sustentado","t":0,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":29,"rotulo":"sem controle sustentado","t":50,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":29,"rotulo":"sem controle sustentado","t":100,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":29,"rotulo":"sem controle sustentado","t":150,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":29,"rotulo":"sem controle sustentado","t":200,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":29,"rotulo":"sem controle sustentado","t":250,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":29,"rotulo":"sem controle sustentado","t":300,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":29,"rotulo":"sem controle sustentado","t":350,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":29,"rotulo":"sem controle sustentado","t":400,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":29,"rotulo":"sem controle sustentado","t":450,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":29,"rotulo":"sem controle sustentado","t":500,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":29,"rotulo":"sem controle sustentado","t":550,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":29,"rotulo":"sem controle sustentado","t":600,"distancia":0.1,"alinhamento":0.75,"velocidadeRelativa":0.2,"rivalDistancia":0.9,"v03":true,"v04":false,"fase":"alinhar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":0,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":50,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":100,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":150,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":200,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":250,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":300,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":350,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":400,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":450,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":500,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":550,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}
+{"caso":30,"rotulo":"sem controle sustentado","t":600,"distancia":0.11,"alinhamento":0.1,"velocidadeRelativa":1.2,"rivalDistancia":0.08,"v03":false,"v04":false,"fase":"disputar"}

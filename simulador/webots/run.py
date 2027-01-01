@@ -67,7 +67,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gui", action="store_true", help="abre o Webots no desktop; Azul #2 recebe WASD/setas")
     parser.add_argument("--mode", choices=("manual", "auto"), help="modo manual ou partida automática")
-    parser.add_argument("--policy-mode", choices=("heuristic", "trained"), default="trained", help="compara regra heurística e política Q-learning")
+    parser.add_argument("--policy-mode", choices=("heuristic", "trained", "planner"), default="trained", help="heurística V0.4, tabela Q experimental ou planejador tático V0.5")
     parser.add_argument("--smoke-test", action="store_true", help="faz dois gols controlados e valida três rodadas")
     parser.add_argument("--goal-limit", type=int, default=0, help="encerra depois deste número de gols (headless)")
     parser.add_argument("--max-seconds", type=float, default=90.0, help="limite de tempo simulado para execução headless")

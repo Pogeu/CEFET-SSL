@@ -35,11 +35,11 @@ No Webots, Azul #2 é controlado por WASD/setas, Espaço finaliza para a faixa l
 - `ponte.js` e `treino.js`: entradas de controle e treino em simulação; `experimento-*.js`, `analisar.js`, `recortes.js` e `medir.js`: experimentos e análise.
 - `testes/`: testes unitários e de integração. Rode todos com `npm test`.
 - `protocolos/`: esquemas Protobuf usados pela ponte.
-- `docs/versoes/`: diários das versões 0.1–0.4.1. `AGENTS.md` na raiz contém as instruções atuais.
+- `docs/versoes/`: diários das versões 0.1–0.5 experimental. `AGENTS.md` na raiz contém as instruções atuais.
 - [Colaboração e versões](CONTRIBUTING.md): branches, verificações, dados preservados e tags.
 - `dados/`, arquivos JSONL/CSV na raiz e `offline/`: dados preservados e demonstrações independentes.
 - `execucoes/`: resultados de novas verificações e experimentos; cada execução usa uma pasta exclusiva.
-- `treinamento/`: treino Q-learning em Python e testes.
+- `treinamento/`: treino Q-learning legado, planejador tático Python, ensaios determinísticos e testes.
 - `simulador/webots/`: núcleo Python compartilhado, mundo 3D Webots, controlador de partida, runner Docker e testes táticos.
 - `simulador/`: protótipo web antigo, mantido enquanto o visualizador de replay Webots é desenvolvido.
 
@@ -48,12 +48,14 @@ No Webots, Azul #2 é controlado por WASD/setas, Espaço finaliza para a faixa l
 - [Versão 0.2](docs/versoes/RELATORIO.md) registra a partida, a previsão e o primeiro teste da ponte.
 - [Versão 0.3](docs/versoes/V03.md) documenta as 60 disputas, as falhas e a comparação.
 - [Versão 0.4](docs/versoes/V04.md) registra domínio sustentado, seletores e experimentos; a seção 0.4.1 documenta a correção de lacunas de visão.
+- [Versão 0.5 experimental](docs/versoes/V05.md) registra pesquisa, seletor por utilidade, passes, goleiro, marcação dinâmica, falhas e resultados no Webots.
 - [Instruções locais](AGENTS.md) orientam a reprodução e o próximo experimento.
 - src/ contém os módulos de decisão; ponte.js liga visão, estratégia e comandos; protocolos/ guarda os esquemas Protobuf.
 - treino.js controla as duas equipes. analisar.js gera a tabela e o replay. treinos.jsonl e resultados.csv são as referências. tentativa-incompleta.jsonl fica fora da análise. ensaio.jsonl é o teste da 0.2.
 - recortes.js, lances.js e medir.js tratam os dados da partida. dados/ contém os primeiros 10.000.000 bytes do gzip da liga, intencionalmente incompleto. Use o leitor fornecido. Um descompactador convencional pode acusar fim inesperado.
 - index.html, replay.html e comparar.html são as interfaces editáveis. Para a última, use a cópia gerada em execucoes/ após a verificação.
 - `npm run experimento:v04` executa cenários sintéticos pareados e grava métricas, eventos, relatório e replay em uma nova subpasta de `execucoes/`. A ponte 0.4 é opt-in: `node ponte.js --jogar --v04 --goleiro`.
+- `python3 treinamento/experimento_planejador.py` compara a V0.4 heurística e a V0.5 em cenários cinemáticos fixos. No Webots, `python3 simulador/webots/comparar.py --baseline heuristic --candidate planner --seconds 30` gera um par de replays; `--policy-mode planner` habilita a V0.5, que continua experimental.
 - Para uma comparação ao vivo, mantenha grSim ativo e use `node treino.js 30 0 --comparar-versoes`; no Docker, monte a raiz como leitura e `execucoes/` como `/out`, com `SSL_OUT_DIR=/out`, e execute `node experimento-grsim-v04.js 30`. Cada série cria uma pasta exclusiva e um replay pareado. Se parar, retome com `node experimento-grsim-v04.js 30 <primeiro-k-incompleto> /out/<pasta-falha>/ensaios-parciais.jsonl`; para apenas analisar um parcial sem grSim, use `node experimento-grsim-v04.js --resumir <caminho-jsonl>`.
 
 ## Histórico opcional

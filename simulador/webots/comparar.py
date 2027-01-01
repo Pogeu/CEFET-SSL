@@ -69,47 +69,52 @@ def run_policy(policy: str, seconds: float, output_dir: Path) -> dict:
     }
 
 
-def comparison_document(seconds: float, runs: list[dict], output_dir: Path) -> dict:
-    heuristic, trained = runs
+def comparison_document(seconds: float, runs: list[dict], output_dir: Path,
+                        baseline_name: str, candidate_name: str) -> dict:
+    baseline, candidate = runs
     delta = {
-        key: trained["metrics"].get(key, 0) - heuristic["metrics"].get(key, 0)
+        key: candidate["metrics"].get(key, 0) - baseline["metrics"].get(key, 0)
         for key, _ in METRICS
     }
     return {
-        "format": "cefet-ssl-webots-comparison-v1",
+        "format": "cefet-ssl-webots-comparison-v2",
         "simulator": "Webots R2027a",
         "mode": "auto",
+        "baseline_policy": baseline_name,
+        "candidate_policy": candidate_name,
         "simulated_seconds_limit": seconds,
         "randomness": "none; both policies start from the same deterministic scene",
         "runs": runs,
-        "delta_trained_minus_heuristic": delta,
+        "delta_candidate_minus_baseline": delta,
         "output_directory": str(output_dir.relative_to(ROOT)),
     }
 
 
 def render_report(comparison: dict) -> str:
-    heuristic, trained = comparison["runs"]
+    baseline, candidate = comparison["runs"]
+    baseline_name = comparison["baseline_policy"]
+    candidate_name = comparison["candidate_policy"]
     lines = [
-        "# Comparação pareada no Webots",
+        f"# Webots: {candidate_name} versus {baseline_name}",
         "",
         f"Limite por execução: {comparison['simulated_seconds_limit']:g} s simulados.",
         "As duas políticas começam na mesma cena determinística; não há variação aleatória.",
         "",
-        "| Métrica | Heurística | Política treinada | Diferença (treinada − heurística) |",
+        f"| Métrica | {baseline_name} | {candidate_name} | Diferença ({candidate_name} − {baseline_name}) |",
         "|---|---:|---:|---:|",
     ]
     for key, label in METRICS:
-        before = heuristic["metrics"].get(key, 0)
-        after = trained["metrics"].get(key, 0)
-        delta = comparison["delta_trained_minus_heuristic"][key]
+        before = baseline["metrics"].get(key, 0)
+        after = candidate["metrics"].get(key, 0)
+        delta = comparison["delta_candidate_minus_baseline"][key]
         lines.append(f"| {label} | {before} | {after} | {delta:+} |")
     lines.extend(
         [
             "",
             "## Replays",
             "",
-            f"- Heurística: `{heuristic['replay']}`",
-            f"- Política treinada: `{trained['replay']}`",
+            f"- {baseline_name}: `{baseline['replay']}`",
+            f"- {candidate_name}: `{candidate['replay']}`",
             "",
             "Este par verifica repetibilidade e diferenças nesta cena. Um par de execuções não permite generalizar desempenho para partidas completas ou outras formações.",
             "",
@@ -121,14 +126,18 @@ def render_report(comparison: dict) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seconds", type=float, default=30.0, help="limite de tempo simulado em cada execução")
+    parser.add_argument("--baseline", choices=("heuristic", "trained", "planner"), default="heuristic")
+    parser.add_argument("--candidate", choices=("heuristic", "trained", "planner"), default="trained")
     args = parser.parse_args()
     if args.seconds <= 0:
         parser.error("--seconds precisa ser maior que zero.")
+    if args.baseline == args.candidate:
+        parser.error("--baseline e --candidate precisam ser diferentes.")
 
     output_dir = make_output_dir()
     runs: list[dict] = []
     try:
-        for policy in ("heuristic", "trained"):
+        for policy in (args.baseline, args.candidate):
             print(f"Executando política {policy} por até {args.seconds:g} s simulados...")
             runs.append(run_policy(policy, args.seconds, output_dir))
     except (OSError, RuntimeError, json.JSONDecodeError) as error:
@@ -145,7 +154,8 @@ def main() -> int:
         print(f"Comparação incompleta. Artefatos preservados em {output_dir}", file=sys.stderr)
         return 1
 
-    comparison = comparison_document(args.seconds, runs, output_dir)
+    comparison = comparison_document(args.seconds, runs, output_dir,
+                                     args.baseline, args.candidate)
     (output_dir / "comparacao.json").write_text(
         json.dumps(comparison, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )

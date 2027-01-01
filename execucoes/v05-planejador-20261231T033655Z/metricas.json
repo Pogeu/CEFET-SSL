@@ -1,0 +1,67 @@
+{
+  "experiment": "V0.4 heuristic vs V0.5 tactical candidate planner",
+  "created_utc": "2026-12-31T03:36:55.448756+00:00",
+  "environment": "deterministic 2D kinematic surrogate; not Webots or official match",
+  "scenario_design": "48 mirrored grid states plus 4 fixed corner cases (open shot, moving receiver, counter-press)",
+  "scenario_count": 52,
+  "baseline": {
+    "scenarios": 52,
+    "goals": 0,
+    "shots": 12,
+    "passes": 25,
+    "passes_completed": 16,
+    "retained_after_advance_or_protect": 16,
+    "turnovers_or_blocks": 44,
+    "mean_surrogate_value": 0.14273,
+    "action_counts": {
+      "shoot": 12,
+      "pass": 25,
+      "advance": 15,
+      "protect": 0
+    },
+    "outcome_counts": {
+      "blocked": 21,
+      "pass_success": 16,
+      "retained": 16,
+      "turnover": 23
+    }
+  },
+  "candidate": {
+    "scenarios": 52,
+    "goals": 6,
+    "shots": 10,
+    "passes": 50,
+    "passes_completed": 40,
+    "retained_after_advance_or_protect": 20,
+    "turnovers_or_blocks": 42,
+    "mean_surrogate_value": 0.4048,
+    "action_counts": {
+      "shoot": 2,
+      "pass": 50,
+      "advance": 0,
+      "protect": 0
+    },
+    "outcome_counts": {
+      "blocked": 14,
+      "goal": 6,
+      "pass_success": 40,
+      "retained": 20,
+      "turnover": 28
+    }
+  },
+  "delta_candidate_minus_baseline": {
+    "goals": 6,
+    "mean_surrogate_value": 0.26207
+  },
+  "planner_cpu": {
+    "decisions_timed": 52,
+    "median_microseconds": 7845.59,
+    "mean_microseconds": 7722.68
+  },
+  "limitations": [
+    "static candidate generation and constant-speed reachability approximate robot dynamics",
+    "the evaluator uses a different timestep and speed values but remains a kinematic surrogate",
+    "no collisions, ball friction, kick calibration, referee rules, or closed-loop Webots state",
+    "results compare the legacy rule baseline, not the sparse Q table or full team matches"
+  ]
+}

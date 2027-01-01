@@ -20,6 +20,15 @@ from simulador.webots.estrategia import (
     predictive_pass_target,
     state_key,
 )
+from treinamento.planejador_tatico import (
+    Robot as TacticalRobot,
+    World as TacticalWorld,
+    assign_dynamic_marks,
+    choose_action as choose_tactical_action,
+    mark_target,
+    predict_goalkeeper_target,
+    support_target,
+)
 
 FIELD_X = 4.5
 FIELD_Y = 3.0
@@ -73,11 +82,13 @@ class Match:
         self.round_number = 0
         self.owner: tuple[str, int] | None = None
         self.ball_cooldown = 0.0
+        self.pending_pass: tuple[str, int, tuple[float, float]] | None = None
         self.pending_kick: list[float] | None = None
         self.goal_freeze = 0.0
         self.next_team = "blue"
         self.done = False
         self.decision = "Aguardando início"
+        self.last_planner_actions: dict[tuple[str, int], tuple[str, int | None]] = {}
         self.events: list[dict] = []
         self.frames: list[dict] = []
         self.last_snapshot = -1.0
@@ -102,8 +113,10 @@ class Match:
             raise RuntimeError("DEF BOLA ausente no mundo Webots")
         self.ball_translation = self.ball.getField("translation")
         self.policy_actions = self.load_policy() if self.policy_mode == "trained" else {}
-        if self.policy_mode != "trained":
-            print("Política Q-learning desativada; fallback heurístico ativo.")
+        if self.policy_mode == "heuristic":
+            print("Política Q-learning desativada; heurística V0.4 ativa.")
+        elif self.policy_mode == "planner":
+            print("Política Q-learning desativada; planejador tático V0.5 ativo.")
         self.keyboard = self.supervisor.getKeyboard()
         self.keyboard.enable(self.time_step)
         self.start_round("blue")
@@ -169,6 +182,7 @@ class Match:
         self.set_ball_position(carrier_x + attack * KICKER_OFFSET, carrier_y, stop=True)
         self.goal_freeze = 0.0
         self.ball_cooldown = 0.0
+        self.pending_pass = None
         self.decision = f"Saída de bola: {kickoff_team} #{self.owner[1] + 1}"
         self.log_event("round_started", kickoff_team=kickoff_team, owner_id=self.owner[1] + 1)
 
@@ -191,7 +205,8 @@ class Match:
         self.ball_translation.setSFVec3f([x + direction[0] * 0.16, y + direction[1] * 0.16, BALL_HEIGHT])
         self.ball.setVelocity([0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
 
-    def kick(self, player: dict, target: tuple[float, float], speed: float, kind: str) -> None:
+    def kick(self, player: dict, target: tuple[float, float], speed: float, kind: str,
+             receiver_id: int | None = None) -> None:
         x, y = self.player_position(player)
         direction = player["direction"]
         start = (x + direction[0] * KICKER_OFFSET, y + direction[1] * KICKER_OFFSET)
@@ -201,7 +216,8 @@ class Match:
         self.set_ball_position(*start, stop=True)
         self.pending_kick = velocity
         self.owner = None
-        self.ball_cooldown = 0.35
+        self.pending_pass = (player["team"], receiver_id, target) if kind == "pass" and receiver_id is not None else None
+        self.ball_cooldown = 0.0 if kind == "pass" else 0.35
         self.shots += int(kind == "shot")
         self.passes += int(kind == "pass")
         self.decision = "Finalização" if kind == "shot" else "Passe preditivo"
@@ -214,7 +230,21 @@ class Match:
     def player_points(self, team: str, exclude_id: int | None = None) -> list[tuple[float, float]]:
         return [self.player_position(player) for player in self.players.values() if player["team"] == team and player["id"] != exclude_id]
 
+    def tactical_robot(self, player: dict) -> TacticalRobot:
+        velocity = player["node"].getVelocity()
+        direction = player["direction"]
+        return TacticalRobot(
+            player["id"],
+            self.player_position(player),
+            (float(velocity[0]), float(velocity[1])),
+            math.atan2(direction[1], direction[0]),
+            player["keeper"],
+        )
+
     def carrier_action(self, player: dict) -> None:
+        if self.policy_mode == "planner":
+            self.planner_carrier_action(player)
+            return
         team = player["team"]
         attack = attack_direction(team)
         x, y = self.player_position(player)
@@ -253,14 +283,71 @@ class Match:
         self.attach_ball(player)
         self.decision = f"{action}: condução {team} #{player['id'] + 1}"
 
+    def planner_carrier_action(self, player: dict) -> None:
+        team = player["team"]
+        teammates = tuple(
+            self.tactical_robot(other)
+            for other in self.players.values()
+            if other["team"] == team and other["id"] != player["id"]
+        )
+        opponents = tuple(
+            self.tactical_robot(other)
+            for other in self.players.values()
+            if other["team"] != team
+        )
+        ball_velocity = self.ball.getVelocity()
+        world = TacticalWorld(
+            self.tactical_robot(player),
+            self.ball_position(),
+            (float(ball_velocity[0]), float(ball_velocity[1])),
+            teammates,
+            opponents,
+            attack_direction(team),
+        )
+        decision = choose_tactical_action(world)
+        action_signature = (decision.action, decision.receiver_id)
+        player_key = (team, player["id"])
+        if self.last_planner_actions.get(player_key) != action_signature:
+            self.log_event(
+                "planner_decision", team=team, player_id=player["id"] + 1,
+                action=decision.action, receiver_id=decision.receiver_id,
+                target=[round(decision.target[0], 3), round(decision.target[1], 3)],
+                utility=round(decision.utility, 4), metrics=dict(decision.metrics),
+            )
+            self.last_planner_actions[player_key] = action_signature
+        if decision.action == "shoot":
+            self.kick(player, decision.target, KICK_SPEED, "shot")
+            return
+        if decision.action == "pass" and decision.receiver_id is not None:
+            speed = min(6.2, max(4.4, distance(self.player_position(player), decision.target) * 1.25))
+            self.kick(player, decision.target, speed, "pass", decision.receiver_id)
+            return
+        speed = 0.75 if decision.action == "protect" else 1.45
+        self.move_toward(player, decision.target, speed)
+        self.attach_ball(player)
+        self.decision = f"{decision.action}: condução {team} #{player['id'] + 1}"
+
     def update_support(self, player: dict) -> None:
         team, player_id = player["team"], player["id"]
         attack = attack_direction(team)
         ball = self.ball_position()
         if player["keeper"]:
-            x = -attack * 4.08
-            self.move_toward(player, (x, clamp(ball[1], -0.44, 0.44)), 1.25)
+            if self.policy_mode == "planner":
+                ball_velocity = self.ball.getVelocity()
+                target = predict_goalkeeper_target(
+                    self.tactical_robot(player), ball,
+                    (float(ball_velocity[0]), float(ball_velocity[1])),
+                    -attack * FIELD_X,
+                )
+            else:
+                target = (-attack * 4.08, clamp(ball[1], -0.44, 0.44))
+            self.move_toward(player, target, 1.25)
             return
+        if self.owner is None and self.pending_pass is not None:
+            receiver_team, receiver_id, receive_target = self.pending_pass
+            if player["team"] == receiver_team and player["id"] == receiver_id:
+                self.move_toward(player, receive_target, 1.5)
+                return
         if self.owner is None:
             chaser = self.nearest_player(ball, team, exclude_keeper=True)
             if chaser["id"] == player_id:
@@ -272,9 +359,48 @@ class Match:
         carrier = self.players[self.owner]
         carrier_position = self.player_position(carrier)
         if carrier["team"] == team:
+            if self.policy_mode == "planner":
+                teammates = tuple(
+                    self.tactical_robot(other)
+                    for other in self.players.values()
+                    if other["team"] == team and other["id"] != carrier["id"] and not other["keeper"]
+                )
+                opponents = tuple(
+                    self.tactical_robot(other)
+                    for other in self.players.values()
+                    if other["team"] != team
+                )
+                target = support_target(
+                    self.tactical_robot(player), self.tactical_robot(carrier),
+                    teammates, opponents, attack,
+                )
+                self.move_toward(player, target, 1.1)
+                return
             lane = -1.0 if player_id % 2 else 1.0
             self.move_toward(player, (clamp(carrier_position[0] + attack * (0.65 + player_id * 0.08), -3.95, 3.95), clamp(carrier_position[1] + lane, -2.35, 2.35)), 1.1)
             return
+        if self.policy_mode == "planner":
+            defenders = tuple(
+                self.tactical_robot(other)
+                for other in self.players.values()
+                if other["team"] == team and not other["keeper"]
+            )
+            threats = tuple(
+                self.tactical_robot(other)
+                for other in self.players.values()
+                if other["team"] != team and not other["keeper"]
+            )
+            own_goal_x = -attack * FIELD_X
+            assignment = assign_dynamic_marks(
+                defenders, threats, ball, own_goal_x,
+                attack_to_own_goal=-attack,
+            )
+            marked_id = assignment.get(player_id)
+            if marked_id is not None:
+                opponent_team = "yellow" if team == "blue" else "blue"
+                threat = self.players[(opponent_team, marked_id)]
+                self.move_toward(player, mark_target(self.tactical_robot(threat), own_goal_x), 1.3)
+                return
         chaser = self.nearest_player(carrier_position, team, exclude_keeper=True)
         if chaser["id"] == player_id:
             self.move_toward(player, carrier_position, 1.45)
@@ -328,6 +454,7 @@ class Match:
         candidate = self.nearest_player(ball_position)
         if distance(self.player_position(candidate), ball_position) <= 0.17 and ball_speed < 3.8:
             self.owner = (candidate["team"], candidate["id"])
+            self.pending_pass = None
             self.possession_changes += 1
             self.ball.setVelocity([0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
             self.log_event("possession", team=candidate["team"], player_id=candidate["id"] + 1)
