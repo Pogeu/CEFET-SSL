@@ -1,0 +1,32 @@
+#VRML_SIM R2027a utf8
+PROTO Robo06 [
+  field SFString name "Jogador"
+  field SFVec3f translation 0 0 0.055
+  field SFRotation rotation 0 0 1 0
+  field SFColor color 0.05 0.35 0.95
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    contactMaterial "robo"
+    children [
+      Shape {
+        appearance PBRAppearance { baseColor IS color roughness 0.85 }
+        geometry Cylinder { height 0.11 radius 0.09 }
+      }
+      Transform {
+        translation 0.061 0 0.056
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 1 1 1 }
+            geometry Box { size 0.033 0.047 0.002 }
+          }
+        ]
+      }
+    ]
+    boundingObject Cylinder { height 0.11 radius 0.09 }
+    physics Physics { density -1 mass 2.5 }
+  }
+}

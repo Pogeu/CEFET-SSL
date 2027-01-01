@@ -1,0 +1,75 @@
+{
+  "rolling_error_mm": [
+    1.92,
+    1.92,
+    1.92
+  ],
+  "ausente": {
+    "on_target": 28,
+    "outcomes": {
+      "blue": 14,
+      "yellow": 14,
+      "sem_desfecho": 4,
+      "out": 8
+    },
+    "saves": 0,
+    "by_geometry": {},
+    "rebounds": 0,
+    "retained": 0,
+    "goals_after_contact": 0,
+    "peak_m_s": 6.3
+  },
+  "seguidor": {
+    "on_target": 28,
+    "outcomes": {
+      "blue": 12,
+      "yellow": 12,
+      "em_campo": 8,
+      "out": 8
+    },
+    "saves": 4,
+    "by_geometry": {
+      "curto": 4
+    },
+    "rebounds": 4,
+    "retained": 0,
+    "goals_after_contact": 4,
+    "peak_m_s": 6.3
+  },
+  "linha": {
+    "on_target": 28,
+    "outcomes": {
+      "em_campo": 8,
+      "blue": 12,
+      "yellow": 12,
+      "out": 8
+    },
+    "saves": 4,
+    "by_geometry": {
+      "frontal": 4
+    },
+    "rebounds": 4,
+    "retained": 0,
+    "goals_after_contact": 20,
+    "peak_m_s": 6.3
+  },
+  "plano": {
+    "on_target": 28,
+    "outcomes": {
+      "em_campo": 24,
+      "out": 12,
+      "blue": 2,
+      "yellow": 2
+    },
+    "saves": 24,
+    "by_geometry": {
+      "frontal": 8,
+      "diagonal": 8,
+      "curto": 8
+    },
+    "rebounds": 20,
+    "retained": 0,
+    "goals_after_contact": 0,
+    "peak_m_s": 6.3
+  }
+}

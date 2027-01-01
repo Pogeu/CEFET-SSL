@@ -1,0 +1,126 @@
+#VRML_SIM R2027a utf8
+EXTERNPROTO "../protos/Robo06.proto"
+WorldInfo {
+  coordinateSystem "ENU"
+  basicTimeStep 8
+  randomSeed 17
+  contactProperties [
+    ContactProperties { material1 "bola" material2 "campo" coulombFriction 0 bounce 0 }
+    ContactProperties { material1 "robo" material2 "campo" coulombFriction 0 bounce 0 }
+    ContactProperties { material1 "robo" material2 "robo" coulombFriction 0.25 bounce 0.02 }
+    ContactProperties { material1 "bola" material2 "robo" coulombFriction 0.2 bounce 0.18 }
+  ]
+}
+Viewpoint {
+  orientation 0.57735026919 0.57735026919 -0.57735026919 2.09439510239
+  position 0 0 16
+  fieldOfView 0.82
+}
+Background { skyColor [ 0.1 0.12 0.16 ] }
+DirectionalLight { direction -0.2 -0.1 -1 intensity 0.8 ambientIntensity 0.65 }
+DEF CAMPO Solid {
+  name "Campo com área de escape"
+  translation 0 0 -0.025
+  contactMaterial "campo"
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.045 0.22 0.11 roughness 1 }
+      geometry Box { size 11 8 0.05 }
+    }
+    Transform {
+      translation 0 0 0.0255
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.95 } geometry Box { size 0.01 6 0.001 } } ]
+    }
+    Transform {
+      translation 4.5 0 0.0255
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.95 } geometry Box { size 0.01 6 0.001 } } ]
+    }
+    Transform {
+      translation 0 3 0.0255
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.95 } geometry Box { size 9 0.01 0.001 } } ]
+    }
+    Transform {
+      translation 3.5 0 0.0255
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.95 } geometry Box { size 0.01 2 0.001 } } ]
+    }
+    Transform {
+      translation 4 1 0.0255
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.95 } geometry Box { size 1 0.01 0.001 } } ]
+    }
+    Transform {
+      translation 4 -1 0.0255
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.95 } geometry Box { size 1 0.01 0.001 } } ]
+    }
+    Transform {
+      translation -4.5 0 0.0255
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.95 } geometry Box { size 0.01 6 0.001 } } ]
+    }
+    Transform {
+      translation 0 -3 0.0255
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.95 } geometry Box { size 9 0.01 0.001 } } ]
+    }
+    Transform {
+      translation -3.5 0 0.0255
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.95 } geometry Box { size 0.01 2 0.001 } } ]
+    }
+    Transform {
+      translation -4 1 0.0255
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.95 } geometry Box { size 1 0.01 0.001 } } ]
+    }
+    Transform {
+      translation -4 -1 0.0255
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.95 } geometry Box { size 1 0.01 0.001 } } ]
+    }
+  ]
+  boundingObject Box { size 11 8 0.05 }
+}
+Solid {
+  name "poste -1 -1"
+  translation -4.5 -0.512 0.08
+  children [ Shape { appearance PBRAppearance { baseColor 1 1 1 } geometry Cylinder { radius 0.012 height 0.16 } } ]
+  boundingObject Cylinder { radius 0.012 height 0.16 }
+}
+Solid {
+  name "poste -1 1"
+  translation -4.5 0.512 0.08
+  children [ Shape { appearance PBRAppearance { baseColor 1 1 1 } geometry Cylinder { radius 0.012 height 0.16 } } ]
+  boundingObject Cylinder { radius 0.012 height 0.16 }
+}
+Solid {
+  name "poste 1 -1"
+  translation 4.5 -0.512 0.08
+  children [ Shape { appearance PBRAppearance { baseColor 1 1 1 } geometry Cylinder { radius 0.012 height 0.16 } } ]
+  boundingObject Cylinder { radius 0.012 height 0.16 }
+}
+Solid {
+  name "poste 1 1"
+  translation 4.5 0.512 0.08
+  children [ Shape { appearance PBRAppearance { baseColor 1 1 1 } geometry Cylinder { radius 0.012 height 0.16 } } ]
+  boundingObject Cylinder { radius 0.012 height 0.16 }
+}
+DEF BOLA Solid {
+  name "Bola"
+  translation 0 0 0.0215
+  contactMaterial "bola"
+  children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0.04 } geometry Sphere { radius 0.0215 subdivision 3 } } ]
+  boundingObject Sphere { radius 0.0215 }
+  physics Physics { density -1 mass 0.046 }
+}
+DEF BLUE_0 Robo06 { name "BLUE 0" translation -3 -2.5 0.055 }
+DEF BLUE_1 Robo06 { name "BLUE 1" translation -3 -1.5 0.055 }
+DEF BLUE_2 Robo06 { name "BLUE 2" translation -3 -0.5 0.055 }
+DEF BLUE_3 Robo06 { name "BLUE 3" translation -3 0.5 0.055 }
+DEF BLUE_4 Robo06 { name "BLUE 4" translation -3 1.5 0.055 }
+DEF BLUE_5 Robo06 { name "BLUE 5" translation -3 2.5 0.055 }
+DEF YELLOW_0 Robo06 { name "YELLOW 0" translation 3 -2.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
+DEF YELLOW_1 Robo06 { name "YELLOW 1" translation 3 -1.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
+DEF YELLOW_2 Robo06 { name "YELLOW 2" translation 3 -0.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
+DEF YELLOW_3 Robo06 { name "YELLOW 3" translation 3 0.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
+DEF YELLOW_4 Robo06 { name "YELLOW 4" translation 3 1.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
+DEF YELLOW_5 Robo06 { name "YELLOW 5" translation 3 2.5 0.055 rotation 0 0 1 3.14159 color 1 0.8 0.08 }
+Robot {
+  name "Laboratório SSL"
+  translation 0 0 20
+  controller "laboratorio"
+  supervisor TRUE
+}
