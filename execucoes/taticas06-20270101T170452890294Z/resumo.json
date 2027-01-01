@@ -1,0 +1,222 @@
+{
+  "calibration": [
+    {
+      "test_offset": -0.8,
+      "n_train": 108,
+      "n_test": 125,
+      "positives": 103,
+      "coefficients": [
+        1.703858409037763,
+        -1.2096640448134106,
+        0.8459719418293584,
+        0.1590266865237667
+      ],
+      "brier_base": 0.15538271604938272,
+      "brier_model": 0.13229316859218385
+    },
+    {
+      "test_offset": 0.0,
+      "n_train": 159,
+      "n_test": 74,
+      "positives": 55,
+      "coefficients": [
+        1.5012333719824464,
+        -0.7235134606002307,
+        0.7532716970786784,
+        -0.11615646260796797
+      ],
+      "brier_base": 0.19325430806384883,
+      "brier_model": 0.1540265844442252
+    },
+    {
+      "test_offset": 0.8,
+      "n_train": 199,
+      "n_test": 34,
+      "positives": 23,
+      "coefficients": [
+        1.9409654830146792,
+        -1.340337404981334,
+        0.625400397676628,
+        0.045428792983428466
+      ],
+      "brier_base": 0.23266420782600558,
+      "brier_model": 0.2302251053502739
+    }
+  ],
+  "excluded": {
+    "unresolved": 2
+  },
+  "all": {
+    "cases": 72,
+    "decisions": {
+      "shoot": 42,
+      "advance": 22,
+      "pass": 8
+    },
+    "direct_mm": 262.9830500860609,
+    "predicted_mm": 0.07865170903094397,
+    "direct_blocked": 2,
+    "predicted_blocked": 10,
+    "center_blocked": 44,
+    "angular_blocked": 0,
+    "angular_abstained": 0
+  },
+  "perturbed": {
+    "cases": 72,
+    "decisions": {
+      "shoot": 42,
+      "advance": 22,
+      "pass": 8
+    },
+    "direct_mm": 182.76565604153072,
+    "predicted_mm": 101.24697602409289,
+    "direct_blocked": 0,
+    "predicted_blocked": 10,
+    "center_blocked": 20,
+    "angular_blocked": 2,
+    "angular_abstained": 0
+  },
+  "scenarios": {
+    "linha": {
+      "cases": 24,
+      "decisions": {
+        "shoot": 8,
+        "advance": 14,
+        "pass": 2
+      },
+      "direct_mm": 262.9830500860609,
+      "predicted_mm": 0.07865170903094397,
+      "direct_blocked": 0,
+      "predicted_blocked": 0,
+      "center_blocked": 12,
+      "angular_blocked": 0,
+      "angular_abstained": 0
+    },
+    "pressao": {
+      "cases": 24,
+      "decisions": {
+        "shoot": 24
+      },
+      "direct_mm": 262.9830500860609,
+      "predicted_mm": 0.07865170903094397,
+      "direct_blocked": 2,
+      "predicted_blocked": 10,
+      "center_blocked": 12,
+      "angular_blocked": 0,
+      "angular_abstained": 0
+    },
+    "cruzamento": {
+      "cases": 24,
+      "decisions": {
+        "advance": 8,
+        "pass": 6,
+        "shoot": 10
+      },
+      "direct_mm": 262.9830500860609,
+      "predicted_mm": 0.07865170903094397,
+      "direct_blocked": 0,
+      "predicted_blocked": 0,
+      "center_blocked": 20,
+      "angular_blocked": 0,
+      "angular_abstained": 0
+    }
+  },
+  "marking": [
+    {
+      "layout": "linha",
+      "side": -1,
+      "switch_cost": 0.0,
+      "switches": 0,
+      "distance_m": 0.5145566916638908,
+      "max_m": 0.7202211932047544
+    },
+    {
+      "layout": "linha",
+      "side": -1,
+      "switch_cost": 0.12,
+      "switches": 0,
+      "distance_m": 0.5145566916638908,
+      "max_m": 0.7202211932047544
+    },
+    {
+      "layout": "linha",
+      "side": 1,
+      "switch_cost": 0.0,
+      "switches": 0,
+      "distance_m": 0.5145566916638908,
+      "max_m": 0.7202211932047544
+    },
+    {
+      "layout": "linha",
+      "side": 1,
+      "switch_cost": 0.12,
+      "switches": 0,
+      "distance_m": 0.5145566916638908,
+      "max_m": 0.7202211932047544
+    },
+    {
+      "layout": "pressao",
+      "side": -1,
+      "switch_cost": 0.0,
+      "switches": 80,
+      "distance_m": 0.6481005125196935,
+      "max_m": 0.8108245201879271
+    },
+    {
+      "layout": "pressao",
+      "side": -1,
+      "switch_cost": 0.12,
+      "switches": 0,
+      "distance_m": 0.6644521022409245,
+      "max_m": 0.837251451025949
+    },
+    {
+      "layout": "pressao",
+      "side": 1,
+      "switch_cost": 0.0,
+      "switches": 80,
+      "distance_m": 0.6481005125196935,
+      "max_m": 0.8108245201879271
+    },
+    {
+      "layout": "pressao",
+      "side": 1,
+      "switch_cost": 0.12,
+      "switches": 0,
+      "distance_m": 0.6644521022409245,
+      "max_m": 0.837251451025949
+    },
+    {
+      "layout": "cruzamento",
+      "side": -1,
+      "switch_cost": 0.0,
+      "switches": 10,
+      "distance_m": 0.5763654937076211,
+      "max_m": 0.8218890254237902
+    },
+    {
+      "layout": "cruzamento",
+      "side": -1,
+      "switch_cost": 0.12,
+      "switches": 2,
+      "distance_m": 0.5802739090337663,
+      "max_m": 0.8615275812335809
+    },
+    {
+      "layout": "cruzamento",
+      "side": 1,
+      "switch_cost": 0.0,
+      "switches": 10,
+      "distance_m": 0.5763654937076211,
+      "max_m": 0.8218890254237902
+    },
+    {
+      "layout": "cruzamento",
+      "side": 1,
+      "switch_cost": 0.12,
+      "switches": 2,
+      "distance_m": 0.5802739090337663,
+      "max_m": 0.8615275812335809
+    }
+  ]
+}
