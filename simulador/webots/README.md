@@ -1,5 +1,7 @@
 # Simulador RoboCup SSL em Webots
 
+Para a V0.6, consulte o [laboratório de física e duelos](../../docs/versoes/V06.md). O comando `python3 -m simulador.webots.laboratorio --suite fisica` abre uma bateria em Docker sem interface e salva os replays em uma nova pasta de `execucoes/`. As instruções seguintes tratam do simulador interativo anterior.
+
 O Webots passa a ser o simulador principal para o desenvolvimento futuro. O algoritmo e os experimentos ficam em Python; Webots fornece o mundo 3D, colisões e dinâmica da bola. O HTML atual permanece como visualizador compatível enquanto os replays Python/Webots são ligados à página do projeto.
 
 ## Primeira versão
