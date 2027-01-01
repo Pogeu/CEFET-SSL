@@ -136,10 +136,10 @@ class Game:
             data.update(team=key[0], player=key[1])
         self.events.append(dict(tick=self.tick, round=self.round, event=event, **data))
 
-    def reset(self, team):
+    def reset(self, team, *, free=None):
         self.round += 1
-        ball, positions = formation(team, self.case["offset"], self.case.get("open_play", False),
-                                    self.case.get("reserved", False))
+        ball, positions = free or formation(team, self.case["offset"], self.case.get("open_play", False),
+                                            self.case.get("reserved", False))
         self.pitch.reset(ball, positions)
         self.heading = {k: a for k, (x,y,a) in positions.items()}
         self.vel = dict.fromkeys(positions, (0., 0.))
@@ -155,11 +155,13 @@ class Game:
         self.log("restart", team=team)
         if self.ref:
             commands = ["STOP", "PREPARE_KICKOFF_" + team.upper(), "NORMAL_START"]
+            if free:
+                commands = ["STOP", "DIRECT_FREE_" + team.upper()]
             if self.round == 1:
                 commands.insert(0, "HALT")
             for cmd in commands:
                 state = self.referee(cmd)
-                if state.command != cmd or state.playing != (cmd == "NORMAL_START"):
+                if state.command != cmd or state.playing != (cmd == "NORMAL_START" or cmd.startswith("DIRECT_FREE_")):
                     raise ValueError("Estado inesperado do GC na saída")
                 self.pitch.step()
                 self.pitch.step()

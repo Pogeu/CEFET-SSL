@@ -134,6 +134,9 @@ def main():
                 for case in manifest["cases"]:
                     for mode in modes:
                         print(json.dumps(launch(pitch, case, mode), separators=(",", ":")), file=out, flush=True)
+        elif manifest["suite"] == "longa":
+            from simulador.webots.partida07 import run
+            run(pitch, manifest, path)
         elif manifest["suite"] == "recepcao":
             from simulador.webots.recepcao06 import run
             run(pitch, manifest, path)

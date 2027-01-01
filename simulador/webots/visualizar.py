@@ -15,12 +15,17 @@ PUBLIC_EVENTS = {"goal", "out", "pass", "shoot", "restart", "possession", "refer
 def catalog():
     items = []
     for path in DATA.glob("v0[67]-*/jogos.jsonl"):
+        if path.parent.name.startswith("v07-piloto-"):
+            continue
         if not (path.parent / "resumo.json").is_file() or not path.resolve().is_relative_to(DATA):
             continue
         for line in path.read_text().splitlines():
             row = json.loads(line)
             case = row["case"]
-            title = path.parent.name.rsplit("-",1)[0] + " · " + str(case["id"] + 1)
+            title = ("V0.7 · Partida " + str(case["id"] + 1) if path.parent.name.startswith("v07-rodada-")
+                     else path.parent.name.rsplit("-",1)[0] + " · " + str(case["id"] + 1))
+            if path.parent.name.startswith("v07-exibicao-"):
+                title = "V0.7 · Exibição"
             events = [e for e in row["events"] if e["event"] in PUBLIC_EVENTS]
             items.append(dict(name=title, seconds=case["seconds"], policies=case["policies"],
                               frames=row["frames"], events=events, score=row["score"],
