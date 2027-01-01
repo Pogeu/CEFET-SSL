@@ -1,0 +1,19 @@
+{
+  "format": "cefet-ssl-webots-replay-v1",
+  "simulator": "Webots R2027a",
+  "mode": "auto",
+  "policy_mode": "trained",
+  "score": {
+    "blue": 45,
+    "yellow": 44
+  },
+  "goals": 89,
+  "shots": 89,
+  "passes": 0,
+  "possession_changes": 0,
+  "rounds_started": 90,
+  "exit_reason": "webots_closed",
+  "simulated_seconds": 595.536,
+  "goal_conversion": 1.0,
+  "goals_per_minute": 8.967
+}
