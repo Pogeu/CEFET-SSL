@@ -1,0 +1,23 @@
+{
+  "hibrido-tatico": {
+    "hibrido": {
+      "restart": 4,
+      "arrival": 6,
+      "touch": 70,
+      "possession": 7,
+      "decision": 23,
+      "loss": 7,
+      "episodes": 1,
+      "suggestions": 23,
+      "different": 15
+    },
+    "tatico": {
+      "arrival": 7,
+      "touch": 30,
+      "possession": 2,
+      "decision": 6,
+      "loss": 2,
+      "episodes": 1
+    }
+  }
+}

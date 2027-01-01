@@ -1,0 +1,404 @@
+{
+  "suite": "duelos",
+  "official": false,
+  "image": "sha256:d978cf0782c45d8acd65d57463e05be07d41c09a321f030284c665f44c94404f",
+  "step": 0.008,
+  "cases": [
+    {
+      "id": 0,
+      "offset": 0.0,
+      "kickoff": "blue",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "tatico",
+        "yellow": "v05"
+      }
+    },
+    {
+      "id": 1,
+      "offset": 0.0,
+      "kickoff": "yellow",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "tatico",
+        "yellow": "v05"
+      }
+    },
+    {
+      "id": 2,
+      "offset": 0.0,
+      "kickoff": "blue",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "tatico",
+        "blue": "v05"
+      }
+    },
+    {
+      "id": 3,
+      "offset": 0.0,
+      "kickoff": "yellow",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "tatico",
+        "blue": "v05"
+      }
+    },
+    {
+      "id": 4,
+      "offset": -0.65,
+      "kickoff": "blue",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "tatico",
+        "yellow": "v05"
+      }
+    },
+    {
+      "id": 5,
+      "offset": -0.65,
+      "kickoff": "yellow",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "tatico",
+        "yellow": "v05"
+      }
+    },
+    {
+      "id": 6,
+      "offset": -0.65,
+      "kickoff": "blue",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "tatico",
+        "blue": "v05"
+      }
+    },
+    {
+      "id": 7,
+      "offset": -0.65,
+      "kickoff": "yellow",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "tatico",
+        "blue": "v05"
+      }
+    },
+    {
+      "id": 8,
+      "offset": 0.65,
+      "kickoff": "blue",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "tatico",
+        "yellow": "v05"
+      }
+    },
+    {
+      "id": 9,
+      "offset": 0.65,
+      "kickoff": "yellow",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "tatico",
+        "yellow": "v05"
+      }
+    },
+    {
+      "id": 10,
+      "offset": 0.65,
+      "kickoff": "blue",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "tatico",
+        "blue": "v05"
+      }
+    },
+    {
+      "id": 11,
+      "offset": 0.65,
+      "kickoff": "yellow",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "tatico",
+        "blue": "v05"
+      }
+    },
+    {
+      "id": 12,
+      "offset": 0.0,
+      "kickoff": "blue",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "hibrido",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 13,
+      "offset": 0.0,
+      "kickoff": "yellow",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "hibrido",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 14,
+      "offset": 0.0,
+      "kickoff": "blue",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "hibrido",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 15,
+      "offset": 0.0,
+      "kickoff": "yellow",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "hibrido",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 16,
+      "offset": -0.65,
+      "kickoff": "blue",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "hibrido",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 17,
+      "offset": -0.65,
+      "kickoff": "yellow",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "hibrido",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 18,
+      "offset": -0.65,
+      "kickoff": "blue",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "hibrido",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 19,
+      "offset": -0.65,
+      "kickoff": "yellow",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "hibrido",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 20,
+      "offset": 0.65,
+      "kickoff": "blue",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "hibrido",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 21,
+      "offset": 0.65,
+      "kickoff": "yellow",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "hibrido",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 22,
+      "offset": 0.65,
+      "kickoff": "blue",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "hibrido",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 23,
+      "offset": 0.65,
+      "kickoff": "yellow",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "hibrido",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 24,
+      "offset": 0.0,
+      "kickoff": "blue",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "progressivo",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 25,
+      "offset": 0.0,
+      "kickoff": "yellow",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "progressivo",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 26,
+      "offset": 0.0,
+      "kickoff": "blue",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "progressivo",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 27,
+      "offset": 0.0,
+      "kickoff": "yellow",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "progressivo",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 28,
+      "offset": -0.65,
+      "kickoff": "blue",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "progressivo",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 29,
+      "offset": -0.65,
+      "kickoff": "yellow",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "progressivo",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 30,
+      "offset": -0.65,
+      "kickoff": "blue",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "progressivo",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 31,
+      "offset": -0.65,
+      "kickoff": "yellow",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "progressivo",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 32,
+      "offset": 0.65,
+      "kickoff": "blue",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "progressivo",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 33,
+      "offset": 0.65,
+      "kickoff": "yellow",
+      "candidate": "blue",
+      "seconds": 8,
+      "policies": {
+        "blue": "progressivo",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 34,
+      "offset": 0.65,
+      "kickoff": "blue",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "progressivo",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 35,
+      "offset": 0.65,
+      "kickoff": "yellow",
+      "candidate": "yellow",
+      "seconds": 8,
+      "policies": {
+        "yellow": "progressivo",
+        "blue": "tatico"
+      }
+    }
+  ]
+}

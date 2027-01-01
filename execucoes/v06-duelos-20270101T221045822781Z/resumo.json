@@ -1,0 +1,74 @@
+{
+  "tatico-v05": {
+    "tatico": {
+      "restart": 12,
+      "arrival": 65,
+      "touch": 573,
+      "possession": 33,
+      "decision": 102,
+      "loss": 15,
+      "episodes": 12,
+      "shoot": 15,
+      "goal": 4,
+      "pass": 1
+    },
+    "v05": {
+      "arrival": 70,
+      "touch": 488,
+      "restart": 12,
+      "possession": 33,
+      "decision": 83,
+      "loss": 33,
+      "episodes": 12
+    }
+  },
+  "hibrido-tatico": {
+    "hibrido": {
+      "restart": 12,
+      "arrival": 38,
+      "touch": 346,
+      "possession": 27,
+      "decision": 75,
+      "loss": 19,
+      "episodes": 12,
+      "suggestions": 75,
+      "different": 44,
+      "shoot": 8,
+      "goal": 2
+    },
+    "tatico": {
+      "arrival": 47,
+      "touch": 333,
+      "possession": 23,
+      "decision": 55,
+      "loss": 18,
+      "episodes": 12,
+      "restart": 11,
+      "shoot": 5
+    }
+  },
+  "progressivo-tatico": {
+    "progressivo": {
+      "restart": 11,
+      "arrival": 47,
+      "touch": 387,
+      "possession": 25,
+      "decision": 65,
+      "loss": 19,
+      "episodes": 12,
+      "suggestions": 65,
+      "different": 44,
+      "shoot": 6
+    },
+    "tatico": {
+      "arrival": 42,
+      "touch": 412,
+      "possession": 31,
+      "decision": 76,
+      "loss": 24,
+      "episodes": 12,
+      "restart": 11,
+      "shoot": 7
+    }
+  }
+}

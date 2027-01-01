@@ -116,11 +116,15 @@ class Control:
     last_touch: float | None = None
     held: bool = False
 
+    def can_damp(self, now: float) -> bool:
+        """Só persiste após toque alinhado. update apaga o toque em perda e disputa."""
+        return self.last_touch is not None and 0 <= now - self.last_touch <= .0400001
+
     def update(self, now: float, *, distance: float, angle: float, relative: float,
                touch: bool, contested: bool = False, visible: bool = True) -> bool:
         if touch:
             self.last_touch = now
-        recent = self.last_touch is not None and now - self.last_touch <= .0400001
+        recent = self.can_damp(now)
         if (not visible or contested or not recent or distance > .125 or
                 abs(angle) > .45 or relative > .65):
             self.since = None
@@ -133,3 +137,9 @@ class Control:
         else:
             self.held = now - self.since >= .2 - 1e-9
         return self.held
+
+
+def dribbler(command: Point, heading: float, offset: Point) -> Point:
+    """Velocidade alvo planar para amortecer o toque na face frontal do robô."""
+    return (command[0] + 32*(.108*math.cos(heading)-offset[0]),
+            command[1] + 32*(.108*math.sin(heading)-offset[1]))

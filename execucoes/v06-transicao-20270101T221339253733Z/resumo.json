@@ -1,0 +1,90 @@
+{
+  "tatico-v05": {
+    "tatico": {
+      "restart": 16,
+      "arrival": 69,
+      "touch": 534,
+      "possession": 38,
+      "decision": 152,
+      "pass": 17,
+      "loss": 18,
+      "episodes": 12,
+      "other": 7,
+      "release": 2,
+      "intercepted": 7
+    },
+    "v05": {
+      "arrival": 50,
+      "touch": 301,
+      "episodes": 12,
+      "restart": 9,
+      "possession": 19,
+      "decision": 67,
+      "pass": 13,
+      "intercepted": 11,
+      "loss": 6,
+      "release": 1
+    }
+  },
+  "hibrido-tatico": {
+    "hibrido": {
+      "restart": 10,
+      "arrival": 63,
+      "touch": 489,
+      "possession": 28,
+      "decision": 86,
+      "release": 4,
+      "loss": 19,
+      "episodes": 12,
+      "suggestions": 86,
+      "different": 30,
+      "pass": 7,
+      "intercepted": 2,
+      "shoot": 1
+    },
+    "tatico": {
+      "arrival": 63,
+      "touch": 476,
+      "episodes": 12,
+      "restart": 12,
+      "possession": 27,
+      "decision": 89,
+      "pass": 12,
+      "intercepted": 5,
+      "loss": 15,
+      "other": 1,
+      "intended": 2
+    }
+  },
+  "progressivo-tatico": {
+    "progressivo": {
+      "restart": 6,
+      "arrival": 61,
+      "touch": 368,
+      "possession": 25,
+      "decision": 76,
+      "release": 2,
+      "loss": 18,
+      "shoot": 2,
+      "episodes": 12,
+      "suggestions": 76,
+      "different": 24,
+      "pass": 5,
+      "intercepted": 2
+    },
+    "tatico": {
+      "arrival": 69,
+      "touch": 451,
+      "episodes": 12,
+      "restart": 14,
+      "possession": 30,
+      "decision": 105,
+      "pass": 13,
+      "loss": 13,
+      "intercepted": 5,
+      "intended": 3,
+      "shoot": 2,
+      "other": 1
+    }
+  }
+}

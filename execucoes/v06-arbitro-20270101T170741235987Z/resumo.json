@@ -1,0 +1,26 @@
+{
+  "hibrido-tatico": {
+    "hibrido": {
+      "restart": 2,
+      "arrival": 5,
+      "touch": 53,
+      "possession": 7,
+      "decision": 12,
+      "loss": 6,
+      "shoot": 1,
+      "goal": 1,
+      "episodes": 1,
+      "suggestions": 12,
+      "different": 8
+    },
+    "tatico": {
+      "arrival": 4,
+      "touch": 40,
+      "restart": 2,
+      "possession": 3,
+      "decision": 8,
+      "loss": 2,
+      "episodes": 1
+    }
+  }
+}

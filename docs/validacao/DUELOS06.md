@@ -1,0 +1,14 @@
+# V0.6 · transferência ao Webots
+
+Critério fixado após o teste de goleiro e antes dos duelos com os novos modelos. Os ensaios 3 × 3 de treinamento usam dinâmica simplificada. Nesta etapa a política recebe estado do Webots 6 × 6 e sugere uma ação apenas no momento de decisão do portador. Usar o ator original da semente 601. A tática pode rejeitar a sugestão. Não selecionar outros pesos com base nestes duelos.
+
+- Comparar tática V0.6 contra o seletor e a marcação da V0.5 congelados. Depois comparar a mesma V0.6 com e sem a dica MAPPO. Os dois lados usam a mesma física, movimento, domínio e goleiro de cobertura, que passou de 32 a 44 defesas em 60 lançamentos elegíveis na bateria expandida. Assim o primeiro contraste inclui a mudança do passe, chute e marcação. O segundo mede o efeito da dica integrada, sem isolar o treino 3 × 3.
+- Disputas de 8 s de bola em jogo, em três deslocamentos laterais relativos à equipe de saída (0 e ±0,65 m), alternando cores e saídas, 12 episódios por comparação. Todas as cenas acontecem fora do simulador de treinamento. Empregar os pilotos para depurar interação e preservar diagnósticos separadamente. Saldo de gols e posse sustentada no destinatário são resultados principais. Registrar tentativas, chutes, chegadas, perdas, sugestões rejeitadas e custo do controle. Examinar o que ocorre em jogos sem ação efetiva.
+- Após um gol, reposicionar para saída da equipe que o sofreu. Após uma saída de campo, repor em exercício de centro para a outra equipe em relação ao último toque. O teste com árbitro é separado da bateria determinística. O Supervisor fornece os eventos, o SSL Game Controller decide a liberação e confirma o placar. O exercício de reposição não substitui a regra de lateral.
+- Conferir que o estado de controle não aparece sem contato, reinícios não herdam posse, o placar coincide com os eventos e a soma dos ciclos coincide com a duração. Mostrar estatísticas descritivas. As três formações exploratórias e a curta duração não sustentam promoção automática.
+
+## Extensão antes da bateria
+
+O primeiro treino em GPU não escolheu passes no teste determinístico. Adicionamos uma terceira comparação de 12 episódios entre a V0.6 e a mesma V0.6 com dica do ator 601 do treino com recompensa de recepção progressiva. Conservar os três contrastes. O controle não pode ser promovido pela escolha do maior saldo observado. A sugestão acrescenta 0,075 à utilidade de uma opção já viável. Diferença entre sugestão e ação representa divergência, sem concluir que a ação estava bloqueada.
+
+No primeiro piloto, em várias sequências a decisão de chutar apareceu e o portador perdeu o controle antes de girar. A 9 rad/s, a extremidade frontal a 11 cm pode atingir velocidade tangencial de 0,99 m/s, acima dos 0,65 m/s relativos permitidos. Limitamos o giro durante aquisição e domínio a 3,6 rad/s, sem afrouxar o critério de controle.

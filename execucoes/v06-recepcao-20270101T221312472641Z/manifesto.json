@@ -1,0 +1,296 @@
+{
+  "suite": "recepcao",
+  "official": false,
+  "image": "sha256:d978cf0782c45d8acd65d57463e05be07d41c09a321f030284c665f44c94404f",
+  "step": 0.008,
+  "cases": [
+    {
+      "mode": "livre",
+      "geometry": "parado",
+      "side": -1,
+      "speed": 3.0
+    },
+    {
+      "mode": "livre",
+      "geometry": "parado",
+      "side": -1,
+      "speed": 4.5
+    },
+    {
+      "mode": "livre",
+      "geometry": "parado",
+      "side": 1,
+      "speed": 3.0
+    },
+    {
+      "mode": "livre",
+      "geometry": "parado",
+      "side": 1,
+      "speed": 4.5
+    },
+    {
+      "mode": "livre",
+      "geometry": "movel",
+      "side": -1,
+      "speed": 3.0
+    },
+    {
+      "mode": "livre",
+      "geometry": "movel",
+      "side": -1,
+      "speed": 4.5
+    },
+    {
+      "mode": "livre",
+      "geometry": "movel",
+      "side": 1,
+      "speed": 3.0
+    },
+    {
+      "mode": "livre",
+      "geometry": "movel",
+      "side": 1,
+      "speed": 4.5
+    },
+    {
+      "mode": "livre",
+      "geometry": "lateral",
+      "side": -1,
+      "speed": 3.0
+    },
+    {
+      "mode": "livre",
+      "geometry": "lateral",
+      "side": -1,
+      "speed": 4.5
+    },
+    {
+      "mode": "livre",
+      "geometry": "lateral",
+      "side": 1,
+      "speed": 3.0
+    },
+    {
+      "mode": "livre",
+      "geometry": "lateral",
+      "side": 1,
+      "speed": 4.5
+    },
+    {
+      "mode": "livre",
+      "geometry": "erro",
+      "side": -1,
+      "speed": 3.0
+    },
+    {
+      "mode": "livre",
+      "geometry": "erro",
+      "side": -1,
+      "speed": 4.5
+    },
+    {
+      "mode": "livre",
+      "geometry": "erro",
+      "side": 1,
+      "speed": 3.0
+    },
+    {
+      "mode": "livre",
+      "geometry": "erro",
+      "side": 1,
+      "speed": 4.5
+    },
+    {
+      "mode": "lento",
+      "geometry": "parado",
+      "side": -1,
+      "speed": 3.0
+    },
+    {
+      "mode": "lento",
+      "geometry": "parado",
+      "side": -1,
+      "speed": 4.5
+    },
+    {
+      "mode": "lento",
+      "geometry": "parado",
+      "side": 1,
+      "speed": 3.0
+    },
+    {
+      "mode": "lento",
+      "geometry": "parado",
+      "side": 1,
+      "speed": 4.5
+    },
+    {
+      "mode": "lento",
+      "geometry": "movel",
+      "side": -1,
+      "speed": 3.0
+    },
+    {
+      "mode": "lento",
+      "geometry": "movel",
+      "side": -1,
+      "speed": 4.5
+    },
+    {
+      "mode": "lento",
+      "geometry": "movel",
+      "side": 1,
+      "speed": 3.0
+    },
+    {
+      "mode": "lento",
+      "geometry": "movel",
+      "side": 1,
+      "speed": 4.5
+    },
+    {
+      "mode": "lento",
+      "geometry": "lateral",
+      "side": -1,
+      "speed": 3.0
+    },
+    {
+      "mode": "lento",
+      "geometry": "lateral",
+      "side": -1,
+      "speed": 4.5
+    },
+    {
+      "mode": "lento",
+      "geometry": "lateral",
+      "side": 1,
+      "speed": 3.0
+    },
+    {
+      "mode": "lento",
+      "geometry": "lateral",
+      "side": 1,
+      "speed": 4.5
+    },
+    {
+      "mode": "lento",
+      "geometry": "erro",
+      "side": -1,
+      "speed": 3.0
+    },
+    {
+      "mode": "lento",
+      "geometry": "erro",
+      "side": -1,
+      "speed": 4.5
+    },
+    {
+      "mode": "lento",
+      "geometry": "erro",
+      "side": 1,
+      "speed": 3.0
+    },
+    {
+      "mode": "lento",
+      "geometry": "erro",
+      "side": 1,
+      "speed": 4.5
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "parado",
+      "side": -1,
+      "speed": 3.0
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "parado",
+      "side": -1,
+      "speed": 4.5
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "parado",
+      "side": 1,
+      "speed": 3.0
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "parado",
+      "side": 1,
+      "speed": 4.5
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "movel",
+      "side": -1,
+      "speed": 3.0
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "movel",
+      "side": -1,
+      "speed": 4.5
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "movel",
+      "side": 1,
+      "speed": 3.0
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "movel",
+      "side": 1,
+      "speed": 4.5
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "lateral",
+      "side": -1,
+      "speed": 3.0
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "lateral",
+      "side": -1,
+      "speed": 4.5
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "lateral",
+      "side": 1,
+      "speed": 3.0
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "lateral",
+      "side": 1,
+      "speed": 4.5
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "erro",
+      "side": -1,
+      "speed": 3.0
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "erro",
+      "side": -1,
+      "speed": 4.5
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "erro",
+      "side": 1,
+      "speed": 3.0
+    },
+    {
+      "mode": "amortecido",
+      "geometry": "erro",
+      "side": 1,
+      "speed": 4.5
+    }
+  ]
+}

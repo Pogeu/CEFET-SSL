@@ -1,0 +1,44 @@
+{
+  "livre_frontal": {
+    "n": 8,
+    "retained": 0,
+    "arrival": 8,
+    "touch": 8,
+    "control": 0
+  },
+  "livre_negativo": {
+    "n": 8,
+    "retained": 0,
+    "arrival": 4,
+    "touch": 4,
+    "control": 0
+  },
+  "lento_frontal": {
+    "n": 8,
+    "retained": 8,
+    "arrival": 8,
+    "touch": 8,
+    "control": 8
+  },
+  "lento_negativo": {
+    "n": 8,
+    "retained": 0,
+    "arrival": 4,
+    "touch": 4,
+    "control": 0
+  },
+  "amortecido_frontal": {
+    "n": 8,
+    "retained": 8,
+    "arrival": 8,
+    "touch": 8,
+    "control": 8
+  },
+  "amortecido_negativo": {
+    "n": 8,
+    "retained": 0,
+    "arrival": 4,
+    "touch": 4,
+    "control": 0
+  }
+}

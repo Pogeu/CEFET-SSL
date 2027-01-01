@@ -74,6 +74,9 @@ def audit(path: Path):
         if manifest["cases"] != shots(extra):
             raise ValueError("Condições diferentes do protocolo")
         result = summarize_shots(path, extra)
+    elif manifest["suite"] == "recepcao":
+        from .recepcao06 import summarize
+        result = summarize(path, manifest)
     else:
         from .jogo06 import summarize
         result = summarize(path, manifest)
@@ -98,6 +101,9 @@ def execute(suite, official=False):
         context = controller_container()
     if suite in ("fisica", "cobertura"):
         cases = shots(suite == "cobertura")
+    elif suite == "recepcao":
+        from .recepcao06 import trials
+        cases = trials()
     else:
         from .jogo06 import matches
         cases = matches(suite)
@@ -121,7 +127,8 @@ def execute(suite, official=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", choices=["fisica", "cobertura", "piloto", "duelos", "arbitro"], default="fisica")
+    parser.add_argument("--suite", choices=["fisica", "cobertura", "recepcao", "piloto", "duelos",
+                                            "transicao", "arbitro"], default="fisica")
     parser.add_argument("--conferir", type=Path)
     args = parser.parse_args()
     if args.conferir:
