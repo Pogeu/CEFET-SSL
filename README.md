@@ -1,7 +1,17 @@
 # CEFET · RoboCup Small Size League
-**Versão experimental 0.4.1 · somente simulação**
+**V0.5.1 experimental · somente simulação**
 
 Projeto de estratégia e controle para RoboCup Small Size League. Todo controle descrito aqui é executado em simulação.
+
+## Pesquisa e validação
+
+- [Estado da arte em RoboCup SSL](docs/validacao/ESTADO_DA_ARTE.md) reúne os métodos das equipes, as fontes e os critérios para validar interceptação, domínio, passe, chute, defesa e aprendizado.
+- [Diário da V0.5.1](docs/versoes/V051.md) explica a correção de passes, o efeito da trava de 350 ms e quando a GPU acelerou a previsão em lote.
+- [Protocolo](docs/validacao/PROTOCOLO.md) e [resultados dos 39 episódios](execucoes/duelos-20270101T021806577017Z/relatorio.md) com placares, replays e tempos por ciclo.
+
+Para conferir o CSV contra os replays sem instalar o Webots, execute na raiz do projeto com Python 3.12.
+
+    python3 -m simulador.webots.auditoria execucoes/duelos-20270101T021806577017Z --conferir
 
 ## Veja o trabalho sem instalar nada
 Abra no navegador os arquivos da pasta offline. São cópias autônomas da entrega, independentes das alterações futuras no código.
