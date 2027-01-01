@@ -28,6 +28,8 @@ def trial(pitch, case):
     aim = unit((1.8-BALL-ROBOT)*side, vy*dt)
     first, frames = {}, []
     control = Control()
+    offset = (0., 0.)
+    v = (0., 0.)
     for i in range(STEPS):
         player.setVelocity([0., vy, 0., 0., 0., 0.])
         player.getField("rotation").setSFRotation([0., 0., 1., angle])

@@ -67,8 +67,10 @@ def summarize_shots(path, extra=False):
     return report
 
 
-def audit(path: Path):
+def audit(path: Path, *, create=False):
     manifest = json.loads((path / "manifesto.json").read_text())
+    if manifest["step"] != DT or manifest["official"] != (manifest["suite"] == "arbitro"):
+        raise ValueError("Passo ou modo de arbitragem divergente")
     if manifest["suite"] in ("fisica", "cobertura"):
         extra = manifest["suite"] == "cobertura"
         if manifest["cases"] != shots(extra):
@@ -84,8 +86,11 @@ def audit(path: Path):
     if report.exists():
         if result != json.loads(report.read_text()):
             raise ValueError("Resumo não coincide com os replays")
+    elif create:
+        with report.open("x") as file:
+            file.write(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     else:
-        report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+        raise FileNotFoundError("Sem resumo salvo para comparar")
     print(json.dumps(result, ensure_ascii=False))
 
 
@@ -122,13 +127,14 @@ def execute(suite, official=False):
             raise
     if not (path / "concluido").exists():
         raise RuntimeError(f"Execução interrompida. Consulte {path}/console.log")
-    audit(path)
+    audit(path, create=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--suite", choices=["fisica", "cobertura", "recepcao", "piloto", "duelos",
-                                            "transicao", "arbitro"], default="fisica")
+                                            "transicao", "aproximacao", "arbitro", "reserva",
+                                            "reserva-freio"], default="fisica")
     parser.add_argument("--conferir", type=Path)
     args = parser.parse_args()
     if args.conferir:

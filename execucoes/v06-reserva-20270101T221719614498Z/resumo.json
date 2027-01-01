@@ -1,0 +1,34 @@
+{
+  "progressivo-tatico": {
+    "progressivo": {
+      "restart": 15,
+      "arrival": 78,
+      "touch": 669,
+      "possession": 37,
+      "decision": 173,
+      "pass": 13,
+      "loss": 22,
+      "episodes": 8,
+      "suggestions": 173,
+      "different": 127,
+      "intercepted": 7,
+      "other": 1,
+      "shoot": 1,
+      "release": 1
+    },
+    "tatico": {
+      "arrival": 86,
+      "touch": 544,
+      "possession": 40,
+      "decision": 140,
+      "loss": 24,
+      "episodes": 8,
+      "restart": 11,
+      "release": 2,
+      "pass": 13,
+      "other": 6,
+      "intercepted": 5,
+      "shoot": 1
+    }
+  }
+}

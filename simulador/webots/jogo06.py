@@ -26,9 +26,19 @@ def sign(team):
 
 
 def matches(suite):
-    if suite not in ("duelos", "piloto", "arbitro", "transicao"):
+    if suite in ("reserva", "reserva-freio"):
+        result = []
+        for offset in (-.95, .35):
+            for team in TEAMS:
+                for kickoff in TEAMS:
+                    result.append(dict(id=len(result), offset=offset, kickoff=kickoff, candidate=team,
+                                       seconds=16, open_play=True, reserved=True,
+                                       brake=suite=="reserva-freio",
+                                       policies={team:"progressivo", against(team):"tatico"}))
+        return result
+    if suite not in ("duelos", "piloto", "arbitro", "transicao", "aproximacao"):
         raise ValueError(suite)
-    if suite not in ("duelos", "transicao"):
+    if suite not in ("duelos", "transicao", "aproximacao"):
         return [dict(id=0, offset=0., kickoff="blue", candidate="blue", seconds=8,
                      policies=dict(blue="hibrido", yellow="tatico"))]
     cases = []
@@ -38,13 +48,15 @@ def matches(suite):
                 for kickoff in TEAMS:
                     cases.append(dict(id=len(cases), offset=offset, kickoff=kickoff, candidate=team,
                                       seconds=8, policies={team: candidate, against(team): baseline}))
-    if suite == "transicao":
+    if suite in ("transicao", "aproximacao"):
         for case in cases:
             case["open_play"] = True
+            if suite == "aproximacao":
+                case["brake"] = True
     return cases
 
 
-def formation(team, offset, open_play=False):
+def formation(team, offset, open_play=False, reserved=False):
     players = {}
     for color in TEAMS:
         s = sign(color)
@@ -62,8 +74,14 @@ def formation(team, offset, open_play=False):
                     x = -1.55
                 elif i in (4, 5):
                     x, y = -1.8, y * 2.4
+            if reserved and i == 1:
+                x = -.613 if color == team else -1.95
+            if reserved and i in (4, 5):
+                x = 1.05 if color == team else -1.9
+                y = math.copysign(1.15 if color == team else 1.85, y)
             players[color, i] = (s*x, s*y, 0. if s == 1 else math.pi)
-    return ((-sign(team) if open_play else 0.), sign(team)*offset), players
+    origin = -.5 if reserved else (-1. if open_play else 0.)
+    return (sign(team)*origin, sign(team)*offset), players
 
 
 def angle_diff(a, b):
@@ -81,6 +99,16 @@ def move(position, last, target):
     dx, dy = vx/scale - last[0], vy/scale - last[1]
     scale = max(math.hypot(dx, dy)/(6.*DT), 1.)
     return last[0] + dx/scale, last[1] + dy/scale
+
+
+def receive(position, last, target, touched):
+    """Antecipa a frenagem usando a distância de parada do comando anterior."""
+    if touched:
+        return move(position, last, position)
+    speed = math.hypot(*last)
+    # Projeta a posição final com desaceleração de módulo 6 m/s².
+    corrected = tuple(p - v * speed / 12 for p, v in zip(target, last))
+    return move(position, last, corrected)
 
 
 def marking(robots, attackers, ball, goal, previous, policy):
@@ -110,7 +138,8 @@ class Game:
 
     def reset(self, team):
         self.round += 1
-        ball, positions = formation(team, self.case["offset"], self.case.get("open_play", False))
+        ball, positions = formation(team, self.case["offset"], self.case.get("open_play", False),
+                                    self.case.get("reserved", False))
         self.pitch.reset(ball, positions)
         self.heading = {k: a for k, (x,y,a) in positions.items()}
         self.vel = dict.fromkeys(positions, (0., 0.))
@@ -251,6 +280,8 @@ class Game:
             face = math.atan2(dy,dx)
             target = self.targets.get(key, r.position)
             kick = False
+            receiving = self.case.get("brake") and self.pending and self.pending[0] == key
+            damping = receiving and self.controls[key].can_damp(self.tick*DT)
             if key == self.owner:
                 plan = self.plan
                 target = plan.target
@@ -270,18 +301,20 @@ class Game:
                 command = guard("cobertura", -s, r.position, self.vel[key], self.ball, self.speed)
                 heading = 0. if s == 1 else math.pi
                 self.heading[key] = heading
+            elif receiving:
+                command = receive(r.position, self.vel[key], self.pending[1], damping)
             else:
                 command = move(r.position, self.vel[key], target)
             if kick:
                 speed = tactics.SHOT_SPEED if plan.action == "shoot" else tactics.PASS_SPEED
                 bv = (speed*math.cos(face), speed*math.sin(face))
-                self.log(plan.action, key, receiver=plan.receiver_id, target=plan.target, speed=speed)
+                self.log(plan.action, key, receiver=plan.receiver_id, target=plan.target, speed=speed, origin=self.ball)
                 if plan.action == "pass":
                     self.pending = ((team, plan.receiver_id), plan.target, self.tick)
                 self.blocked[key] = self.tick + 8
                 self.controls[key] = Control()
                 self.owner = self.plan = self.dribble_start = None
-            elif (self.controls[key].since is not None and self.blocked.get(key,0) <= self.tick
+            elif ((self.controls[key].since is not None or damping) and self.blocked.get(key,0) <= self.tick
                   and (not self.kickoff or self.kickoff == team)):
                 # Driblador aproximado por servo de velocidade, apenas após contato.
                 if self.dribble_start and math.dist(self.dribble_start, self.ball) > .90:
@@ -348,9 +381,24 @@ def summarize(path, manifest):
         case = row["case"]
         pair = case["policies"][case["candidate"]] + "-" + case["policies"][against(case["candidate"])]
         group = totals.setdefault(pair, {})
-        if len(row["us"]) != STEP * case["seconds"] or not row["frames"]:
+        length = STEP * case["seconds"]
+        if (len(row["us"]) != length or any(x < 0 for x in row["us"])
+                or [f["tick"] for f in row["frames"]] != list(range(0, length, 10))
+                or any(len(f["players"]) != 12 for f in row["frames"])):
             raise ValueError("Duração incompleta")
         events = row["events"]
+        if (not events or events[0]["event"] != "restart"
+                or events[0]["team"] != case["kickoff"]
+                or any(a["tick"] > b["tick"] for a,b in zip(events, events[1:]))
+                or events[-1]["tick"] >= length):
+            raise ValueError("Início ou cronologia inválida")
+        if manifest.get("official"):
+            commands = [e for e in events if e["event"] == "referee"]
+            if (not commands or commands[0]["reply"] != "HALT" or commands[-1]["reply"] != "HALT"
+                    or commands[-1]["score"] != [row["score"][c] for c in TEAMS]
+                    or sum(c["reply"] == "NORMAL_START" and c["request"] == "NORMAL_START"
+                           for c in commands) != sum(e["event"] == "restart" for e in events)):
+                raise ValueError("Divergência entre reinícios ou placar e o Game Controller")
         for team in TEAMS:
             stats = group.setdefault(case["policies"][team], Counter())
             counts = Counter(e["event"] for e in events if e.get("team") == team)

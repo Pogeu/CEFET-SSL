@@ -187,7 +187,7 @@ class Arena:
                              1.5 * ((self.ids + 1) % 3 - 1).float()], -1) * sign
         reset = torch.where((self.ids == new[:, None]).unsqueeze(-1), 0., reset)
         moved = torch.where(goal_ok[:, None, None], reset, moved)
-        # Recompensa conjunta e antissimétrica. Não remunera contagem de passes.
+        # Recompensa conjunta e antissimétrica. Bônus opcional uma vez por posse.
         next_ball = gather(moved, new)
         progress = (next_ball[:, 0] - ball[:, 0]) * attack
         shaping = .035 * progress - .08 * lost.float()

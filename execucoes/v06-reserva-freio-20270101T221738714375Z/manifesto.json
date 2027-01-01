@@ -1,0 +1,120 @@
+{
+  "suite": "reserva-freio",
+  "official": false,
+  "image": "sha256:d978cf0782c45d8acd65d57463e05be07d41c09a321f030284c665f44c94404f",
+  "step": 0.008,
+  "cases": [
+    {
+      "id": 0,
+      "offset": -0.95,
+      "kickoff": "blue",
+      "candidate": "blue",
+      "seconds": 16,
+      "open_play": true,
+      "reserved": true,
+      "brake": true,
+      "policies": {
+        "blue": "progressivo",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 1,
+      "offset": -0.95,
+      "kickoff": "yellow",
+      "candidate": "blue",
+      "seconds": 16,
+      "open_play": true,
+      "reserved": true,
+      "brake": true,
+      "policies": {
+        "blue": "progressivo",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 2,
+      "offset": -0.95,
+      "kickoff": "blue",
+      "candidate": "yellow",
+      "seconds": 16,
+      "open_play": true,
+      "reserved": true,
+      "brake": true,
+      "policies": {
+        "yellow": "progressivo",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 3,
+      "offset": -0.95,
+      "kickoff": "yellow",
+      "candidate": "yellow",
+      "seconds": 16,
+      "open_play": true,
+      "reserved": true,
+      "brake": true,
+      "policies": {
+        "yellow": "progressivo",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 4,
+      "offset": 0.35,
+      "kickoff": "blue",
+      "candidate": "blue",
+      "seconds": 16,
+      "open_play": true,
+      "reserved": true,
+      "brake": true,
+      "policies": {
+        "blue": "progressivo",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 5,
+      "offset": 0.35,
+      "kickoff": "yellow",
+      "candidate": "blue",
+      "seconds": 16,
+      "open_play": true,
+      "reserved": true,
+      "brake": true,
+      "policies": {
+        "blue": "progressivo",
+        "yellow": "tatico"
+      }
+    },
+    {
+      "id": 6,
+      "offset": 0.35,
+      "kickoff": "blue",
+      "candidate": "yellow",
+      "seconds": 16,
+      "open_play": true,
+      "reserved": true,
+      "brake": true,
+      "policies": {
+        "yellow": "progressivo",
+        "blue": "tatico"
+      }
+    },
+    {
+      "id": 7,
+      "offset": 0.35,
+      "kickoff": "yellow",
+      "candidate": "yellow",
+      "seconds": 16,
+      "open_play": true,
+      "reserved": true,
+      "brake": true,
+      "policies": {
+        "yellow": "progressivo",
+        "blue": "tatico"
+      }
+    }
+  ]
+}
