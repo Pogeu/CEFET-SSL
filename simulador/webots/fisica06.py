@@ -12,6 +12,7 @@ GOAL = 4.5
 DEPTH = 4.35
 Y_LIMIT = 0.45
 KEEPERS = ("ausente", "seguidor", "linha", "plano")
+COVERAGE = ("ausente", "plano", "cobertura")
 Point = tuple[float, float]
 
 
@@ -69,6 +70,28 @@ def keeper_velocity(mode: str, side: int, y: float, vy: float, ball: Point,
     edge = max(0., Y_LIMIT - math.copysign(1., desired) * y)
     limit = min(2.2, math.sqrt(2 * 6. * edge))
     return clamp(vy + clamp(clamp(desired, -limit, limit) - vy, -6 * dt, 6 * dt), -2.2, 2.2)
+
+
+def guard(mode: str, side: int, position: Point, last: Point, ball: Point, velocity: Point) -> Point:
+    """Recua junto à trave se a bola cruzar fora do alcance no plano usual."""
+    x, y = position
+    if mode != "cobertura":
+        return 0., keeper_velocity(mode, side, y, last[1], ball, velocity)
+    front = crossing(ball, velocity, side * DEPTH)
+    goal = crossing(ball, velocity, side * GOAL)
+    narrow = (goal is not None and goal[0] < 1.25 and abs(goal[1]) < .5
+              and (front is None or abs(front[1]) > Y_LIMIT + ROBOT + BALL))
+    tx = side * (GOAL - ROBOT if narrow else DEPTH)
+    dx = tx - x
+    vx = math.copysign(min(math.sqrt(12 * abs(dx)), abs(dx) / DT), dx)
+    vy = keeper_velocity("plano", side, y, last[1], ball, velocity)
+    if narrow:
+        remaining = max(DT, goal[0])
+        vy = clamp((math.copysign(.43, ball[1]) - y) * 1.6 / remaining, -2.2, 2.2)
+    norm = max(1., math.hypot(vx, vy) / 2.2)
+    ax, ay = vx/norm - last[0], vy/norm - last[1]
+    scale = max(1., math.hypot(ax, ay) / (6. * DT))
+    return last[0] + ax/scale, last[1] + ay/scale
 
 
 def boundary(old: Point, new: Point) -> str | None:

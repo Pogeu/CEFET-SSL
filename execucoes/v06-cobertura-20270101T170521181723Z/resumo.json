@@ -1,0 +1,65 @@
+{
+  "rolling_error_mm": [
+    1.92,
+    1.92,
+    1.92
+  ],
+  "ausente": {
+    "on_target": 60,
+    "outcomes": {
+      "blue": 30,
+      "yellow": 30,
+      "sem_desfecho": 4,
+      "out": 8
+    },
+    "saves": 0,
+    "by_geometry": {},
+    "rebounds": 0,
+    "retained": 0,
+    "goals_after_contact": 0,
+    "peak_m_s": 6.3
+  },
+  "plano": {
+    "on_target": 60,
+    "outcomes": {
+      "em_campo": 32,
+      "out": 12,
+      "blue": 14,
+      "yellow": 14
+    },
+    "saves": 32,
+    "by_geometry": {
+      "frontal": 8,
+      "diagonal": 8,
+      "curto": 8,
+      "frontal2": 8
+    },
+    "rebounds": 28,
+    "retained": 0,
+    "goals_after_contact": 0,
+    "peak_m_s": 6.3
+  },
+  "cobertura": {
+    "on_target": 60,
+    "outcomes": {
+      "em_campo": 40,
+      "out": 16,
+      "blue": 8,
+      "yellow": 8
+    },
+    "saves": 44,
+    "by_geometry": {
+      "frontal": 8,
+      "diagonal": 8,
+      "curto": 8,
+      "agudo1": 4,
+      "agudo2": 4,
+      "agudo3": 4,
+      "frontal2": 8
+    },
+    "rebounds": 36,
+    "retained": 0,
+    "goals_after_contact": 16,
+    "peak_m_s": 6.3
+  }
+}

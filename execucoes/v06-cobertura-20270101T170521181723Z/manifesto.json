@@ -1,0 +1,800 @@
+{
+  "suite": "cobertura",
+  "official": false,
+  "image": "sha256:d978cf0782c45d8acd65d57463e05be07d41c09a321f030284c665f44c94404f",
+  "step": 0.008,
+  "cases": [
+    {
+      "id": 0,
+      "geometry": "frontal",
+      "start": [
+        2.3,
+        0.0
+      ],
+      "side": 1,
+      "target": 0.34,
+      "speed": 4.5
+    },
+    {
+      "id": 1,
+      "geometry": "frontal",
+      "start": [
+        2.3,
+        0.0
+      ],
+      "side": 1,
+      "target": 0.34,
+      "speed": 6.3
+    },
+    {
+      "id": 2,
+      "geometry": "frontal",
+      "start": [
+        2.3,
+        -0.0
+      ],
+      "side": 1,
+      "target": -0.34,
+      "speed": 4.5
+    },
+    {
+      "id": 3,
+      "geometry": "frontal",
+      "start": [
+        2.3,
+        -0.0
+      ],
+      "side": 1,
+      "target": -0.34,
+      "speed": 6.3
+    },
+    {
+      "id": 4,
+      "geometry": "frontal",
+      "start": [
+        -2.3,
+        0.0
+      ],
+      "side": -1,
+      "target": 0.34,
+      "speed": 4.5
+    },
+    {
+      "id": 5,
+      "geometry": "frontal",
+      "start": [
+        -2.3,
+        0.0
+      ],
+      "side": -1,
+      "target": 0.34,
+      "speed": 6.3
+    },
+    {
+      "id": 6,
+      "geometry": "frontal",
+      "start": [
+        -2.3,
+        -0.0
+      ],
+      "side": -1,
+      "target": -0.34,
+      "speed": 4.5
+    },
+    {
+      "id": 7,
+      "geometry": "frontal",
+      "start": [
+        -2.3,
+        -0.0
+      ],
+      "side": -1,
+      "target": -0.34,
+      "speed": 6.3
+    },
+    {
+      "id": 8,
+      "geometry": "diagonal",
+      "start": [
+        2.0,
+        1.2
+      ],
+      "side": 1,
+      "target": -0.26,
+      "speed": 4.5
+    },
+    {
+      "id": 9,
+      "geometry": "diagonal",
+      "start": [
+        2.0,
+        1.2
+      ],
+      "side": 1,
+      "target": -0.26,
+      "speed": 6.3
+    },
+    {
+      "id": 10,
+      "geometry": "diagonal",
+      "start": [
+        2.0,
+        -1.2
+      ],
+      "side": 1,
+      "target": 0.26,
+      "speed": 4.5
+    },
+    {
+      "id": 11,
+      "geometry": "diagonal",
+      "start": [
+        2.0,
+        -1.2
+      ],
+      "side": 1,
+      "target": 0.26,
+      "speed": 6.3
+    },
+    {
+      "id": 12,
+      "geometry": "diagonal",
+      "start": [
+        -2.0,
+        1.2
+      ],
+      "side": -1,
+      "target": -0.26,
+      "speed": 4.5
+    },
+    {
+      "id": 13,
+      "geometry": "diagonal",
+      "start": [
+        -2.0,
+        1.2
+      ],
+      "side": -1,
+      "target": -0.26,
+      "speed": 6.3
+    },
+    {
+      "id": 14,
+      "geometry": "diagonal",
+      "start": [
+        -2.0,
+        -1.2
+      ],
+      "side": -1,
+      "target": 0.26,
+      "speed": 4.5
+    },
+    {
+      "id": 15,
+      "geometry": "diagonal",
+      "start": [
+        -2.0,
+        -1.2
+      ],
+      "side": -1,
+      "target": 0.26,
+      "speed": 6.3
+    },
+    {
+      "id": 16,
+      "geometry": "curto",
+      "start": [
+        3.45,
+        0.55
+      ],
+      "side": 1,
+      "target": 0.06,
+      "speed": 4.5
+    },
+    {
+      "id": 17,
+      "geometry": "curto",
+      "start": [
+        3.45,
+        0.55
+      ],
+      "side": 1,
+      "target": 0.06,
+      "speed": 6.3
+    },
+    {
+      "id": 18,
+      "geometry": "curto",
+      "start": [
+        3.45,
+        -0.55
+      ],
+      "side": 1,
+      "target": -0.06,
+      "speed": 4.5
+    },
+    {
+      "id": 19,
+      "geometry": "curto",
+      "start": [
+        3.45,
+        -0.55
+      ],
+      "side": 1,
+      "target": -0.06,
+      "speed": 6.3
+    },
+    {
+      "id": 20,
+      "geometry": "curto",
+      "start": [
+        -3.45,
+        0.55
+      ],
+      "side": -1,
+      "target": 0.06,
+      "speed": 4.5
+    },
+    {
+      "id": 21,
+      "geometry": "curto",
+      "start": [
+        -3.45,
+        0.55
+      ],
+      "side": -1,
+      "target": 0.06,
+      "speed": 6.3
+    },
+    {
+      "id": 22,
+      "geometry": "curto",
+      "start": [
+        -3.45,
+        -0.55
+      ],
+      "side": -1,
+      "target": -0.06,
+      "speed": 4.5
+    },
+    {
+      "id": 23,
+      "geometry": "curto",
+      "start": [
+        -3.45,
+        -0.55
+      ],
+      "side": -1,
+      "target": -0.06,
+      "speed": 6.3
+    },
+    {
+      "id": 24,
+      "geometry": "lateral",
+      "start": [
+        3.928,
+        2.613
+      ],
+      "side": 1,
+      "target": 0.43,
+      "speed": 4.5
+    },
+    {
+      "id": 25,
+      "geometry": "lateral",
+      "start": [
+        3.928,
+        2.613
+      ],
+      "side": 1,
+      "target": 0.43,
+      "speed": 6.3
+    },
+    {
+      "id": 26,
+      "geometry": "lateral",
+      "start": [
+        3.928,
+        -2.613
+      ],
+      "side": 1,
+      "target": -0.43,
+      "speed": 4.5
+    },
+    {
+      "id": 27,
+      "geometry": "lateral",
+      "start": [
+        3.928,
+        -2.613
+      ],
+      "side": 1,
+      "target": -0.43,
+      "speed": 6.3
+    },
+    {
+      "id": 28,
+      "geometry": "lateral",
+      "start": [
+        -3.928,
+        2.613
+      ],
+      "side": -1,
+      "target": 0.43,
+      "speed": 4.5
+    },
+    {
+      "id": 29,
+      "geometry": "lateral",
+      "start": [
+        -3.928,
+        2.613
+      ],
+      "side": -1,
+      "target": 0.43,
+      "speed": 6.3
+    },
+    {
+      "id": 30,
+      "geometry": "lateral",
+      "start": [
+        -3.928,
+        -2.613
+      ],
+      "side": -1,
+      "target": -0.43,
+      "speed": 4.5
+    },
+    {
+      "id": 31,
+      "geometry": "lateral",
+      "start": [
+        -3.928,
+        -2.613
+      ],
+      "side": -1,
+      "target": -0.43,
+      "speed": 6.3
+    },
+    {
+      "id": 32,
+      "geometry": "fora",
+      "start": [
+        2.3,
+        0.25
+      ],
+      "side": 1,
+      "target": 0.84,
+      "speed": 4.5
+    },
+    {
+      "id": 33,
+      "geometry": "fora",
+      "start": [
+        2.3,
+        0.25
+      ],
+      "side": 1,
+      "target": 0.84,
+      "speed": 6.3
+    },
+    {
+      "id": 34,
+      "geometry": "fora",
+      "start": [
+        2.3,
+        -0.25
+      ],
+      "side": 1,
+      "target": -0.84,
+      "speed": 4.5
+    },
+    {
+      "id": 35,
+      "geometry": "fora",
+      "start": [
+        2.3,
+        -0.25
+      ],
+      "side": 1,
+      "target": -0.84,
+      "speed": 6.3
+    },
+    {
+      "id": 36,
+      "geometry": "fora",
+      "start": [
+        -2.3,
+        0.25
+      ],
+      "side": -1,
+      "target": 0.84,
+      "speed": 4.5
+    },
+    {
+      "id": 37,
+      "geometry": "fora",
+      "start": [
+        -2.3,
+        0.25
+      ],
+      "side": -1,
+      "target": 0.84,
+      "speed": 6.3
+    },
+    {
+      "id": 38,
+      "geometry": "fora",
+      "start": [
+        -2.3,
+        -0.25
+      ],
+      "side": -1,
+      "target": -0.84,
+      "speed": 4.5
+    },
+    {
+      "id": 39,
+      "geometry": "fora",
+      "start": [
+        -2.3,
+        -0.25
+      ],
+      "side": -1,
+      "target": -0.84,
+      "speed": 6.3
+    },
+    {
+      "id": 40,
+      "geometry": "agudo1",
+      "start": [
+        3.82,
+        2.52
+      ],
+      "side": 1,
+      "target": 0.38,
+      "speed": 4.5
+    },
+    {
+      "id": 41,
+      "geometry": "agudo1",
+      "start": [
+        3.82,
+        2.52
+      ],
+      "side": 1,
+      "target": 0.38,
+      "speed": 6.3
+    },
+    {
+      "id": 42,
+      "geometry": "agudo1",
+      "start": [
+        3.82,
+        -2.52
+      ],
+      "side": 1,
+      "target": -0.38,
+      "speed": 4.5
+    },
+    {
+      "id": 43,
+      "geometry": "agudo1",
+      "start": [
+        3.82,
+        -2.52
+      ],
+      "side": 1,
+      "target": -0.38,
+      "speed": 6.3
+    },
+    {
+      "id": 44,
+      "geometry": "agudo1",
+      "start": [
+        -3.82,
+        2.52
+      ],
+      "side": -1,
+      "target": 0.38,
+      "speed": 4.5
+    },
+    {
+      "id": 45,
+      "geometry": "agudo1",
+      "start": [
+        -3.82,
+        2.52
+      ],
+      "side": -1,
+      "target": 0.38,
+      "speed": 6.3
+    },
+    {
+      "id": 46,
+      "geometry": "agudo1",
+      "start": [
+        -3.82,
+        -2.52
+      ],
+      "side": -1,
+      "target": -0.38,
+      "speed": 4.5
+    },
+    {
+      "id": 47,
+      "geometry": "agudo1",
+      "start": [
+        -3.82,
+        -2.52
+      ],
+      "side": -1,
+      "target": -0.38,
+      "speed": 6.3
+    },
+    {
+      "id": 48,
+      "geometry": "agudo2",
+      "start": [
+        3.69,
+        2.14
+      ],
+      "side": 1,
+      "target": 0.36,
+      "speed": 4.5
+    },
+    {
+      "id": 49,
+      "geometry": "agudo2",
+      "start": [
+        3.69,
+        2.14
+      ],
+      "side": 1,
+      "target": 0.36,
+      "speed": 6.3
+    },
+    {
+      "id": 50,
+      "geometry": "agudo2",
+      "start": [
+        3.69,
+        -2.14
+      ],
+      "side": 1,
+      "target": -0.36,
+      "speed": 4.5
+    },
+    {
+      "id": 51,
+      "geometry": "agudo2",
+      "start": [
+        3.69,
+        -2.14
+      ],
+      "side": 1,
+      "target": -0.36,
+      "speed": 6.3
+    },
+    {
+      "id": 52,
+      "geometry": "agudo2",
+      "start": [
+        -3.69,
+        2.14
+      ],
+      "side": -1,
+      "target": 0.36,
+      "speed": 4.5
+    },
+    {
+      "id": 53,
+      "geometry": "agudo2",
+      "start": [
+        -3.69,
+        2.14
+      ],
+      "side": -1,
+      "target": 0.36,
+      "speed": 6.3
+    },
+    {
+      "id": 54,
+      "geometry": "agudo2",
+      "start": [
+        -3.69,
+        -2.14
+      ],
+      "side": -1,
+      "target": -0.36,
+      "speed": 4.5
+    },
+    {
+      "id": 55,
+      "geometry": "agudo2",
+      "start": [
+        -3.69,
+        -2.14
+      ],
+      "side": -1,
+      "target": -0.36,
+      "speed": 6.3
+    },
+    {
+      "id": 56,
+      "geometry": "agudo3",
+      "start": [
+        3.95,
+        2.7
+      ],
+      "side": 1,
+      "target": 0.32,
+      "speed": 4.5
+    },
+    {
+      "id": 57,
+      "geometry": "agudo3",
+      "start": [
+        3.95,
+        2.7
+      ],
+      "side": 1,
+      "target": 0.32,
+      "speed": 6.3
+    },
+    {
+      "id": 58,
+      "geometry": "agudo3",
+      "start": [
+        3.95,
+        -2.7
+      ],
+      "side": 1,
+      "target": -0.32,
+      "speed": 4.5
+    },
+    {
+      "id": 59,
+      "geometry": "agudo3",
+      "start": [
+        3.95,
+        -2.7
+      ],
+      "side": 1,
+      "target": -0.32,
+      "speed": 6.3
+    },
+    {
+      "id": 60,
+      "geometry": "agudo3",
+      "start": [
+        -3.95,
+        2.7
+      ],
+      "side": -1,
+      "target": 0.32,
+      "speed": 4.5
+    },
+    {
+      "id": 61,
+      "geometry": "agudo3",
+      "start": [
+        -3.95,
+        2.7
+      ],
+      "side": -1,
+      "target": 0.32,
+      "speed": 6.3
+    },
+    {
+      "id": 62,
+      "geometry": "agudo3",
+      "start": [
+        -3.95,
+        -2.7
+      ],
+      "side": -1,
+      "target": -0.32,
+      "speed": 4.5
+    },
+    {
+      "id": 63,
+      "geometry": "agudo3",
+      "start": [
+        -3.95,
+        -2.7
+      ],
+      "side": -1,
+      "target": -0.32,
+      "speed": 6.3
+    },
+    {
+      "id": 64,
+      "geometry": "frontal2",
+      "start": [
+        2.95,
+        0.0
+      ],
+      "side": 1,
+      "target": -0.19,
+      "speed": 4.5
+    },
+    {
+      "id": 65,
+      "geometry": "frontal2",
+      "start": [
+        2.95,
+        0.0
+      ],
+      "side": 1,
+      "target": -0.19,
+      "speed": 6.3
+    },
+    {
+      "id": 66,
+      "geometry": "frontal2",
+      "start": [
+        2.95,
+        -0.0
+      ],
+      "side": 1,
+      "target": 0.19,
+      "speed": 4.5
+    },
+    {
+      "id": 67,
+      "geometry": "frontal2",
+      "start": [
+        2.95,
+        -0.0
+      ],
+      "side": 1,
+      "target": 0.19,
+      "speed": 6.3
+    },
+    {
+      "id": 68,
+      "geometry": "frontal2",
+      "start": [
+        -2.95,
+        0.0
+      ],
+      "side": -1,
+      "target": -0.19,
+      "speed": 4.5
+    },
+    {
+      "id": 69,
+      "geometry": "frontal2",
+      "start": [
+        -2.95,
+        0.0
+      ],
+      "side": -1,
+      "target": -0.19,
+      "speed": 6.3
+    },
+    {
+      "id": 70,
+      "geometry": "frontal2",
+      "start": [
+        -2.95,
+        -0.0
+      ],
+      "side": -1,
+      "target": 0.19,
+      "speed": 4.5
+    },
+    {
+      "id": 71,
+      "geometry": "frontal2",
+      "start": [
+        -2.95,
+        -0.0
+      ],
+      "side": -1,
+      "target": 0.19,
+      "speed": 6.3
+    }
+  ]
+}

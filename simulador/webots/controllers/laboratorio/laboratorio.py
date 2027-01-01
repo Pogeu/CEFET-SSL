@@ -11,7 +11,7 @@ import traceback
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 from controller import Supervisor
 from simulador.webots.fisica06 import (
-    BALL, DEPTH, DRAG, DT, KEEPERS, Control, boundary, keeper_velocity, rolling, unit,
+    BALL, COVERAGE, DEPTH, DRAG, DT, KEEPERS, Control, boundary, guard, rolling, unit,
 )
 
 
@@ -84,16 +84,15 @@ def launch(pitch, case, mode):
     control = Control()
     frames = []
     peak = 0.
-    vy = 0.
+    vx = vy = 0.
     for tick in range(400):
         b, v = pitch.ball_state()
         if tick == 0:
             v = initial
         pitch.set_ball_speed(v if tick == 0 else rolling(v))
         if mode != "ausente":
-            y = keeper.getPosition()[1]
-            vy = keeper_velocity(mode, side, y, vy, b, v)
-            keeper.setVelocity([0., vy, 0., 0., 0., 0.])
+            vx, vy = guard(mode, side, keeper.getPosition()[:2], (vx, vy), b, v)
+            keeper.setVelocity([vx, vy, 0., 0., 0., 0.])
         pitch.step()
         t = round((tick + 1) * DT, 3)
         point, speed = pitch.ball_state()
@@ -107,7 +106,7 @@ def launch(pitch, case, mode):
                 rebound = t
             if control.update(t, distance=math.dist((x,y), point),
                               angle=math.atan2(point[1]-y, -side * (point[0]-x)),
-                              relative=math.hypot(speed[0], speed[1]-vy), touch=touch):
+                              relative=math.hypot(speed[0]-vx, speed[1]-vy), touch=touch):
                 recovered = recovered or t
         result = boundary(b, point)
         if tick % 4 == 0 or touch or result:
@@ -127,12 +126,13 @@ def main():
     path = Path("/out")
     try:
         manifest = json.loads((path / "manifesto.json").read_text())
-        if manifest["suite"] == "fisica":
+        if manifest["suite"] in ("fisica", "cobertura"):
+            modes = KEEPERS if manifest["suite"] == "fisica" else COVERAGE
             rows = [roll_test(pitch, v) for v in (1., 3., 6.3)]
             (path / "rolagem.json").write_text(json.dumps(rows))
             with (path / "defesas.jsonl").open("x") as out:
                 for case in manifest["cases"]:
-                    for mode in KEEPERS:
+                    for mode in modes:
                         print(json.dumps(launch(pitch, case, mode), separators=(",", ":")), file=out, flush=True)
         else:
             from simulador.webots.jogo06 import run
