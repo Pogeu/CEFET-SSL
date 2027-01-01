@@ -14,7 +14,7 @@ npm test
 npm run verificar
 ```
 
-Para alterações de estratégia, rode também `npm run experimento:v04` e registre hipótese, parâmetros, limitações e resultados em `docs/versoes/V04.md`.
+Para alterações de estratégia, rode também `npm run experimento:dominio` e registre hipótese, parâmetros, limitações e resultados no relatório correspondente em `docs/relatorios/`.
 
 ## Dados e simulação
 - Execute apenas simulações. Não envie comandos a robôs físicos nem altere drivers.
@@ -22,5 +22,10 @@ Para alterações de estratégia, rode também `npm run experimento:v04` e regis
 - Grave cada experimento novo em uma pasta exclusiva de `execucoes/`, com eventos, métricas, resumo, relatório e replay. Não reutilize nem sobrescreva uma pasta anterior.
 - Diferencie resultados sintéticos, grSim e dados SSL-Vision; não trate chegada perto da bola como posse confirmada.
 
-## Tags
-Use tags anotadas `vMAJOR.MINOR.PATCH` para marcos publicados. Não mova tags já publicadas. O changelog e a evidência do marco devem estar nos documentos de `docs/versoes/`.
+## Histórico e marcos
+
+Dê às branches nomes de tarefas. Mantenha um módulo por responsabilidade e evolua o código no próprio arquivo. Quando duas estratégias precisarem coexistir para comparação, nomeie-as pelo método. Conserve os identificadores usados nos dados já gravados.
+
+Registre cada marco no [changelog](CHANGELOG.md), com link para a evidência em `docs/relatorios/`. Após validar o commit, crie uma tag anotada `vMAJOR.MINOR.PATCH` nesse commit e envie explicitamente a referência ao remoto. Não mova tags publicadas. Para inspecionar mudanças, use `git diff v0.6.0..v0.7.0 -- simulador treinamento`. Para ler um arquivo histórico sem trocar de branch, use `git show v0.7.0:simulador/webots/partida07.py`.
+
+Os manifestos novos do laboratório, das partidas e do MAPPO incluem `git.commit` e `git.dirty`. Com alterações locais, o SHA identifica a base e a reprodução pode exigir o diff. Sem Git, os dois campos ficam nulos. Registre os resultados em diretórios únicos por experimento e mantenha os originais intactos.
