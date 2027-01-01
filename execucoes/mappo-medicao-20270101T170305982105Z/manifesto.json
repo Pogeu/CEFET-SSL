@@ -1,0 +1,26 @@
+{
+  "args": {
+    "batch": 4096,
+    "updates": 100,
+    "seeds": [
+      601,
+      602,
+      603
+    ],
+    "medir": true,
+    "device": "cuda"
+  },
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "horizon": 20,
+  "gamma": 0.98,
+  "lam": 0.95,
+  "clip": 0.2,
+  "lr": 0.001,
+  "entropy": 0.015,
+  "epochs": 3,
+  "minibatch": 16384,
+  "lag": 10
+}
