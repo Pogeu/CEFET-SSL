@@ -35,6 +35,7 @@ def catalog(data=DATA, compact=False, routes=None, only=None):
             mode = directory.name.partition("-")[2].partition("-")[0]
         if not mode or (mode == "piloto" and manifest.get("suite") == "longa"):
             continue
+        batch, _, mode = mode.rpartition(".")
         commit = manifest.get("git", {}).get("commit")
         legacy = directory.name.partition("-")[0]
         prefix = f"V0.{legacy[2:]}" if legacy.startswith("v0") else "Local"
@@ -65,6 +66,8 @@ def catalog(data=DATA, compact=False, routes=None, only=None):
             if mode == "aberto" or mode.startswith("liga-") or mode in ("ritmo","triangulo"):
                 category = "Liga" if mode.startswith("liga-") else "Jogo aberto"
                 title = f"{case['policies']['blue']} × {case['policies']['yellow']} · {case['seed']} · {case['id']+1}"
+            if batch:
+                title += f" · {batch}"
             if manifest.get("suite") == "longa":
                 _, goals = classify(row["events"])
                 live = {g["tick"] for g in goals if g["aberto"]}

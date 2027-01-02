@@ -1,3 +1,4 @@
+import argparse
 import base64
 import gzip
 import json
@@ -50,6 +51,54 @@ class Apoio(unittest.TestCase):
     def test_sem_destino_seguro(self):
         w = setup(Robot(2,(3.,0.)),[Robot(3,(1.3,0.))])
         self.assertNotEqual(apoio.quick(w,0.,"pass",None,None).action,"pass")
+
+    def test_devolucao_pela_ponta(self):
+        mate = Robot(4,(3.12,.55))
+        w = World(Robot(1,(4.2,2.7)),(4.15,2.65),(0.,0.),(mate,),())
+        self.assertIsNone(apoio.candidate(w,mate,mate.position,fast=True))
+        plan = apoio.quick(w,0.,"pass",None,None,triangle=True)
+        self.assertEqual((plan.action,plan.receiver_id),("pass",4))
+        self.assertAlmostEqual(plan.metric("speed")-DRAG*plan.metric("flight_s"),3.8)
+
+    def test_aproximacao_antes_do_chute(self):
+        w = World(Robot(1,(1.9,.7)),(2.,.7),(0.,0.),(),())
+        window = object()
+        plan = apoio.quick(w,.2,"shoot",window,None,triangle=True)
+        self.assertEqual(plan.action,"advance")
+        self.assertGreater(plan.target[0],2.)
+        self.assertLess(plan.target[1],.7)
+        self.assertIs(apoio.quick(w,.5,"shoot",window,lambda w,x:x,triangle=True),window)
+
+    def test_tabela_com_retorno_e_cancelamento(self):
+        # Dois estados sintéticos de decisão. O segundo supõe recepção confirmada.
+        ball = (0.,1.45)
+        first = World(Robot(1,(-.11,1.45)),ball,(0.,0.),(Robot(2,(.42,0.)),),())
+        plan = apoio.quick(first,.5,"pass",None,None,triangle=True)
+        self.assertEqual((plan.action,plan.receiver_id),("pass",2))
+        second = World(Robot(2,(.31,0.)),plan.target,(0.,0.),(Robot(1,(.85,.75)),),())
+        back = apoio.quick(second,0.,"pass",None,None,previous=1,triangle=True)
+        self.assertEqual((back.action,back.receiver_id),("pass",1))
+        self.assertNotEqual(apoio.quick(second,0.,"pass",None,None,triangle=True).action,"pass")
+        blocked = World(second.carrier,plan.target,(0.,0.),second.teammates,(Robot(3,(.65,.4)),))
+        self.assertNotEqual(apoio.quick(blocked,0.,"pass",None,None,previous=1,triangle=True).action,"pass")
+
+    def test_lotes_independentes(self):
+        self.assertEqual(campeonato.label_for("liga-apoio",None),"liga-apoio")
+        name = campeonato.batch_name("teste_2")
+        self.assertEqual(campeonato.label_for("liga-apoio",name),"teste_2.liga-apoio")
+        with TemporaryDirectory() as tmp:
+            from unittest.mock import patch
+            root = Path(tmp)
+            folder = root/"execucoes"/"partida-liga-apoio-1-teste"
+            folder.mkdir(parents=True)
+            (folder/"resumo.json").write_text("{}")
+            (folder/"manifesto.json").write_text(json.dumps(dict(cases=campeonato.cases("apoio")[:1])))
+            with patch.object(campeonato,"ROOT",root):
+                self.assertEqual(len(campeonato.completed("apoio")),1)
+                self.assertEqual(campeonato.completed("apoio",name),{})
+        for invalid in ("../a","*","", "a.b"):
+            with self.assertRaises(argparse.ArgumentTypeError):
+                campeonato.batch_name(invalid)
 
     def test_painel(self):
         cases = campeonato.cases("apoio")

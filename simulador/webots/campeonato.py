@@ -3,7 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import json
-from pathlib import Path
+import re
 import random
 
 from .jogo_aberto import panel, report
@@ -16,9 +16,20 @@ def cases(policy):
     return [case for s in SEEDS for case in panel(policy, s, 300)]
 
 
-def completed(policy):
+def batch_name(value):
+    if not re.fullmatch("[a-z0-9_]{1,32}",value):
+        raise argparse.ArgumentTypeError("Use 1 a 32 letras minúsculas sem acento, dígitos ou _")
+    return value
+
+
+def label_for(mode, batch):
+    return f"{batch}.{mode}" if batch else mode
+
+
+def completed(policy, batch=None):
+    label = label_for("liga-"+policy,batch)
     found = {}
-    for path in (ROOT/"execucoes").glob(f"partida-liga-{policy}-*"):
+    for path in (ROOT/"execucoes").glob(f"partida-{label}-*"):
         if not (path/"resumo.json").exists():
             continue
         manifest = json.loads((path/"manifesto.json").read_text())
@@ -53,9 +64,10 @@ def audit(paths, policy):
     return data
 
 
-def pilots(check, label="ritmo"):
+def pilots(check, label="ritmo", batch=None):
     seeds = (31001,) if label == "ritmo" else (32001,33001)
     scenarios = [c for policy in (label,label+"_rl") for s in seeds for c in panel(policy,s,120)]
+    label = label_for(label,batch)
     paths = list((ROOT/"execucoes").glob(f"partida-{label}-*"))
     done = [p for p in paths if (p/"resumo.json").exists()]
     existing = [json.loads((p/"resumo.json").read_text())["case"] for p in done]
@@ -73,36 +85,31 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--politica", choices=["apoio","aprendido","ritmo","ritmo_rl","triangulo","triangulo_rl"],default="apoio")
     parser.add_argument("--processos", type=int, default=8)
+    parser.add_argument("--lote",type=batch_name,help="Nome de uma execução independente e retomável")
     parser.add_argument("--conferir", action="store_true")
     parser.add_argument("--pilotos",nargs="?",const="ritmo",choices=("ritmo","triangulo"))
     args = parser.parse_args()
-    if args.pilotos:
-        data = pilots(args.conferir,args.pilotos)
-        out = ROOT/f"docs/validacao/pilotos-{args.pilotos}.json"
-        if args.conferir:
-            if json.loads(out.read_text()) != data:
-                raise ValueError("Pilotos divergentes")
-        else:
-            with out.open("x") as f:
-                json.dump(data,f,indent=2)
-        print(data["groups"])
-        return
     policy = args.politica
-    found = completed(policy)
-    todo = [c for c in cases(policy) if (c["seed"],c["id"]) not in found]
-    if not args.conferir:
-        with ThreadPoolExecutor(max_workers=args.processos) as pool:
-            list(pool.map(execute, todo, ["liga-"+policy]*len(todo)))
-    paths = list(completed(policy).values())
-    data = audit(paths, policy)
-    out = ROOT/f"docs/validacao/liga-{policy}.json"
-    if args.conferir:
+    label = "pilotos-"+args.pilotos if args.pilotos else "liga-"+policy
+    out = ROOT/"docs/validacao"/f"{label_for(label,args.lote)}.json"
+    check = args.conferir or out.exists()
+    if args.pilotos:
+        data = pilots(check,args.pilotos,args.lote)
+    else:
+        found = completed(policy,args.lote)
+        todo = [c for c in cases(policy) if (c["seed"],c["id"]) not in found]
+        if not check and todo:
+            with ThreadPoolExecutor(max_workers=args.processos) as pool:
+                list(pool.map(execute,todo,[label_for(label,args.lote)]*len(todo)))
+        paths = list(completed(policy,args.lote).values())
+        data = audit(paths,policy)
+    if check:
         if json.loads(out.read_text()) != data:
             raise ValueError("Painel divergente")
     else:
         with out.open("x") as file:
-            json.dump(data, file, indent=2)
-    print(data["groups"],data["ci95"])
+            json.dump(data,file,indent=2)
+    print(json.dumps(data["groups"],ensure_ascii=False),data.get("ci95",""))
 
 
 if __name__ == "__main__":

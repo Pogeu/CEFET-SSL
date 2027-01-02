@@ -2,6 +2,12 @@
 
 As tags identificam o código de cada marco. Os relatórios descrevem as hipóteses, os métodos e os resultados. As pastas de execução preservam as observações originais.
 
+## Em desenvolvimento
+
+- [Passes e jogo coletivo](docs/relatorios/apoio.md) com previsão de recepção, cobertura, devoluções e treinos MAPPO em CUDA.
+- Liga de cinco minutos com sementes pareadas, auditoria de reinícios e intervalo de confiança por semente.
+- O [visualizador](simulador/webots/README.md) ganhou mapas de ocupação, passes, chances de gol e navegação pelas perdas de domínio.
+
 ## [v0.8.0](https://github.com/Pogeu/CEFET-SSL/tree/v0.8.0) · Jogo aberto e visualização unificada
 
 - [Ataque e validação](docs/relatorios/jogo_aberto.md) com 48 partidas no Webots, classificação de gols após novo domínio e comparação de atores MAPPO em CUDA.

@@ -28,3 +28,12 @@ No piloto Ritmo sobraram chutes de longe e passes laterais de baixa frequência.
 ## Generalização dos pesos congelados
 
 Sem novo ajuste. Comparar Ofensivo e os dois treinos nas formações alas e estreito. Usar marcação e bloco, duas cores, três atores, amostras a partir de 95000000. Cada cenário terá 1.024 episódios. Comparar separadamente a arena nominal e a perturbada com recepção rápida, atrito, potência e atraso. Não atribuir diferenças entre arenas só ao ruído, pois a velocidade também muda. Dentro de cada cenário todos enfrentam a mesma realização aleatória. O placar mede a política na arena 3×3 e não substitui o Webots 6×6.
+
+## Repetir sem substituir dados
+
+Se o painel já existe, o executor o confere. Use `--lote repeticao_01` para executar as mesmas sementes em pastas separadas. Repetir o mesmo nome retoma apenas os casos sem resumo. A opção também funciona com `--pilotos ritmo` e `--pilotos triangulo`. O diagnóstico agregado publicado usa os lotes originais.
+
+```bash
+python3 -m simulador.webots.campeonato --lote repeticao_01 --processos 10
+python3 -m simulador.webots.campeonato --lote repeticao_01 --conferir
+```

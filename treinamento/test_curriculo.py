@@ -20,6 +20,17 @@ class Curriculo(unittest.TestCase):
         with self.assertRaises(ValueError):
             Arena(1,"cpu",309,difficulty=1.01)
 
+    def test_atraso_sem_misturar_quadros_das_equipes(self):
+        import torch
+        from treinamento.mappo.arena import Arena
+        env = Arena(256,"cpu",17,difficulty=1.)
+        obs,_ = env.observe()
+        self.assertIs(env.delayed(obs,None),obs)
+        delayed = env.delayed(torch.ones_like(obs),torch.zeros_like(obs))
+        self.assertTrue(torch.all(delayed[:,0]==delayed[:,1]))
+        self.assertGreater(delayed.sum().item(),0)
+        self.assertLess(delayed.sum().item(),obs.numel())
+
     def test_tres_estagios_e_rival_congelado(self):
         import torch
         from treinamento.mappo.treinar import train, network, INPUTS
