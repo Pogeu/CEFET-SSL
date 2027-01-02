@@ -20,3 +20,7 @@ Apoio teve 40/299 passes recebidos. Em 176 tentativas o primeiro toque de outro 
 ## Repetição na GPU
 
 A arena 3×3 com passe lento perdeu gols. Repetir com as mesmas sementes, alterando apenas a velocidade de chegada de 1,65 para 3,8 m/s. Usar a mesma avaliação nominal congelada para comparar com Ofensivo. A reutilização do painel caracteriza seleção exploratória. Os dois treinos são independentes e partem de Ofensivo. O nome Ritmo RL no piloto de 31001 designa a combinação da tática rápida com os pesos do primeiro treino.
+
+## Triângulo
+
+No piloto Ritmo sobraram chutes de longe e passes laterais de baixa frequência. Testar a aproximação antes de chutar quando o caminho estiver livre e o drible abaixo de 38 cm. Oferecer dois alvos perto da área, inclusive para passe para trás. Medir em 32001 e 33001, quatro combinações por semente, 120 s. Usar os pesos Ofensivo e os da semente 601 do segundo treino, sem seleção posterior. Executar `python3 -m simulador.webots.campeonato --pilotos triangulo`. Mesma referência Ofensivo nas duas séries. Manter separadas da comparação principal.

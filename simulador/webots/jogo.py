@@ -308,7 +308,7 @@ class Game:
             if self.case.get("check_area") and index and inside_area(r.position):
                 kick = False
                 target = (math.copysign(3.25,x),y)
-            orient = (self.case["policies"][team] in ("coletivo","combinacao","infiltracao","vertical","corredor","apoio","aprendido","ritmo","ritmo_rl") and index
+            orient = (self.case["policies"][team] in ("coletivo","combinacao","infiltracao","vertical","corredor","apoio","aprendido","ritmo","ritmo_rl","triangulo","triangulo_rl") and index
                       and self.controls[key].since is not None)
             if orient and key != self.owner:
                 target = r.position

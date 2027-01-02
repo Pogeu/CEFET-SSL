@@ -53,15 +53,15 @@ def audit(paths, policy):
     return data
 
 
-def pilots(check):
-    label = "ritmo"
-    scenarios = [c for policy in ("ritmo","ritmo_rl") for c in panel(policy,31001,120)]
-    paths = list((ROOT/"execucoes").glob("partida-ritmo-*"))
+def pilots(check, label="ritmo"):
+    seeds = (31001,) if label == "ritmo" else (32001,33001)
+    scenarios = [c for policy in (label,label+"_rl") for s in seeds for c in panel(policy,s,120)]
+    paths = list((ROOT/"execucoes").glob(f"partida-{label}-*"))
     done = [p for p in paths if (p/"resumo.json").exists()]
     existing = [json.loads((p/"resumo.json").read_text())["case"] for p in done]
     if not check:
         todo = [c for c in scenarios if c not in existing]
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        with ThreadPoolExecutor(max_workers=2*len(seeds)) as pool:
             done.extend(pool.map(execute,todo,[label]*len(todo)))
     data = report(done)
     if len(done) != len(scenarios) or any(g["case"] not in scenarios for g in data["games"]):
@@ -71,14 +71,14 @@ def pilots(check):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--politica", choices=["apoio","aprendido","ritmo","ritmo_rl"],default="apoio")
+    parser.add_argument("--politica", choices=["apoio","aprendido","ritmo","ritmo_rl","triangulo","triangulo_rl"],default="apoio")
     parser.add_argument("--processos", type=int, default=8)
     parser.add_argument("--conferir", action="store_true")
-    parser.add_argument("--pilotos",action="store_true")
+    parser.add_argument("--pilotos",nargs="?",const="ritmo",choices=("ritmo","triangulo"))
     args = parser.parse_args()
     if args.pilotos:
-        data = pilots(args.conferir)
-        out = ROOT/"docs/validacao/pilotos-ritmo.json"
+        data = pilots(args.conferir,args.pilotos)
+        out = ROOT/f"docs/validacao/pilotos-{args.pilotos}.json"
         if args.conferir:
             if json.loads(out.read_text()) != data:
                 raise ValueError("Pilotos divergentes")

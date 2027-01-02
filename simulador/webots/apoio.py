@@ -6,7 +6,8 @@ from treinamento import taticas as tactics
 from treinamento.planejador_tatico import Decision, distance_to_segment
 from .fisica import DRAG, clamp
 
-FAST = ("ritmo", "ritmo_rl")
+TRIANGLE = ("triangulo", "triangulo_rl")
+FAST = ("ritmo", "ritmo_rl", *TRIANGLE)
 POLICIES = ("apoio", "aprendido", *FAST)
 
 
@@ -33,7 +34,7 @@ def clear_lane(world, target, speed):
     return True
 
 
-def candidate(world, mate, target, fast=False):
+def candidate(world, mate, target, fast=False, cutback=False):
     start = world.ball
     length = math.dist(start, target)
     speed = math.sqrt(3.8**2 + 2*DRAG*length) if fast else launch(length)
@@ -48,7 +49,7 @@ def candidate(world, mate, target, fast=False):
     if math.dist(rest, target) > 6*accel*(t-accel) + .065:
         return None
     progress = (target[0]-start[0])*world.attack
-    if progress < -.65 or (target[0]*world.attack < -1.35 and abs(target[1]) < 1.1):
+    if progress < (-1.65 if cutback else -.65) or (target[0]*world.attack < -1.35 and abs(target[1]) < 1.1):
         return None
     obstacles = world.opponents + tuple(r for r in world.teammates if r != mate)
     gap = min((distance_to_segment(tactics._predicted_blocker(r, start, target, speed),
@@ -91,7 +92,7 @@ def attack(world, carried, hint, window, aim, previous=None, counter=False):
     return Decision("advance", (clamp(x+.48*s,-3.32,3.32), y*.82), None, .1, ())
 
 
-def shape(world, plan, counter=False, previous=None):
+def shape(world, plan, counter=False, previous=None, triangle=False):
     """Apoio curto, ruptura, cobertura central e balanço pelo lado da bola."""
     x,y = world.ball
     s = world.attack
@@ -104,6 +105,9 @@ def shape(world, plan, counter=False, previous=None):
     cover = clamp(s*x-1.25,-2.95,-.45)
     points = [(near*s, clamp(y-1.18*side,-2.,2.)), (line*s,side*.6),
               (cover*s,side*.92), (-2.2*s,-side*.52)]
+    if triangle and s*x > .35:
+        # Fixar o terceiro vértice na entrada da área, fora do cone do chute.
+        points[:2] = [(3.18*s,side*.57), (2.85*s,-side*.95)]
     # Desmarcação lateral em torno dos dois vértices de ataque.
     for i,(a,b) in enumerate(points[:2]):
         def space(p):
@@ -122,10 +126,14 @@ def shape(world, plan, counter=False, previous=None):
     return result
 
 
-def quick(world, carried, hint, window, aim, previous=None, counter=False):
+def quick(world, carried, hint, window, aim, previous=None, counter=False, triangle=False):
     """Buscar a finalização curta. Só arriscar o passe com margem para a defesa."""
     x,y = world.ball
     s = world.attack
+    if triangle and window and 1.5 < s*x < 2.65 and abs(y) < 1.55 and carried < .38:
+        goalward = (x+s*.44, y*.74)
+        if all(distance_to_segment(o.position,world.ball,goalward) > .32 for o in world.opponents):
+            return Decision("advance", goalward,None,.5,())
     if window and s*x > 1.75 and abs(y) < 1.45:
         return aim(world, window)
     options = []
@@ -136,6 +144,11 @@ def quick(world, carried, hint, window, aim, previous=None, counter=False):
         a,b = (p+stop*v for p,v in zip(r.position,r.velocity))
         # Com bola rápida, apontar para o ponto de frenagem.
         best = candidate(world, r, (a,b), fast=True)
+        if triangle and s*x > .4 and abs(y) > 1.32 and s*a > 2.35 and abs(b) < 1.3:
+            # Incluir a devolução para trás quando o cobrador já passou da linha da área.
+            cross = candidate(world,r,(a,b),fast=True,cutback=True)
+            if cross:
+                options.append((cross.utility + 1.4,cross))
         if not best or (s*a < -.75 and s*x < -1.5):
             continue
         score = best.utility + (.25 if previous==r.robot_id and s*(a-x) > .1 else 0.)

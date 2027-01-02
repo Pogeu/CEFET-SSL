@@ -153,12 +153,15 @@ def attack(world, carried=0., policy="ofensivo", previous=None, counter=False):
     weights = "politica_coletiva.json" if policy == "coletivo" else "politica_ataque.json"
     if policy in ("aprendido","ritmo_rl"):
         weights = "politica_apoio.json"
+    if policy == "triangulo_rl":
+        weights = "politica_ritmo.json"
     actor = mappo.load_actor(Path(mappo.__file__).with_name(weights))
     scores = mappo.logits(mappo.features(world), actor)
     hint = mappo.ACTIONS[scores.index(max(scores))]
     window = tactics.shot(world.ball, world.teammates + world.opponents, world.attack)
     if policy in apoio.FAST:
-        return hint, apoio.quick(world, carried, hint, window, aim, previous, counter)
+        return hint, apoio.quick(world, carried, hint, window, aim, previous, counter,
+                                 policy in apoio.TRIANGLE)
     if policy in apoio.POLICIES:
         return hint, apoio.attack(world, carried, hint, window, aim, previous, counter)
     decision = tactics.choose(world, hint)
@@ -241,7 +244,7 @@ class LongGame(Game):
 
     def positioning(self):
         super().positioning()
-        if not self.owner and self.kickoff and self.case["policies"][self.kickoff] in RUNNERS:
+        if not self.owner and self.kickoff and self.case["policies"][self.kickoff] in (*RUNNERS, *apoio.TRIANGLE):
             x,y = self.ball
             s = sign(self.kickoff)
             if s*x > .35 and abs(y)>1.45:
@@ -262,7 +265,8 @@ class LongGame(Game):
         if policy not in ("ofensivo", *RUNNERS, *COLLECTIVE, *apoio.POLICIES):
             return
         if policy in apoio.POLICIES:
-            roles = apoio.shape(self.world(), self.plan, self.tick < self.transition_until, self.previous)
+            roles = apoio.shape(self.world(), self.plan, self.tick < self.transition_until, self.previous,
+                                policy in apoio.TRIANGLE)
             for player, point in roles.items():
                 self.targets[color,player] = point
             return
