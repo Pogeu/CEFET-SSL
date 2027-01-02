@@ -20,6 +20,10 @@ main:fullscreen{background:#0b131c;overflow:auto}main:fullscreen canvas{max-heig
 header{flex-wrap:wrap}#game{min-width:0;max-width:100%;flex:1 1 240px;text-overflow:ellipsis}
 .bar{gap:7px}.bar button{padding:8px}button:disabled{opacity:.4;cursor:default}
 @media(max-height:780px){main:fullscreen footer,footer{display:none}}
+#analysis{border-top:1px solid #345063;margin-top:12px;padding-top:10px}
+#loss{min-width:0;max-width:100%;flex:1 1 210px}
+#numbers{font-variant-numeric:tabular-nums;margin:9px 0 4px;color:#c7eddf}
+#legend{color:#abc1d1}
 </style>
 <header><strong>CEFET <em>SSL</em> / REPLAYS</strong><select aria-label="Fonte" id="source"></select><select aria-label="Partida" id="game"></select></header>
 <div class="score"><span class="team blue" id="blue"></span><b id="goals"></b><span class="team yellow" id="yellow"></span><time id="clock"></time></div>
@@ -29,6 +33,19 @@ header{flex-wrap:wrap}#game{min-width:0;max-width:100%;flex:1 1 240px;text-overf
 <button id="openGoal">Gol em jogo aberto</button>
 <select aria-label="Velocidade" id="rate"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
 <span id="note" aria-live="polite"></span><button id="full">Tela cheia</button></div>
+<section id="analysis" hidden>
+<div class="bar">
+<select id="overlay" aria-label="Mapa da partida">
+<option value="none">Sem mapa</option>
+<option value="heat">Ocupação</option>
+<option value="passes">Passes</option>
+<option value="shots">Chutes e xG</option>
+</select>
+<select id="side" aria-label="Equipe analisada"><option value="blue">Azul</option><option value="yellow">Amarelo</option></select>
+<select id="loss" aria-label="Rever perdas e passes falhos"></select>
+</div>
+<p id="numbers"></p><small id="legend"></small>
+</section>
 <footer>Espaço pausa ou retoma. Setas avançam e voltam 1 s. Posições interpoladas das gravações.</footer>
 </main>
 <script>
@@ -36,10 +53,11 @@ const catalog=/*REPLAYS*/;
 let data=[];
 const $=id=>document.getElementById(id), c=document.querySelector("canvas"), ctx=c.getContext("2d");
 const labels={v05:"V0.5",tatico:"Tática",hibrido:"MAPPO",progressivo:"Progressivo",ataque:"Ataque",ofensivo:"Ofensivo"};
-const names={goal:"Gol",pass:"Passe",shoot:"Chute",out:"Bola fora",restart:"Saída",possession:"Domínio",referee:"Árbitro",infraction:"Infração",save:"Defesa"};
+const names={loss:"Perda de domínio",goal:"Gol",pass:"Passe",shoot:"Chute",out:"Bola fora",restart:"Saída",possession:"Domínio",referee:"Árbitro",infraction:"Infração",save:"Defesa"};
 let row,t=0,last=0,running=true,until=0,freeze=null;
-Object.assign(labels,{coletivo:"Coletivo",combinacao:"Combinação",infiltracao:"Infiltração",vertical:"Vertical",corredor:"Corredor"});
-for(const source of ["Partidas","Jogo aberto","Laboratório","Webots clássico","grSim","SSL-Vision","Domínio"]){
+/*ANALISE*/
+Object.assign(labels,{apoio:"Apoio",aprendido:"Aprendido",ritmo:"Ritmo",ritmo_rl:"Ritmo RL",triangulo:"Triângulo",triangulo_rl:"Triângulo RL",coletivo:"Coletivo",combinacao:"Combinação",infiltracao:"Infiltração",vertical:"Vertical",corredor:"Corredor"});
+for(const source of ["Partidas","Liga","Jogo aberto","Laboratório","Webots clássico","grSim","SSL-Vision","Domínio"]){
  if(catalog.some(g=>g.source===source))$("source").add(new Option(source,source))
 }
 function chooseSource(){
@@ -51,12 +69,33 @@ function chooseSource(){
  selectGame(0);draw()
 }
 $("source").onchange=chooseSource;
-function selectGame(i){
- $("game").value=i;row=data[i];t=0;until=0;freeze=null;$("slider").max=row.seconds;
+async function selectGame(i){
+ $("game").value=i;row={...data[i]};t=0;until=0;freeze=null;$("slider").max=row.seconds;
  for(const k of ["blue","yellow"])$(k).textContent=labels[row.policies[k]]||row.policies[k];
+ updateAnalysis();
+ const selected=row;
+ if(!row.frames){
+  $("note").textContent="Abrindo replay…";
+  try{
+   if(selected.url){
+    const response=await fetch(selected.url);
+    if(!response.ok)throw Error(response.status);
+    Object.assign(selected,await response.json());
+   }else{
+    const bytes=Uint8Array.from(atob(selected.packed),ch=>ch.charCodeAt(0));
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    selected.frames=await new Response(stream).json();
+   }
+  }catch(error){
+   if(selected===row)$("note").textContent="Falha ao abrir replay. Selecione outra partida ou recarregue.";
+   return;
+  }
+ }
+ if(selected===row){updateAnalysis();draw()}
 }
 function circle(x,y,r,color,border){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=color;ctx.fill();if(border){ctx.strokeStyle=border;ctx.stroke()}}
 function draw(){
+ if(!row.frames)return;
  const tick=freeze?freeze.event.tick:t/.008,frames=row.frames;
  let lo=0,hi=frames.length-1;
  while(lo<hi){const m=Math.ceil((lo+hi)/2);if(frames[m].tick<=tick)lo=m;else hi=m-1}
@@ -86,6 +125,7 @@ function draw(){
  ctx.beginPath();ctx.moveTo(750,45);ctx.lineTo(750,945);ctx.stroke();ctx.beginPath();ctx.arc(750,495,75,0,7);ctx.stroke();
  ctx.strokeStyle="#7fbfff";ctx.strokeRect(48,420,27,150);ctx.strokeStyle="#ffdc68";ctx.strokeRect(1425,420,27,150);
  ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 18px sans-serif";
+ drawMap();
  a.players.forEach((p,i)=>{
   const [team,id]=a.ids?.[i]??[Number(i>=6),i%6];
   const j=b.ids?b.ids.findIndex(([k,n])=>team===k&&id===n):i;
@@ -103,8 +143,8 @@ function draw(){
  if($("note").textContent!==info)$("note").textContent=info;
 }
 function frame(ms){
- if(running){
-  if(until&&ms>=until)selectGame((+$("game").value+1)%data.length);
+ if(running&&row.frames){
+  if(until&&ms>=until){selectGame((+$("game").value+1)%data.length);requestAnimationFrame(frame);return}
   if(freeze&&ms>=freeze.end)freeze=null;
   if(!until&&!freeze){
    const end=Math.min(row.seconds,t+Math.min(ms-last,100)/1000*+$("rate").value);
