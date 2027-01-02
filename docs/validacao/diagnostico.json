@@ -1,0 +1,428 @@
+{
+  "apoio": {
+    "games": 100,
+    "teams": {
+      "apoio": {
+        "passes": {
+          "lateral": 368,
+          "interceptado": 1771,
+          "recebido": 344,
+          "tiro_meta": 182,
+          "escanteio": 144,
+          "inconclusivo": 30,
+          "parada_area": 117,
+          "bola_parada": 18,
+          "recuperado": 208,
+          "drible_longo": 55
+        },
+        "losses": {
+          "desarme": 1058,
+          "recuperado": 435,
+          "drible_longo": 393,
+          "parada_area": 237,
+          "lateral": 257,
+          "tiro_meta": 121,
+          "escanteio": 70,
+          "inconclusivo": 16,
+          "bola_parada": 8,
+          "gol": 1
+        },
+        "shots": 388,
+        "xg": 108.42386,
+        "direct": 112,
+        "tables": 0,
+        "pass_rate": 0.10627123880135929,
+        "goals_per_minute": 0.106,
+        "fouls_per_120s": 1.492,
+        "totals": {
+          "passes": 3237,
+          "infracoes": 373,
+          "recepcoes": 344,
+          "chutes": 388,
+          "chutes_abertos": 115,
+          "segundos": 30000,
+          "gols": 113,
+          "abertos": 53,
+          "com_troca": 34
+        }
+      },
+      "ofensivo": {
+        "passes": {
+          "drible_longo": 6,
+          "recebido": 611,
+          "recuperado": 19,
+          "lateral": 40,
+          "interceptado": 82,
+          "escanteio": 8,
+          "tiro_meta": 8,
+          "parada_area": 8,
+          "inconclusivo": 2
+        },
+        "losses": {
+          "drible_longo": 613,
+          "lateral": 535,
+          "recuperado": 722,
+          "parada_area": 78,
+          "desarme": 830,
+          "tiro_meta": 132,
+          "escanteio": 118,
+          "inconclusivo": 12,
+          "bola_parada": 8
+        },
+        "shots": 2536,
+        "xg": 515.8657,
+        "direct": 468,
+        "tables": 11,
+        "pass_rate": 0.7793367346938775,
+        "goals_per_minute": 0.348,
+        "fouls_per_120s": 3.512,
+        "totals": {
+          "chutes": 2536,
+          "infracoes": 878,
+          "chutes_abertos": 847,
+          "passes": 784,
+          "gols": 468,
+          "recepcoes": 611,
+          "abertos": 174,
+          "com_troca": 155,
+          "segundos": 30000
+        }
+      }
+    },
+    "results": {
+      "losses": 90,
+      "draws": 7,
+      "wins": 3
+    },
+    "commits": {
+      "653ab901f089332ec63edfef0686835b2863d219": 10,
+      "5f59f8a37655855d79716ff334540b700771af2d": 16,
+      "3f79bf634417ba389bfe38d7cdb9335b4d627829": 14,
+      "c2ce8915f36056d5ce6d3602e11fe1b900bd483d": 10,
+      "84e1fb2d9b4434096890bf87849a8d4df7e4bdbb": 10,
+      "d10309f79cd35205aa7764cec71832d49609b5b6": 40
+    },
+    "median_cycle_p95_us": 4236.5
+  },
+  "ritmo": {
+    "games": 4,
+    "teams": {
+      "ritmo": {
+        "passes": {
+          "interceptado": 2,
+          "recebido": 5
+        },
+        "losses": {
+          "lateral": 8,
+          "drible_longo": 6,
+          "recuperado": 5,
+          "desarme": 13,
+          "escanteio": 2,
+          "tiro_meta": 2
+        },
+        "shots": 41,
+        "xg": 4.10045,
+        "direct": 3,
+        "tables": 0,
+        "pass_rate": 0.7142857142857143,
+        "goals_per_minute": 0.125,
+        "fouls_per_120s": 0.75,
+        "totals": {
+          "passes": 7,
+          "chutes": 41,
+          "chutes_abertos": 4,
+          "recepcoes": 5,
+          "infracoes": 3,
+          "segundos": 480,
+          "gols": 3,
+          "abertos": 1,
+          "com_troca": 1
+        }
+      },
+      "ofensivo": {
+        "passes": {
+          "interceptado": 1,
+          "recebido": 10,
+          "lateral": 2
+        },
+        "losses": {
+          "desarme": 10,
+          "parada_area": 1,
+          "drible_longo": 8,
+          "lateral": 5,
+          "recuperado": 6,
+          "tiro_meta": 1,
+          "escanteio": 1
+        },
+        "shots": 43,
+        "xg": 2.53254,
+        "direct": 6,
+        "tables": 0,
+        "pass_rate": 0.7692307692307693,
+        "goals_per_minute": 0.125,
+        "fouls_per_120s": 3.25,
+        "totals": {
+          "passes": 13,
+          "chutes": 43,
+          "chutes_abertos": 6,
+          "infracoes": 13,
+          "recepcoes": 10,
+          "gols": 6,
+          "segundos": 480,
+          "abertos": 1
+        }
+      }
+    },
+    "results": {
+      "losses": 3,
+      "wins": 1
+    },
+    "commits": {
+      "3f79bf634417ba389bfe38d7cdb9335b4d627829": 4
+    },
+    "median_cycle_p95_us": 4273.0
+  },
+  "ritmo_rl": {
+    "games": 4,
+    "teams": {
+      "ritmo_rl": {
+        "passes": {
+          "interceptado": 2,
+          "recebido": 5
+        },
+        "losses": {
+          "lateral": 8,
+          "drible_longo": 5,
+          "recuperado": 5,
+          "desarme": 10,
+          "escanteio": 2,
+          "tiro_meta": 1
+        },
+        "shots": 43,
+        "xg": 5.65152,
+        "direct": 5,
+        "tables": 0,
+        "pass_rate": 0.7142857142857143,
+        "goals_per_minute": 0.125,
+        "fouls_per_120s": 0.75,
+        "totals": {
+          "passes": 7,
+          "chutes": 43,
+          "chutes_abertos": 4,
+          "recepcoes": 5,
+          "infracoes": 3,
+          "segundos": 480,
+          "gols": 5,
+          "abertos": 1,
+          "com_troca": 1
+        }
+      },
+      "ofensivo": {
+        "passes": {
+          "interceptado": 1,
+          "recebido": 9,
+          "lateral": 1
+        },
+        "losses": {
+          "desarme": 9,
+          "parada_area": 1,
+          "drible_longo": 9,
+          "lateral": 6,
+          "recuperado": 6,
+          "tiro_meta": 1,
+          "escanteio": 1
+        },
+        "shots": 42,
+        "xg": 2.45731,
+        "direct": 6,
+        "tables": 0,
+        "pass_rate": 0.8181818181818182,
+        "goals_per_minute": 0.125,
+        "fouls_per_120s": 3.25,
+        "totals": {
+          "passes": 11,
+          "chutes": 42,
+          "chutes_abertos": 6,
+          "infracoes": 13,
+          "recepcoes": 9,
+          "gols": 6,
+          "segundos": 480,
+          "abertos": 1
+        }
+      }
+    },
+    "results": {
+      "losses": 3,
+      "wins": 1
+    },
+    "commits": {
+      "3f79bf634417ba389bfe38d7cdb9335b4d627829": 4
+    },
+    "median_cycle_p95_us": 4473.0
+  },
+  "triangulo": {
+    "games": 8,
+    "teams": {
+      "triangulo": {
+        "passes": {
+          "recebido": 12,
+          "parada_area": 2,
+          "interceptado": 3,
+          "recuperado": 2
+        },
+        "losses": {
+          "lateral": 14,
+          "recuperado": 13,
+          "parada_area": 8,
+          "desarme": 20,
+          "escanteio": 2,
+          "tiro_meta": 2,
+          "drible_longo": 5
+        },
+        "shots": 74,
+        "xg": 7.67659,
+        "direct": 9,
+        "tables": 0,
+        "pass_rate": 0.631578947368421,
+        "goals_per_minute": 0.25,
+        "fouls_per_120s": 1.0,
+        "totals": {
+          "passes": 19,
+          "recepcoes": 12,
+          "chutes": 74,
+          "chutes_abertos": 8,
+          "gols": 9,
+          "abertos": 4,
+          "com_troca": 4,
+          "segundos": 960,
+          "infracoes": 8
+        }
+      },
+      "ofensivo": {
+        "passes": {
+          "recebido": 16,
+          "interceptado": 4,
+          "bola_parada": 1,
+          "lateral": 2,
+          "recuperado": 2
+        },
+        "losses": {
+          "recuperado": 17,
+          "lateral": 15,
+          "desarme": 20,
+          "drible_longo": 10,
+          "inconclusivo": 1,
+          "escanteio": 1,
+          "parada_area": 3
+        },
+        "shots": 79,
+        "xg": 3.94144,
+        "direct": 5,
+        "tables": 0,
+        "pass_rate": 0.64,
+        "goals_per_minute": 0.0,
+        "fouls_per_120s": 1.625,
+        "totals": {
+          "chutes": 79,
+          "gols": 5,
+          "passes": 25,
+          "recepcoes": 16,
+          "chutes_abertos": 6,
+          "infracoes": 13,
+          "segundos": 960
+        }
+      }
+    },
+    "results": {
+      "draws": 4,
+      "wins": 4
+    },
+    "commits": {
+      "84e1fb2d9b4434096890bf87849a8d4df7e4bdbb": 8
+    },
+    "median_cycle_p95_us": 4649.5
+  },
+  "triangulo_rl": {
+    "games": 8,
+    "teams": {
+      "triangulo_rl": {
+        "passes": {
+          "recebido": 14,
+          "parada_area": 2,
+          "interceptado": 3,
+          "recuperado": 2
+        },
+        "losses": {
+          "lateral": 14,
+          "recuperado": 13,
+          "parada_area": 9,
+          "desarme": 17,
+          "escanteio": 2,
+          "tiro_meta": 2,
+          "drible_longo": 6,
+          "inconclusivo": 1
+        },
+        "shots": 73,
+        "xg": 6.67809,
+        "direct": 7,
+        "tables": 0,
+        "pass_rate": 0.6666666666666666,
+        "goals_per_minute": 0.1875,
+        "fouls_per_120s": 0.875,
+        "totals": {
+          "passes": 21,
+          "recepcoes": 14,
+          "chutes": 73,
+          "chutes_abertos": 7,
+          "gols": 7,
+          "abertos": 3,
+          "com_troca": 3,
+          "segundos": 960,
+          "infracoes": 7
+        }
+      },
+      "ofensivo": {
+        "passes": {
+          "recebido": 17,
+          "interceptado": 4,
+          "bola_parada": 1,
+          "lateral": 2,
+          "recuperado": 3
+        },
+        "losses": {
+          "recuperado": 14,
+          "lateral": 15,
+          "desarme": 17,
+          "drible_longo": 11,
+          "inconclusivo": 2,
+          "escanteio": 1,
+          "parada_area": 2
+        },
+        "shots": 74,
+        "xg": 2.71203,
+        "direct": 3,
+        "tables": 0,
+        "pass_rate": 0.6296296296296297,
+        "goals_per_minute": 0.0,
+        "fouls_per_120s": 1.875,
+        "totals": {
+          "chutes": 74,
+          "gols": 3,
+          "passes": 27,
+          "recepcoes": 17,
+          "chutes_abertos": 4,
+          "infracoes": 15,
+          "segundos": 960
+        }
+      }
+    },
+    "results": {
+      "draws": 4,
+      "wins": 4
+    },
+    "commits": {
+      "d10309f79cd35205aa7764cec71832d49609b5b6": 8
+    },
+    "median_cycle_p95_us": 4525.0
+  }
+}

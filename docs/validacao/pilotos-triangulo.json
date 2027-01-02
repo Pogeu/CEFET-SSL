@@ -1,0 +1,543 @@
+{
+  "complete": true,
+  "groups": {
+    "triangulo": {
+      "triangulo": {
+        "passes": 19,
+        "recepcoes": 12,
+        "chutes": 74,
+        "chutes_abertos": 8,
+        "gols": 9,
+        "abertos": 4,
+        "com_troca": 4,
+        "segundos": 960,
+        "infracoes": 8
+      },
+      "ofensivo": {
+        "chutes": 79,
+        "gols": 5,
+        "passes": 25,
+        "recepcoes": 16,
+        "chutes_abertos": 6,
+        "infracoes": 13,
+        "segundos": 960
+      }
+    },
+    "triangulo_rl": {
+      "triangulo_rl": {
+        "passes": 21,
+        "recepcoes": 14,
+        "chutes": 73,
+        "chutes_abertos": 7,
+        "gols": 7,
+        "abertos": 3,
+        "com_troca": 3,
+        "segundos": 960,
+        "infracoes": 7
+      },
+      "ofensivo": {
+        "chutes": 74,
+        "gols": 3,
+        "passes": 27,
+        "recepcoes": 17,
+        "chutes_abertos": 4,
+        "infracoes": 15,
+        "segundos": 960
+      }
+    }
+  },
+  "games": [
+    {
+      "path": "partida-triangulo-1-20270102T050135008127Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 32001,
+        "policies": {
+          "blue": "triangulo",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3936,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 9264,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-triangulo-1-20270102T050244613880Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 33001,
+        "policies": {
+          "blue": "triangulo",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 4469,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-triangulo-1-20270102T050354723240Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 32001,
+        "policies": {
+          "blue": "triangulo_rl",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3936,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 9264,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-triangulo-1-20270102T050504449070Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 33001,
+        "policies": {
+          "blue": "triangulo_rl",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 4469,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-triangulo-2-20270102T050135010099Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 32001,
+        "policies": {
+          "blue": "triangulo",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 0
+      },
+      "goals": []
+    },
+    {
+      "path": "partida-triangulo-2-20270102T050244764025Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 33001,
+        "policies": {
+          "blue": "triangulo",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 10442,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-triangulo-2-20270102T050355460610Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 32001,
+        "policies": {
+          "blue": "triangulo_rl",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 0
+      },
+      "goals": []
+    },
+    {
+      "path": "partida-triangulo-2-20270102T050505071108Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 33001,
+        "policies": {
+          "blue": "triangulo_rl",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 10442,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-triangulo-3-20270102T050135010844Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 32001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "triangulo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 0
+      },
+      "goals": []
+    },
+    {
+      "path": "partida-triangulo-3-20270102T050245919041Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 33001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "triangulo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 11467,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 11919,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12758,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-triangulo-3-20270102T050356850019Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 32001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "triangulo_rl"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 0
+      },
+      "goals": []
+    },
+    {
+      "path": "partida-triangulo-3-20270102T050506235217Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 33001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "triangulo_rl"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 11467,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 11919,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12758,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-triangulo-4-20270102T050135011279Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 32001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "triangulo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 8061,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 10251,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 13509,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 13971,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 14438,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-triangulo-4-20270102T050246202266Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 33001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "triangulo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 867,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 12588,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-triangulo-4-20270102T050357502653Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 32001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "triangulo_rl"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 8061,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 10251,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-triangulo-4-20270102T050508457336Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 33001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "triangulo_rl"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 867,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    }
+  ]
+}

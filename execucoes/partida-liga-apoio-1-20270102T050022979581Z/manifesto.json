@@ -1,0 +1,26 @@
+{
+  "suite": "longa",
+  "official": true,
+  "image": "sha256:d978cf0782c45d8acd65d57463e05be07d41c09a321f030284c665f44c94404f",
+  "step": 0.008,
+  "cases": [
+    {
+      "id": 0,
+      "seconds": 300,
+      "kickoff": "blue",
+      "offset": 0.0,
+      "brake": true,
+      "seed": 21201,
+      "policies": {
+        "blue": "apoio",
+        "yellow": "ofensivo"
+      },
+      "check_area": true
+    }
+  ],
+  "modalidade": "liga-apoio",
+  "git": {
+    "commit": "c2ce8915f36056d5ce6d3602e11fe1b900bd483d",
+    "dirty": true
+  }
+}

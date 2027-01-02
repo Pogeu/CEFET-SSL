@@ -1,0 +1,26 @@
+{
+  "suite": "longa",
+  "official": true,
+  "image": "sha256:d978cf0782c45d8acd65d57463e05be07d41c09a321f030284c665f44c94404f",
+  "step": 0.008,
+  "cases": [
+    {
+      "id": 3,
+      "seconds": 120,
+      "kickoff": "yellow",
+      "offset": 0.0,
+      "brake": true,
+      "seed": 33001,
+      "policies": {
+        "blue": "ofensivo",
+        "yellow": "triangulo"
+      },
+      "check_area": true
+    }
+  ],
+  "modalidade": "triangulo",
+  "git": {
+    "commit": "84e1fb2d9b4434096890bf87849a8d4df7e4bdbb",
+    "dirty": true
+  }
+}

@@ -1,0 +1,5749 @@
+{
+  "complete": true,
+  "groups": {
+    "apoio": {
+      "apoio": {
+        "passes": 3237,
+        "infracoes": 373,
+        "recepcoes": 344,
+        "chutes": 388,
+        "chutes_abertos": 115,
+        "segundos": 30000,
+        "gols": 113,
+        "abertos": 53,
+        "com_troca": 34
+      },
+      "ofensivo": {
+        "chutes": 2536,
+        "infracoes": 878,
+        "chutes_abertos": 847,
+        "passes": 784,
+        "gols": 468,
+        "recepcoes": 611,
+        "abertos": 174,
+        "com_troca": 155,
+        "segundos": 30000
+      }
+    }
+  },
+  "games": [
+    {
+      "path": "partida-liga-apoio-1-20270102T045111307076Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20001,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 5479,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12238,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 27234,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T045111308206Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20101,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 4510,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 9670,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 21932,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T045111309691Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20201,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 7
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2417,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8495,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 15871,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 20945,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 27297,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 29248,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 32001,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T045315847229Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20301,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3880,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 6899,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 10763,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 24891,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 33334,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 36628,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T045316903639Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20401,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 6
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 4753,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8145,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11063,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 15135,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 16543,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 29423,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T045522519909Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20501,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 25177,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 32093,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 32988,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 36924,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T045524470495Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20601,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 5
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 5590,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 7098,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11660,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12445,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 14912,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 24217,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 36560,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T045528161609Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20701,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 5
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3923,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 12630,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 16279,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 22086,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 28650,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 33019,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T045745529018Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20801,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 6
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3315,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 16597,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 18084,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 19642,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 23262,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 32546,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 37269,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T045749159394Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20901,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2426,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8574,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 13192,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 33260,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T050011414656Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21001,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 9100,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 20460,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 24071,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T050015886412Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21101,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 4
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 7452,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 33774,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 35973,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 37473,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T050022979581Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21201,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 7
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 4335,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 6803,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 9094,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12196,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 18165,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 27564,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 30492,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 32483,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 34009,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 37282,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T050245167345Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21301,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 8
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 1542,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11439,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 13494,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 15721,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 17938,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 20926,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 33292,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 35820,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T050255811942Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21401,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 6
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 5384,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8223,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 10386,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 14618,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 17303,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 19438,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T050529019565Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21501,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 4
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 1701,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 2143,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 4660,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 23804,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 33591,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T050538049648Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21601,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 8
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 6312,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8525,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 13142,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 14107,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 14559,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 18775,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 24630,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 25529,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 27830,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 29745,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 36837,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T050547261670Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21701,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 4
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3671,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 10728,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12574,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 22734,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 35738,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T050751428112Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21801,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 5
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 4636,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 6166,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8890,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 21822,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 25422,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 26239,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T050757934692Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21901,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 7
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 4665,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 13624,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 21135,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 25749,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 27889,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 29538,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 35451,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T050959095982Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22001,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 5
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 4827,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12713,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 14264,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 18880,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 33886,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T051002782069Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22101,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 4
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3040,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12956,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 30519,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 31538,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 37133,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T051010064329Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22201,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2261,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 6464,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 33191,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 34885,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T051209458483Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22301,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 5
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 9618,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 17898,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 26681,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 31161,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 35314,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-1-20270102T051217906453Z",
+      "case": {
+        "id": 0,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22401,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 5
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 10629,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 13318,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 21037,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 29752,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 30383,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 33670,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T045111307295Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20001,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 7
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 18200,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 19773,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 20517,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 24252,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 29981,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 33561,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 35161,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 36584,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T045111308425Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20101,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 5
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 10489,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 18538,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 23678,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 27212,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 33275,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 35112,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T045111309923Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20201,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 8
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 1558,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 6254,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8548,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 14552,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 15616,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 28726,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 30294,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 33538,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T045315959470Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20301,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 1521,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 6620,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 10523,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 26162,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 29136,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 29565,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T045316989694Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20401,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 6858,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8501,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 24598,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 32841,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T045523177184Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20501,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2528,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 30636,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T045524789159Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20601,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 5
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 8480,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 19994,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 25262,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 30269,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 30763,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 34487,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 35338,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 36952,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T045528533779Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20701,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 8
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2669,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8817,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 11786,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 15069,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 15563,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 25183,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 30224,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 32639,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 35688,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T045745852934Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20801,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 4718,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 27826,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T045750639983Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20901,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 7
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2602,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 6014,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 9712,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 13476,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 19290,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 23239,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 27719,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 30927,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 33414,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 34055,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T050012438941Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21001,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 4
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 11445,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12957,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 19025,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 27676,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T050017212772Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21101,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 4
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2030,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 7718,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 8668,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 25561,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T050026463765Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21201,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 1486,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 9084,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 17067,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 27256,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T050249085404Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21301,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 9
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 1459,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 5823,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8837,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 21521,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 22984,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 26135,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 30715,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 33194,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 35803,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 37386,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T050258492458Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21401,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 8
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 343,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 5128,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 6098,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 9072,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 13005,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 16235,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 25017,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 32481,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 35379,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 36829,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T050531444624Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21501,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2263,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 4085,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 16512,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 21373,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T050542135463Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21601,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 4
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 5551,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 7494,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 18122,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 19537,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 23192,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 28527,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T050548311896Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21701,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 11832,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 12623,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 23941,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 26094,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T050754669824Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21801,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 4
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 340,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 14869,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 19657,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 29192,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 34562,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T050800508069Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21901,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 4
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 7394,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 9113,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 15301,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 25173,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 32488,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 35039,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T050959200102Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22001,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 4
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 6756,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 7587,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 9755,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 11666,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 20998,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 31347,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T051004564444Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22101,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 7
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2846,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 8543,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11555,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12615,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 14165,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 17887,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 20816,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 32880,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 33915,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 37480,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T051010697461Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22201,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 7
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 1694,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 7929,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 15428,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 19717,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 21991,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 23738,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 30207,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 35658,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T051212349648Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22301,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 4488,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 6994,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11951,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 32123,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-2-20270102T051220030107Z",
+      "case": {
+        "id": 1,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22401,
+        "policies": {
+          "blue": "apoio",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 7536,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 11738,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 14042,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 17135,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T045111307547Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 5,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 4100,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 5660,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 9183,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 28801,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 32145,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 35419,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T045111308693Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 7,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2999,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8131,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 10526,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 14662,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 15220,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 19474,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 23703,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 26698,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 29982,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 31707,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T045315098887Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20201,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 8,
+        "yellow": 5
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 4078,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 5449,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 8204,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 10158,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 16283,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 19872,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 20723,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 21410,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 28769,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 31486,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 33500,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 35228,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 36096,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T045316413782Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20301,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 4,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 5545,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 11466,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 12534,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 20138,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 24112,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T045318732609Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20401,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 6,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 6215,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 8890,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 10543,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11795,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 12605,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 14910,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 20997,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 32188,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 33809,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T045523440080Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20501,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 4,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 19818,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 25952,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 30363,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 33482,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 34897,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 36467,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T045525405464Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20601,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 17975,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 25932,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 37498,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T045743472457Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20701,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 9781,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 26279,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T045747798057Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20801,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 5,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 4848,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12510,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 17136,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 29626,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 30292,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 31965,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T045753836046Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20901,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 6,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 4058,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 8209,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 10115,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 18328,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 20103,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 22078,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T050013491816Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 6,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2753,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 6353,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 18526,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 20935,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 25617,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 27707,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 32459,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T050019801773Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 4,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 1724,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 10016,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 11247,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 32472,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 32583,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T050239138337Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21201,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 8558,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 22424,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 23968,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 26004,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 28076,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 35054,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T050249680109Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21301,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 4,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 4175,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 18253,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 18954,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 21339,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 23418,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 24645,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T050300113719Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21401,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 6,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 4164,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 9731,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 14515,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 17689,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 22071,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 31913,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T050533741851Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21501,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 6,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 8974,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12591,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 17623,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 18962,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 28442,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 31071,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T050543537073Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21601,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3322,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 26378,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 35076,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T050749058054Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21701,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 4,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2334,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 3529,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 9758,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12339,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 33631,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T050755999782Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21801,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 5,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 1658,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 9756,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 11333,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 18481,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 36980,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T050801019571Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21901,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 6,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 4075,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 6076,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 10021,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 15609,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 24407,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 33848,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T051002045070Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 5,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2642,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 5449,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 9732,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 15444,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 26921,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 28418,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T051008817790Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 7,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2961,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 7708,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 9954,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12731,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 15678,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 19290,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 25985,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 28012,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T051206838031Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22201,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 5,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 982,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 3381,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 5826,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 25352,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 29110,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 33439,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T051212727874Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22301,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 9,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 1195,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 2335,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 16776,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 20625,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 22031,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 23533,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 24223,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 27857,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 29726,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 32206,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 37427,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-3-20270102T051220239280Z",
+      "case": {
+        "id": 2,
+        "seconds": 300,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22401,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 9,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 1721,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 4319,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 6399,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 7814,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 10503,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 15980,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 21866,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 24624,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 32819,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T045111307806Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 7,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 11303,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 13478,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 18802,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 20535,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 23982,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 30818,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 34129,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T045111309000Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 17122,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 27193,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T045315619910Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20201,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 21105,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 29509,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 32689,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T045316730928Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20301,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 4,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 8054,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 20731,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 25803,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 33297,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T045320008819Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20401,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 4,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 4783,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12345,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 17988,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 26887,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 31636,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T045523606510Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20501,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 7,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 3933,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 16988,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 18397,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 19093,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 28908,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 32017,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 33689,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 35696,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T045525582660Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20601,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3324,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 37357,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T045743695235Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20701,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 4,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 3431,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 10158,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 18102,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 25325,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 26054,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T045748241680Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20801,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 5,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2234,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 2816,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 5983,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 14971,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 15425,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 22358,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 26206,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T045754559715Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 20901,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 8,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 6444,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 9091,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12473,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 16783,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 18211,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 24359,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 30321,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 35534,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T050013755403Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 5,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 6135,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 17459,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 28646,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 29222,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 30619,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 33980,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T050021394482Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 13945,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 35657,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T050243860845Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21201,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2054,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 5811,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 7241,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 25305,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 30679,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T050252804246Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21301,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 5,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2023,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 4282,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 22477,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 23194,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 28065,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 34057,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 35751,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T050301524012Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21401,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 4,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 15313,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 17592,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 27474,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 32590,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 33923,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 36085,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T050537240671Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21501,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 1808,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 16161,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T050546329220Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21601,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 5,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 25274,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 28862,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 30788,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 33462,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 35507,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T050749540662Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21701,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 6859,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12034,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 12559,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 17827,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T050756910382Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21801,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 4515,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 9255,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 32762,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T050801284607Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 21901,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 13744,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 19467,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 24909,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T051002611293Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 1892,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 5836,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12555,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 30385,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T051009838603Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 5,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 3212,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12611,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 20879,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 24366,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 28935,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T051208021420Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22201,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 9250,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 10268,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 11822,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 19245,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 19945,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T051216873229Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22301,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 7,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 8557,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 9834,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 17231,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 20704,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 21543,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 28326,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 28902,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 30921,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 32650,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 35912,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-liga-apoio-4-20270102T051220756434Z",
+      "case": {
+        "id": 3,
+        "seconds": 300,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 22401,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "apoio"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 7,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 9234,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 14206,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 18076,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 20899,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 25522,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 27825,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 36164,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    }
+  ],
+  "delta_min": -0.242,
+  "ci95": [
+    -0.288,
+    -0.196
+  ],
+  "differences": [
+    -8,
+    -5,
+    -3,
+    -4,
+    -4,
+    -3,
+    -2,
+    -4,
+    -4,
+    -9,
+    -2,
+    -6,
+    1,
+    -4,
+    -9,
+    -3,
+    -4,
+    -6,
+    -6,
+    -6,
+    -5,
+    -6,
+    -5,
+    -5,
+    -9
+  ]
+}
