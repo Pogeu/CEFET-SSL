@@ -79,20 +79,24 @@ def report(paths):
             groups[candidate][policy]["segundos"] += case["seconds"]
         games.append(dict(path=path.name,case=case,score=row["score"],goals=goals))
     expected = {(p,s,i) for p in ("coletivo","combinacao") for s in (3101,4101) for i in range(4)}
-    complete = seen == expected and all(g["case"]["seconds"]==120 for g in games)
+    second = {("infiltracao",s,i) for s in (5101,6101) for i in range(4)}
+    complete = seen in (expected,second,expected|second) and all(g["case"]["seconds"]==120 for g in games)
     return dict(complete=complete, groups=groups, games=games)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--piloto", action="store_true")
+    parser.add_argument("--infiltracao", action="store_true")
     parser.add_argument("--conferir", type=Path, nargs="+")
     args = parser.parse_args()
     if args.conferir:
         print(json.dumps(report(args.conferir),indent=2))
         return
     if args.piloto:
-        cases = panel("coletivo", 2301, 60)[:2]
+        cases = panel("infiltracao" if args.infiltracao else "coletivo", 2301, 60)[:2]
+    elif args.infiltracao:
+        cases = [case for seed in (5101,6101) for case in panel("infiltracao",seed,120)]
     else:
         cases = [case for policy in ("coletivo","combinacao") for seed in (3101,4101)
                  for case in panel(policy, seed, 120)]

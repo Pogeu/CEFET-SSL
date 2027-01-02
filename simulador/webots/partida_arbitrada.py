@@ -75,6 +75,32 @@ def aim(world, window):
 COLLECTIVE = ("coletivo", "combinacao")
 
 
+def run_target(s, y):
+    return 3.30*s, math.copysign(.54, y)
+
+
+def through_ball(world):
+    """Encontra um atacante que pode chegar ao alvo antes da bola."""
+    s = world.attack
+    x,y = world.ball
+    if abs(y) < 1.45 or s*x < .35:
+        return None
+    target = run_target(s,y)
+    flight = tactics.arrival(math.dist(world.ball,target),tactics.PASS_SPEED)
+    field = [r for r in world.teammates if not r.goalkeeper]
+    if not field:
+        return None
+    receiver = min(field,key=lambda r:math.dist(r.position,target))
+    gap = math.dist(receiver.position,target)
+    if gap > 1.65*(flight-.1):
+        return None
+    for other in world.opponents + tuple(r for r in field if r != receiver):
+        future = tactics._predicted_blocker(other,world.ball,target,tactics.PASS_SPEED)
+        if old.distance_to_segment(future,world.ball,target) < .15:
+            return None
+    return old.Decision("pass",target,receiver.robot_id,1.,(("flight_s",flight),))
+
+
 def cross(world, hint):
     """Na ala, buscar o pé do finalizador com uma linha livre e tempo para frear."""
     s = world.attack
@@ -110,6 +136,12 @@ def attack(world, carried=0., policy="ofensivo"):
     decision = tactics.choose(world, hint)
     window = tactics.shot(world.ball, world.teammates + world.opponents, world.attack)
     depth = 4.5-world.attack*world.ball[0]
+    if policy == "infiltracao":
+        option = through_ball(world)
+        if option:
+            return hint, option
+        if window and depth < 2.35 and abs(world.ball[1]) < 1.4:
+            return hint, aim(world, window)
     if policy in COLLECTIVE:
         if window and depth < 2.25 and abs(world.ball[1]) < 1.35:
             return hint, aim(world,window)
@@ -151,7 +183,7 @@ class LongGame(Game):
     def decide(self):
         color = self.owner[0]
         policy = self.case["policies"][color]
-        if policy not in ("ofensivo", *COLLECTIVE):
+        if policy not in ("ofensivo", "infiltracao", *COLLECTIVE):
             return super().decide()
         world = self.world()
         origin = self.judge.origins.get(self.owner, self.dribble_start)
@@ -161,11 +193,18 @@ class LongGame(Game):
 
     def positioning(self):
         super().positioning()
+        if not self.owner and self.kickoff and self.case["policies"][self.kickoff] == "infiltracao":
+            x,y = self.ball
+            s = sign(self.kickoff)
+            if s*x > .35 and abs(y)>1.45:
+                point = run_target(s,y)
+                player = min(range(2,6),key=lambda i:math.dist(self.robots[self.kickoff,i].position,point))
+                self.targets[self.kickoff,player] = point
         if not self.owner:
             return
         color = self.owner[0]
         policy = self.case["policies"][color]
-        if policy not in ("ofensivo", *COLLECTIVE):
+        if policy not in ("ofensivo", "infiltracao", *COLLECTIVE):
             return
         s = sign(color)
         keys = [k for k in self.robots if k[0] == color and k != self.owner and k[1]]
@@ -177,6 +216,8 @@ class LongGame(Game):
             lanes[:2] = [(3.18*s, -.55), (3.18*s, .55)]
         if self.plan and self.plan.action == "shoot":
             lanes[0 if self.ball[1] > 0 else 1] = (3.22*s, -math.copysign(.5, self.ball[1]))
+        if policy == "infiltracao" and s*self.ball[0] > .35:
+            lanes[:2] = [run_target(s,self.ball[1]),run_target(s,-self.ball[1])]
         for point in lanes:
             key = min(keys, key=lambda k: math.dist(self.robots[k].position, point))
             if self.plan and self.plan.action == "pass" and key[1] == self.plan.receiver_id:

@@ -300,7 +300,7 @@ class Game:
                             abs(angle_diff(face, math.atan2(dy,dx))) < .27)
             if self.kickoff and team != self.kickoff:
                 target = r.position
-            orient = (self.case["policies"][team] in ("coletivo","combinacao") and index
+            orient = (self.case["policies"][team] in ("coletivo","combinacao","infiltracao") and index
                       and self.controls[key].since is not None)
             if orient and key != self.owner:
                 target = r.position
