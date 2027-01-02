@@ -100,6 +100,39 @@ class Apoio(unittest.TestCase):
             with self.assertRaises(argparse.ArgumentTypeError):
                 campeonato.batch_name(invalid)
 
+    def test_recuperacao_exige_dois_dominios_no_mesmo_lance(self):
+        from simulador.webots.diagnostico import confirmed_recoveries
+        goal = dict(event="goal",team="blue",tick=4,aberto=True)
+        blue = dict(event="possession",team="blue")
+        yellow = dict(event="possession",team="yellow")
+        for first in ([yellow,dict(event="restart")],[blue],[dict(event="touch",team="yellow")]):
+            self.assertFalse(confirmed_recoveries([*first,blue,goal],[goal]))
+        events = [yellow,blue,goal]
+        self.assertEqual(confirmed_recoveries(events,[goal]),{"blue":1})
+        self.assertFalse(confirmed_recoveries(events,[dict(goal,aberto=False)]))
+
+    def test_area_recorta_um_segundo_e_respeita_reposicao(self):
+        from simulador.webots.diagnostico import area_flags
+        frames = [dict(tick=t,players=[[0.,0.]]*12) for t in range(0,211,10)]
+        for i in (7,8,10,19,20):
+            frames[i]["players"][8] = [-3.41,.2]
+        frames[12]["players"][2] = [3.8,.2]
+        goal = dict(event="goal",team="yellow",tick=210,aberto=True)
+        restart = dict(event="restart",tick=0)
+        row = dict(frames=frames,events=[restart,dict(event="shoot",team="yellow",player=2,tick=200),goal])
+        self.assertEqual(area_flags(row,[goal])[0]["samples"],3)
+        restart["tick"] = 101
+        self.assertEqual(area_flags(row,[goal])[0]["first_hit"],190)
+        self.assertEqual(area_flags(row,[dict(goal,aberto=False)]),[])
+
+    def test_falha_nao_cancela_outros_casos(self):
+        from unittest.mock import patch
+        cases = campeonato.cases("triangulo")[:4]
+        with patch.object(campeonato,"execute",side_effect=[RuntimeError("interrupção"),1,2,3]) as run:
+            with patch("builtins.print"), self.assertRaisesRegex(RuntimeError,"40001, 0"):
+                campeonato.run_pending(cases,"teste",1)
+        self.assertEqual([call.args[0] for call in run.call_args_list],cases)
+
     def test_confirmacao_triangulo(self):
         cases = campeonato.cases("triangulo")
         seeds = set(campeonato.seeds_for("triangulo"))

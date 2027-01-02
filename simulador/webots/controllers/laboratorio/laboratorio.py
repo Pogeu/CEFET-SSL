@@ -143,6 +143,11 @@ def main():
         (path / "concluido").touch()
     except Exception:
         traceback.print_exc()
+        # Webots pode encerrar antes de esvaziar o stderr do controlador.
+        try:
+            (path / "erro.log").write_text(traceback.format_exc())
+        except OSError:
+            pass
         pitch.sim.simulationQuit(1)
         return
     pitch.sim.simulationQuit(0)

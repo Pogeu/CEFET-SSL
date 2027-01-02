@@ -1,7 +1,7 @@
 """Bateria Webots 6×6 com retomada por manifesto e auditoria integral."""
 import argparse
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import re
 import random
@@ -89,6 +89,23 @@ def pilots(check, label="ritmo", batch=None):
     return dict(data,complete=True)
 
 
+def run_pending(todo, label, workers):
+    """Concluir os demais casos mesmo se um processo terminar sem replay."""
+    failed = []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        tasks = {pool.submit(execute, c, label): c for c in todo}
+        for task in as_completed(tasks):
+            case = tasks[task]
+            try:
+                task.result()
+            except Exception as exc:
+                key = case["seed"], case["id"]
+                print("Falha no caso",key,repr(exc),flush=True)
+                failed.append(key)
+    if failed:
+        raise RuntimeError(f"Casos sem validação, retome a bateria: {sorted(failed)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--politica", choices=["apoio","aprendido","ritmo","ritmo_rl","triangulo","triangulo_rl"],default="apoio")
@@ -107,8 +124,7 @@ def main():
         found = completed(policy,args.lote)
         todo = [c for c in cases(policy) if (c["seed"],c["id"]) not in found]
         if not check and todo:
-            with ThreadPoolExecutor(max_workers=args.processos) as pool:
-                list(pool.map(execute,todo,[label_for(label,args.lote)]*len(todo)))
+            run_pending(todo,label_for(label,args.lote),args.processos)
         paths = list(completed(policy,args.lote).values())
         data = audit(paths,policy)
     if check:
