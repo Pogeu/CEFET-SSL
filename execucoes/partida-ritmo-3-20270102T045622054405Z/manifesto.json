@@ -1,0 +1,26 @@
+{
+  "suite": "longa",
+  "official": true,
+  "image": "sha256:d978cf0782c45d8acd65d57463e05be07d41c09a321f030284c665f44c94404f",
+  "step": 0.008,
+  "cases": [
+    {
+      "id": 2,
+      "seconds": 120,
+      "kickoff": "blue",
+      "offset": 0.0,
+      "brake": true,
+      "seed": 31001,
+      "policies": {
+        "blue": "ofensivo",
+        "yellow": "ritmo"
+      },
+      "check_area": true
+    }
+  ],
+  "modalidade": "ritmo",
+  "git": {
+    "commit": "3f79bf634417ba389bfe38d7cdb9335b4d627829",
+    "dirty": true
+  }
+}

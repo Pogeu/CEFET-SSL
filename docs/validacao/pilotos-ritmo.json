@@ -1,0 +1,349 @@
+{
+  "complete": true,
+  "groups": {
+    "ritmo": {
+      "ritmo": {
+        "passes": 7,
+        "chutes": 41,
+        "chutes_abertos": 4,
+        "recepcoes": 5,
+        "infracoes": 3,
+        "segundos": 480,
+        "gols": 3,
+        "abertos": 1,
+        "com_troca": 1
+      },
+      "ofensivo": {
+        "passes": 13,
+        "chutes": 43,
+        "chutes_abertos": 6,
+        "infracoes": 13,
+        "recepcoes": 10,
+        "gols": 6,
+        "segundos": 480,
+        "abertos": 1
+      }
+    },
+    "ritmo_rl": {
+      "ritmo_rl": {
+        "passes": 7,
+        "chutes": 43,
+        "chutes_abertos": 4,
+        "recepcoes": 5,
+        "infracoes": 3,
+        "segundos": 480,
+        "gols": 5,
+        "abertos": 1,
+        "com_troca": 1
+      },
+      "ofensivo": {
+        "passes": 11,
+        "chutes": 42,
+        "chutes_abertos": 6,
+        "infracoes": 13,
+        "recepcoes": 9,
+        "gols": 6,
+        "segundos": 480,
+        "abertos": 1
+      }
+    }
+  },
+  "games": [
+    {
+      "path": "partida-ritmo-1-20270102T045525152913Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 31001,
+        "policies": {
+          "blue": "ritmo",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 12602,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-ritmo-1-20270102T045723427624Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 31001,
+        "policies": {
+          "blue": "ritmo_rl",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 12602,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-ritmo-2-20270102T045525153440Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 31001,
+        "policies": {
+          "blue": "ritmo",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 3491,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 10028,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11505,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-ritmo-2-20270102T045723831278Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 31001,
+        "policies": {
+          "blue": "ritmo_rl",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 3491,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 10028,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11505,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-ritmo-3-20270102T045622054405Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 31001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "ritmo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 1529,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 2153,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 2777,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-ritmo-3-20270102T045825821616Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 31001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "ritmo_rl"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 1529,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 2153,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 2777,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 7322,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 9680,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-ritmo-4-20270102T045623851749Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 31001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "ritmo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3218,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12722,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-ritmo-4-20270102T045827321733Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 31001,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "ritmo_rl"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3218,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12722,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    }
+  ]
+}

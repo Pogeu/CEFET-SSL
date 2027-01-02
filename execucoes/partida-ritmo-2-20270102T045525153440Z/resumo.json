@@ -1,0 +1,44 @@
+{
+  "case": {
+    "id": 1,
+    "seconds": 120,
+    "kickoff": "yellow",
+    "offset": 0.0,
+    "brake": true,
+    "seed": 31001,
+    "policies": {
+      "blue": "ritmo",
+      "yellow": "ofensivo"
+    },
+    "check_area": true
+  },
+  "score": {
+    "blue": 1,
+    "yellow": 2
+  },
+  "counts": {
+    "blue": {
+      "possession": 22,
+      "shoot": 9,
+      "pass": 3,
+      "goal": 1,
+      "loss": 10,
+      "infraction": 1
+    },
+    "yellow": {
+      "possession": 23,
+      "loss": 9,
+      "shoot": 12,
+      "infraction": 5,
+      "pass": 2,
+      "goal": 2
+    }
+  },
+  "restarts": {
+    "lateral": 8,
+    "parada_area": 7,
+    "drible_longo": 6,
+    "escanteio": 3
+  },
+  "cycle_p95_us": 4260
+}
