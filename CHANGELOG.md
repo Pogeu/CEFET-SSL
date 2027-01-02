@@ -2,7 +2,12 @@
 
 As tags identificam o código de cada marco. Os relatórios descrevem as hipóteses, os métodos e os resultados. As pastas de execução preservam as observações originais.
 
-## Em desenvolvimento
+## [v0.8.0](https://github.com/Pogeu/CEFET-SSL/tree/v0.8.0) · Jogo aberto e visualização unificada
+
+- [Ataque e validação](docs/relatorios/jogo_aberto.md) com 48 partidas no Webots, classificação de gols após novo domínio e comparação de atores MAPPO em CUDA.
+- Um único visualizador para jogos, lances SSL-Vision, disputas grSim e testes de domínio. Exibições permitem escolher equipes e semente. O controle manual permanece no Webots.
+
+## Organização do projeto
 
 - Módulos de física, tática, arbitragem, treinamento e análise organizados por função. Ensaios curtos e partidas arbitradas compartilham o ciclo de jogo.
 - Os manifestos novos do laboratório, das partidas e do MAPPO registram o commit e a presença de alterações locais. O visualizador aceita também os replays anteriores.
@@ -22,4 +27,4 @@ As tags identificam o código de cada marco. Os relatórios descrevem as hipóte
 | [v0.2.0](https://github.com/Pogeu/CEFET-SSL/tree/v0.2.0) | `69cffc6` | [Dados de visão e integração com o grSim](docs/relatorios/visao.md) |
 | [v0.1.0](https://github.com/Pogeu/CEFET-SSL/tree/v0.1.0) | `a18359e` | [Primeiro protótipo de decisões](docs/relatorios/decisoes.md) |
 
-As tags v0.3.0 e v0.4.1 já existiam. As demais foram anotadas retrospectivamente nos commits correspondentes. O histórico disponível reúne a etapa 0.4 no marco 0.4.1. Não foi identificado um commit separado para 0.4.0.
+As tags v0.3.0 e v0.4.1 já existiam. As demais da tabela foram anotadas retrospectivamente nos commits correspondentes. O histórico disponível reúne a etapa 0.4 no marco 0.4.1. Não foi identificado um commit separado para 0.4.0.
