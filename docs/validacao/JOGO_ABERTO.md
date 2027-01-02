@@ -14,3 +14,7 @@ Dos 18 domínios no ataque seguidos de decisão de chute após passe na primeira
 ## Saída pela linha e verificação de posição
 
 No painel de infiltração houve perdas no centro da defesa e quadros próximos ao chute em que o robô pode ter invadido a área. Comparar com Ofensivo em duas novas sementes (7101 e 8101), com as mesmas inversões de cores e saídas. Manter ator Ofensivo e testar a variante Vertical. Evitar passes arriscados no próprio terço e recuar o alvo de recepção em 10 cm. Aplicar a ambas as equipes o mesmo veto ao chute de jogador de linha na área, registrar a posição exata no disparo e conferir separadamente os resultados. O veto cobre o instante de chute, sem certificar todas as trajetórias.
+
+## Regra de saída após decisão
+
+A variante Vertical ainda podia substituir a decisão por um passe perigoso após 48 cm de condução. Avaliar o veto depois de todas as escolhas e adiantar o apoio pelo corredor lateral. Rodar as quatro combinações de saída e cor com 9101 e 10101, preservando o veto de área para ambos. Acrescentar replicação com 11101 e 12101, sem reajuste. Manter Ofensivo como adversário e congelar o ator anterior.

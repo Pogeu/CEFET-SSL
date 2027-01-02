@@ -56,7 +56,7 @@ def panel(policy, seed, seconds):
     cases = schedule(seconds)[:4]
     for c in cases:
         c["seed"] = seed
-        if policy == "vertical":
+        if policy in ("vertical","corredor"):
             c["check_area"] = True
         c["policies"] = {k:policy if v=="ofensivo" else "ofensivo" for k,v in c["policies"].items()}
     return cases
@@ -87,7 +87,9 @@ def report(paths):
     expected = {(p,s,i) for p in ("coletivo","combinacao") for s in (3101,4101) for i in range(4)}
     second = {("infiltracao",s,i) for s in (5101,6101) for i in range(4)}
     third = {("vertical",s,i) for s in (7101,8101) for i in range(4)}
-    complete = seen in (expected,second,third,expected|second|third) and all(g["case"]["seconds"]==120 for g in games)
+    fourth = {("corredor",s,i) for s in (9101,10101,11101,12101) for i in range(4)}
+    complete = seen in (expected,second,third,fourth,expected|second|third|fourth) and all(
+        g["case"]["seconds"]==120 for g in games)
     return dict(complete=complete, groups=groups, games=games)
 
 
@@ -96,6 +98,7 @@ def main():
     parser.add_argument("--piloto", action="store_true")
     parser.add_argument("--infiltracao", action="store_true")
     parser.add_argument("--vertical", action="store_true")
+    parser.add_argument("--corredor", action="store_true")
     parser.add_argument("--conferir", type=Path, nargs="+")
     args = parser.parse_args()
     if args.conferir:
@@ -104,6 +107,8 @@ def main():
     if args.piloto:
         policy = "vertical" if args.vertical else "infiltracao" if args.infiltracao else "coletivo"
         cases = panel(policy,2301,60)[:2]
+    elif args.corredor:
+        cases = [case for seed in (9101,10101,11101,12101) for case in panel("corredor",seed,120)]
     elif args.vertical:
         cases = [case for seed in (7101,8101) for case in panel("vertical",seed,120)]
     elif args.infiltracao:
