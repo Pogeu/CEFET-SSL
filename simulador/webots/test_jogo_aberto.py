@@ -2,6 +2,8 @@ import unittest
 from pathlib import Path
 from simulador.webots.jogo_aberto import classify, panel
 from simulador.webots.jogo import inside_area
+from simulador.webots.partida_arbitrada import safe_outlet
+from treinamento.planejador_tatico import Robot, World, Decision
 from simulador.webots.replays import grsim, vision, measurements, webots
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,6 +40,18 @@ class OpenPlay(unittest.TestCase):
             self.assertFalse(inside_area((3.4*side,0.)))
             self.assertFalse(inside_area((4.1*side,1.15)))
         self.assertTrue(all(c.get("check_area") for c in panel("vertical",7101,120)))
+
+    def test_clearance_never_returns_to_central_defender(self):
+        for s in (-1,1):
+            world = World(Robot(1,(-3*s,2.6)),(-2.9*s,2.6),(0.,0.),
+                          (Robot(2,(-2*s,.7)),Robot(4,(.6*s,2.1))),
+                          (Robot(3,(-1.9*s,.7)),),s)
+            original = Decision("pass",(-2*s,.7),2,.5,())
+            plan = safe_outlet(world,original)
+            self.assertEqual(plan.receiver_id,4)
+            self.assertGreater(plan.target[0]*s,0.)
+            self.assertGreater(plan.target[1],1.5)
+            self.assertIs(safe_outlet(world,plan),plan)
 
 
 class History(unittest.TestCase):

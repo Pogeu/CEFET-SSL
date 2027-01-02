@@ -1,0 +1,1796 @@
+{
+  "complete": true,
+  "groups": {
+    "coletivo": {
+      "coletivo": {
+        "passes": 112,
+        "recepcoes": 76,
+        "infracoes": 10,
+        "chutes": 36,
+        "chutes_abertos": 8,
+        "segundos": 960,
+        "gols": 4,
+        "abertos": 2,
+        "com_troca": 2
+      },
+      "ofensivo": {
+        "chutes": 72,
+        "chutes_abertos": 18,
+        "gols": 9,
+        "abertos": 5,
+        "com_troca": 4,
+        "infracoes": 44,
+        "passes": 19,
+        "recepcoes": 14,
+        "segundos": 960
+      }
+    },
+    "combinacao": {
+      "combinacao": {
+        "passes": 119,
+        "recepcoes": 81,
+        "infracoes": 10,
+        "chutes": 33,
+        "chutes_abertos": 9,
+        "segundos": 960,
+        "gols": 5,
+        "abertos": 3,
+        "com_troca": 2
+      },
+      "ofensivo": {
+        "chutes": 67,
+        "chutes_abertos": 17,
+        "gols": 10,
+        "abertos": 5,
+        "com_troca": 4,
+        "infracoes": 40,
+        "passes": 21,
+        "recepcoes": 13,
+        "segundos": 960
+      }
+    },
+    "infiltracao": {
+      "infiltracao": {
+        "passes": 86,
+        "recepcoes": 64,
+        "chutes": 45,
+        "infracoes": 8,
+        "chutes_abertos": 8,
+        "gols": 10,
+        "abertos": 8,
+        "segundos": 960
+      },
+      "ofensivo": {
+        "chutes": 91,
+        "gols": 17,
+        "infracoes": 30,
+        "chutes_abertos": 16,
+        "passes": 11,
+        "recepcoes": 10,
+        "segundos": 960,
+        "abertos": 7,
+        "com_troca": 6
+      }
+    },
+    "vertical": {
+      "vertical": {
+        "passes": 81,
+        "recepcoes": 58,
+        "chutes": 46,
+        "chutes_abertos": 8,
+        "gols": 9,
+        "abertos": 5,
+        "segundos": 960,
+        "infracoes": 4,
+        "com_troca": 1
+      },
+      "ofensivo": {
+        "chutes": 80,
+        "infracoes": 24,
+        "chutes_abertos": 24,
+        "passes": 19,
+        "gols": 12,
+        "abertos": 10,
+        "segundos": 960,
+        "recepcoes": 15,
+        "com_troca": 9
+      }
+    },
+    "corredor": {
+      "corredor": {
+        "passes": 168,
+        "recepcoes": 59,
+        "chutes": 70,
+        "infracoes": 19,
+        "chutes_abertos": 14,
+        "gols": 16,
+        "abertos": 10,
+        "segundos": 1920,
+        "com_troca": 5
+      },
+      "ofensivo": {
+        "infracoes": 44,
+        "chutes": 195,
+        "gols": 15,
+        "passes": 49,
+        "recepcoes": 37,
+        "chutes_abertos": 22,
+        "abertos": 8,
+        "segundos": 1920,
+        "com_troca": 2
+      }
+    }
+  },
+  "games": [
+    {
+      "path": "partida-aberto-1-20270102T035849864293Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 3101,
+        "policies": {
+          "blue": "coletivo",
+          "yellow": "ofensivo"
+        }
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2503,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-1-20270102T035917675189Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 4101,
+        "policies": {
+          "blue": "coletivo",
+          "yellow": "ofensivo"
+        }
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 4223,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 4807,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-1-20270102T035945924412Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 3101,
+        "policies": {
+          "blue": "combinacao",
+          "yellow": "ofensivo"
+        }
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2503,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-1-20270102T040014113111Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 4101,
+        "policies": {
+          "blue": "combinacao",
+          "yellow": "ofensivo"
+        }
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 4223,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 4807,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 13864,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-1-20270102T040237816120Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 5101,
+        "policies": {
+          "blue": "infiltracao",
+          "yellow": "ofensivo"
+        }
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3982,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 6011,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 6557,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-1-20270102T040306010605Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 6101,
+        "policies": {
+          "blue": "infiltracao",
+          "yellow": "ofensivo"
+        }
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 4
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3440,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 9326,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 9831,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11278,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 11822,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 14732,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-1-20270102T040436693370Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 7101,
+        "policies": {
+          "blue": "vertical",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 443,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 10581,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12698,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-1-20270102T040504701756Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 8101,
+        "policies": {
+          "blue": "vertical",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 12889,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-1-20270102T040634097703Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 9101,
+        "policies": {
+          "blue": "corredor",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 3679,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 10141,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 10678,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-1-20270102T040705184557Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 10101,
+        "policies": {
+          "blue": "corredor",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 13522,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 14064,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-1-20270102T040736745606Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 11101,
+        "policies": {
+          "blue": "corredor",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 716,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-1-20270102T040801620681Z",
+      "case": {
+        "id": 0,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 12101,
+        "policies": {
+          "blue": "corredor",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 3
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 5524,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 7193,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12544,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-2-20270102T035849864533Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 3101,
+        "policies": {
+          "blue": "coletivo",
+          "yellow": "ofensivo"
+        }
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 4559,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-2-20270102T035917874339Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 4101,
+        "policies": {
+          "blue": "coletivo",
+          "yellow": "ofensivo"
+        }
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 9074,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 10683,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11217,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-2-20270102T035946173081Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 3101,
+        "policies": {
+          "blue": "combinacao",
+          "yellow": "ofensivo"
+        }
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 12681,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-2-20270102T040014860106Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 4101,
+        "policies": {
+          "blue": "combinacao",
+          "yellow": "ofensivo"
+        }
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 9074,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 10683,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11217,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 12353,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-2-20270102T040237816369Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 5101,
+        "policies": {
+          "blue": "infiltracao",
+          "yellow": "ofensivo"
+        }
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 9701,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-2-20270102T040306158416Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 6101,
+        "policies": {
+          "blue": "infiltracao",
+          "yellow": "ofensivo"
+        }
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 5
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 1624,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 4256,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 5052,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 7537,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 9400,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 13603,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 14602,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-2-20270102T040436693585Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 7101,
+        "policies": {
+          "blue": "vertical",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 1372,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 1921,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11731,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-2-20270102T040504701824Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 8101,
+        "policies": {
+          "blue": "vertical",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 1385,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 5464,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 11611,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-2-20270102T040634098194Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 9101,
+        "policies": {
+          "blue": "corredor",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 4750,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 14209,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-2-20270102T040705834751Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 10101,
+        "policies": {
+          "blue": "corredor",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 1352,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 3957,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12653,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-2-20270102T040737149083Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 11101,
+        "policies": {
+          "blue": "corredor",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2729,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-2-20270102T040801621148Z",
+      "case": {
+        "id": 1,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 12101,
+        "policies": {
+          "blue": "corredor",
+          "yellow": "ofensivo"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 0
+      },
+      "goals": []
+    },
+    {
+      "path": "partida-aberto-3-20270102T035849864879Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 3101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "coletivo"
+        }
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2230,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-3-20270102T035918087630Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 4101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "coletivo"
+        }
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 5329,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 10274,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 11079,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12865,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-3-20270102T035946470284Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 3101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "combinacao"
+        }
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2230,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-3-20270102T040015011227Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 4101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "combinacao"
+        }
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 5329,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 10274,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 11079,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12865,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-3-20270102T040237816720Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 5101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "infiltracao"
+        }
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 5921,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-3-20270102T040306309152Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 6101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "infiltracao"
+        }
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 1369,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 8837,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 11404,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-3-20270102T040436693929Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 7101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "vertical"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 689,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-3-20270102T040504987840Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 8101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "vertical"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 2,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 7461,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 12379,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 12852,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-3-20270102T040634098403Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 9101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "corredor"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 2343,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 9852,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 14096,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-3-20270102T040705887532Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 10101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "corredor"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2690,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 9565,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-3-20270102T040737228347Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 11101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "corredor"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 3629,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 11702,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-3-20270102T040801621476Z",
+      "case": {
+        "id": 2,
+        "seconds": 120,
+        "kickoff": "blue",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 12101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "corredor"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 7282,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8153,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 13384,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-4-20270102T035849865191Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 3101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "coletivo"
+        }
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 3460,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-4-20270102T035918087923Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 4101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "coletivo"
+        }
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 0
+      },
+      "goals": []
+    },
+    {
+      "path": "partida-aberto-4-20270102T035946926250Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 3101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "combinacao"
+        }
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 0
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 3460,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-4-20270102T040015409258Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 4101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "combinacao"
+        }
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 0
+      },
+      "goals": []
+    },
+    {
+      "path": "partida-aberto-4-20270102T040237817161Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 5101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "infiltracao"
+        }
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2908,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 13687,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-4-20270102T040306509308Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 6101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "infiltracao"
+        }
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2415,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 7185,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12690,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 14586,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-4-20270102T040436694264Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 7101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "vertical"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 8905,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 13796,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 14868,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-4-20270102T040505337739Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 8101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "vertical"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 3,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "blue",
+          "tick": 2010,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 8588,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "blue",
+          "tick": 12394,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "yellow",
+          "tick": 13104,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-4-20270102T040634098902Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 9101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "corredor"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 6936,
+          "aberto": true,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 8599,
+          "aberto": true,
+          "troca": true
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-4-20270102T040705904049Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 10101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "corredor"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 0
+      },
+      "goals": []
+    },
+    {
+      "path": "partida-aberto-4-20270102T040737561366Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 11101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "corredor"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 0,
+        "yellow": 1
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 490,
+          "aberto": true,
+          "troca": false
+        }
+      ]
+    },
+    {
+      "path": "partida-aberto-4-20270102T040801621829Z",
+      "case": {
+        "id": 3,
+        "seconds": 120,
+        "kickoff": "yellow",
+        "offset": 0.0,
+        "brake": true,
+        "seed": 12101,
+        "policies": {
+          "blue": "ofensivo",
+          "yellow": "corredor"
+        },
+        "check_area": true
+      },
+      "score": {
+        "blue": 1,
+        "yellow": 2
+      },
+      "goals": [
+        {
+          "team": "yellow",
+          "tick": 620,
+          "aberto": false,
+          "troca": false
+        },
+        {
+          "team": "yellow",
+          "tick": 1628,
+          "aberto": true,
+          "troca": true
+        },
+        {
+          "team": "blue",
+          "tick": 5584,
+          "aberto": false,
+          "troca": false
+        }
+      ]
+    }
+  ]
+}

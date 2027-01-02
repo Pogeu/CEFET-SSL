@@ -1,0 +1,25 @@
+{
+  "suite": "longa",
+  "official": true,
+  "image": "sha256:d978cf0782c45d8acd65d57463e05be07d41c09a321f030284c665f44c94404f",
+  "step": 0.008,
+  "cases": [
+    {
+      "id": 0,
+      "seconds": 120,
+      "kickoff": "blue",
+      "offset": 0.0,
+      "brake": true,
+      "seed": 6101,
+      "policies": {
+        "blue": "infiltracao",
+        "yellow": "ofensivo"
+      }
+    }
+  ],
+  "modalidade": "aberto",
+  "git": {
+    "commit": "bb9ae7022d533bd427fde4ec859afd0747e12cb3",
+    "dirty": true
+  }
+}
