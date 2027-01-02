@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from .temporada import execute, schedule, summarize
+from .jogo import inside_area
 
 
 def classify(events):
@@ -55,6 +56,8 @@ def panel(policy, seed, seconds):
     cases = schedule(seconds)[:4]
     for c in cases:
         c["seed"] = seed
+        if policy == "vertical":
+            c["check_area"] = True
         c["policies"] = {k:policy if v=="ofensivo" else "ofensivo" for k,v in c["policies"].items()}
     return cases
 
@@ -73,6 +76,9 @@ def report(paths):
         if key in seen or case not in panel(candidate,case["seed"],case["seconds"]):
             raise ValueError(f"Caso inválido ou repetido em {path}")
         seen.add(key)
+        if case.get("check_area") and any(e["event"] in ("shoot","pass") and e["player"]
+                                          and inside_area(e["position"]) for e in row["events"]):
+            raise ValueError("Disparo dentro da área")
         totals, goals = classify(row["events"])
         for team,policy in case["policies"].items():
             groups[candidate][policy].update(totals[team])
@@ -80,7 +86,8 @@ def report(paths):
         games.append(dict(path=path.name,case=case,score=row["score"],goals=goals))
     expected = {(p,s,i) for p in ("coletivo","combinacao") for s in (3101,4101) for i in range(4)}
     second = {("infiltracao",s,i) for s in (5101,6101) for i in range(4)}
-    complete = seen in (expected,second,expected|second) and all(g["case"]["seconds"]==120 for g in games)
+    third = {("vertical",s,i) for s in (7101,8101) for i in range(4)}
+    complete = seen in (expected,second,third,expected|second|third) and all(g["case"]["seconds"]==120 for g in games)
     return dict(complete=complete, groups=groups, games=games)
 
 
@@ -88,13 +95,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--piloto", action="store_true")
     parser.add_argument("--infiltracao", action="store_true")
+    parser.add_argument("--vertical", action="store_true")
     parser.add_argument("--conferir", type=Path, nargs="+")
     args = parser.parse_args()
     if args.conferir:
         print(json.dumps(report(args.conferir),indent=2))
         return
     if args.piloto:
-        cases = panel("infiltracao" if args.infiltracao else "coletivo", 2301, 60)[:2]
+        policy = "vertical" if args.vertical else "infiltracao" if args.infiltracao else "coletivo"
+        cases = panel(policy,2301,60)[:2]
+    elif args.vertical:
+        cases = [case for seed in (7101,8101) for case in panel("vertical",seed,120)]
     elif args.infiltracao:
         cases = [case for seed in (5101,6101) for case in panel("infiltracao",seed,120)]
     else:

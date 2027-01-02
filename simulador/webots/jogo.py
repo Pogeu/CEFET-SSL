@@ -25,6 +25,11 @@ def sign(team):
     return 1 if team == "blue" else -1
 
 
+def inside_area(position):
+    x, y = map(abs,position)
+    return x > 3.4 and y < 1.1
+
+
 def matches(suite):
     if suite in ("reserva", "reserva-freio"):
         result = []
@@ -300,7 +305,10 @@ class Game:
                             abs(angle_diff(face, math.atan2(dy,dx))) < .27)
             if self.kickoff and team != self.kickoff:
                 target = r.position
-            orient = (self.case["policies"][team] in ("coletivo","combinacao","infiltracao") and index
+            if self.case.get("check_area") and index and inside_area(r.position):
+                kick = False
+                target = (math.copysign(3.25,x),y)
+            orient = (self.case["policies"][team] in ("coletivo","combinacao","infiltracao","vertical") and index
                       and self.controls[key].since is not None)
             if orient and key != self.owner:
                 target = r.position
@@ -326,6 +334,8 @@ class Game:
                 speed = tactics.SHOT_SPEED if plan.action == "shoot" else tactics.PASS_SPEED
                 bv = (speed*math.cos(face), speed*math.sin(face))
                 self.log(plan.action, key, receiver=plan.receiver_id, target=plan.target, speed=speed, origin=self.ball)
+                if self.case.get("check_area"):
+                    self.events[-1]["position"] = r.position
                 if plan.action == "pass":
                     self.pending = ((team, plan.receiver_id), plan.target, self.tick)
                 self.blocked[key] = self.tick + 8

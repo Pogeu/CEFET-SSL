@@ -10,3 +10,7 @@ Antes do treino, fixamos os seguintes critérios para separar o efeito das cobra
 ## Segunda hipótese após a primeira bateria
 
 Dos 18 domínios no ataque seguidos de decisão de chute após passe na primeira candidata, 17 terminaram em perda antes do disparo. Testar infiltração com alvo adiantado, abertura durante a aquisição e o ator Ofensivo congelado. Manter o adversário Ofensivo, o mesmo relógio, as mesmas quatro combinações de saída e cor e trocar para as sementes 5101 e 6101, reservadas até concluir o desenvolvimento nos pilotos.
+
+## Saída pela linha e verificação de posição
+
+No painel de infiltração houve perdas no centro da defesa e quadros próximos ao chute em que o robô pode ter invadido a área. Comparar com Ofensivo em duas novas sementes (7101 e 8101), com as mesmas inversões de cores e saídas. Manter ator Ofensivo e testar a variante Vertical. Evitar passes arriscados no próprio terço e recuar o alvo de recepção em 10 cm. Aplicar a ambas as equipes o mesmo veto ao chute de jogador de linha na área, registrar a posição exata no disparo e conferir separadamente os resultados. O veto cobre o instante de chute, sem certificar todas as trajetórias.
