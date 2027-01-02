@@ -16,3 +16,7 @@ python3 -m simulador.webots.campeonato --conferir
 ## Ajuste exploratório após os dez primeiros jogos
 
 Apoio teve 40/299 passes recebidos. Em 176 tentativas o primeiro toque de outro jogador foi rival. Manter a série em curso. Em um piloto separado usar velocidade de chegada de 3,8 m/s, veto por alcance do defensor, alvo na posição de frenagem e corrida para devolução. Congelar Ritmo com o ator anterior e Ritmo RL com a semente 601 do treino novo. Ambos enfrentam Ofensivo em 31001, 120 s, quatro combinações por variante. Uma semente só serve para diagnóstico. Rodar `python3 -m simulador.webots.campeonato --pilotos` e repetir com `--conferir`.
+
+## Repetição na GPU
+
+A arena 3×3 com passe lento perdeu gols. Repetir com as mesmas sementes, alterando apenas a velocidade de chegada de 1,65 para 3,8 m/s. Usar a mesma avaliação nominal congelada para comparar com Ofensivo. A reutilização do painel caracteriza seleção exploratória. Os dois treinos são independentes e partem de Ofensivo. O nome Ritmo RL no piloto de 31001 designa a combinação da tática rápida com os pesos do primeiro treino.

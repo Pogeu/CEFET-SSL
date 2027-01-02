@@ -28,7 +28,7 @@ class Arena:
     """Cada decisão resolve um movimento ou voo. Intervalo variável entre decisões."""
 
     def __init__(self, n: int, device: str, seed: int, layout: str = "treino",
-                 progress_bonus: float = 0., difficulty: float = 0.):
+                 progress_bonus: float = 0., difficulty: float = 0., arrival_speed: float = 1.65):
         self.n, self.device = n, device
         self.rng = torch.Generator(device=device).manual_seed(seed)
         self.sign = torch.tensor([1., -1.], device=device)
@@ -56,6 +56,7 @@ class Arena:
         self.progress_bonus = progress_bonus
         if not 0 <= difficulty <= 1:
             raise ValueError("Dificuldade fora do intervalo [0,1]")
+        self.arrival_speed = arrival_speed
         self.difficulty = difficulty
         if difficulty:
             self.drag = DRAG * (1 + difficulty * .25 * (2*self.rand(n)-1))
@@ -173,7 +174,7 @@ class Arena:
         length = norm2(segment).sqrt().clamp_min(.001)
         speed = torch.where(act == 1, PASS_SPEED, SHOT_SPEED)
         if self.difficulty:
-            launch = torch.maximum((1.65**2 + 2*DRAG*length).sqrt(), length/1.25 + DRAG*1.25/2)
+            launch = torch.maximum((self.arrival_speed**2 + 2*DRAG*length).sqrt(), length/1.25 + DRAG*1.25/2)
             speed = torch.where(act == 1, launch.clamp_max(PASS_SPEED), speed) * self.kick
             drag = self.drag[:, None]
         else:

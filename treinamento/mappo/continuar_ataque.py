@@ -52,6 +52,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--conferir", type=Path)
     suite = parser.add_mutually_exclusive_group()
+    suite.add_argument("--ritmo", action="store_true", help="Repetir currículo com passe rápido")
     suite.add_argument("--apoio", action="store_true", help="Currículo com atrito, atraso e rivais congelados")
     suite.add_argument("--coletivo", action="store_true", help="Continuar o ataque com bônus por gol assistido")
     args = parser.parse_args()
@@ -70,23 +71,25 @@ def main():
     offset = 2000 if args.coletivo else 1000
     bonus = .65 if args.coletivo else 0.
     label = "coletivo" if args.coletivo else "ataque"
-    if args.apoio:
+    curriculum = args.apoio or args.ritmo
+    arrival_speed = 3.8 if args.ritmo else 1.65
+    if curriculum:
         source, layouts = ATTACK, ("treino","diagonal","transicao")
-        offset, bonus, label = 3000, .10, "apoio"
-    progress = .035 if args.apoio else .10
+        offset, bonus, label = 3000, .10, ("ritmo" if args.ritmo else "apoio")
+    progress = .035 if curriculum else .10
     path = ROOT/"execucoes"/f"mappo-{label}-{stamp}"
     path.mkdir()
     print(path.relative_to(ROOT),flush=True)
     save(path/"manifesto.json",dict(git=revision(), source=str(source.relative_to(ROOT)), seeds=SEEDS,
          stream_offset=offset, batch=BATCH, updates=UPDATES, horizon=HORIZON,
          layouts=layouts, assisted_bonus=bonus,
-         curriculum=args.apoio, rivals=["ataque","coletivo"] if args.apoio else [],
+         curriculum=curriculum, arrival_speed=arrival_speed, rivals=["ataque","coletivo"] if curriculum else [],
          progress_bonus=progress, goal_weight=1.5, torch=torch.__version__,
          gpu=torch.cuda.get_device_name(), cuda=torch.version.cuda))
     for seed in SEEDS:
         rivals = [read_actor(src/f"ator-{seed}.json","cuda") for src in (
-            ATTACK, ROOT/"execucoes/mappo-coletivo-20270102T035520699613Z")] if args.apoio else []
-        actor, history = train(seed+offset,"cuda",BATCH,UPDATES,progress,curriculum=args.apoio,
+            ATTACK, ROOT/"execucoes/mappo-coletivo-20270102T035520699613Z")] if curriculum else []
+        actor, history = train(seed+offset,"cuda",BATCH,UPDATES,progress,curriculum=curriculum, arrival_speed=arrival_speed,
                                rivals=rivals,layouts=layouts,assisted_bonus=bonus,
                                initial=read_actor(source/f"ator-{seed}.json","cuda"), goal_weight=1.5)
         save(path/f"treino-{seed}.json",dict(history=history))

@@ -53,8 +53,9 @@ def sample(logits: torch.Tensor) -> torch.Tensor:
 
 @torch.no_grad()
 def rollout(actor, critic, opponent, n, device, seed, progress_bonus, style=TRAIN,
-            goal_weight=1., layout="treino", assisted_bonus=0., difficulty=0.):
-    env = Arena(n, device, seed, layout=layout, progress_bonus=progress_bonus, difficulty=difficulty)
+            goal_weight=1., layout="treino", assisted_bonus=0., difficulty=0., arrival_speed=1.65):
+    env = Arena(n, device, seed, layout=layout, progress_bonus=progress_bonus,
+                difficulty=difficulty, arrival_speed=arrival_speed)
     previous = None
     combined = torch.zeros(n, device=device, dtype=torch.bool)
     local_list, global_list, actions, logp, rewards, scores = [], [], [], [], [], []
@@ -129,7 +130,8 @@ def sync(device: str) -> None:
 
 
 def train(seed: int, device: str, n: int, updates: int, progress_bonus: float = 0.,
-          *, initial=None, goal_weight=1., layouts=("treino",), assisted_bonus=0., curriculum=False, rivals=()) -> tuple[nn.Module, list[dict]]:
+          *, initial=None, goal_weight=1., layouts=("treino",), assisted_bonus=0., curriculum=False, rivals=(),
+          arrival_speed=1.65) -> tuple[nn.Module, list[dict]]:
     torch.manual_seed(seed)
     choose = random.Random(seed)
     actor = network(INPUTS, len(ACTIONS)).to(device) if initial is None else initial.train().requires_grad_(True)
@@ -152,7 +154,7 @@ def train(seed: int, device: str, n: int, updates: int, progress_bonus: float = 
         start = perf_counter()
         batch, metrics = rollout(actor, critic, archive.get(generation), n, device,
                                  seed * 10000 + update, progress_bonus, style, goal_weight,
-                                 layout, assisted_bonus, stage/3)
+                                 layout, assisted_bonus, stage/3, arrival_speed)
         losses = optimize(actor, critic, optimizer, batch)
         sync(device)
         elapsed = perf_counter() - start
