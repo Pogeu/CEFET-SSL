@@ -1,0 +1,26 @@
+{
+  "suite": "longa",
+  "official": true,
+  "image": "sha256:d978cf0782c45d8acd65d57463e05be07d41c09a321f030284c665f44c94404f",
+  "step": 0.008,
+  "cases": [
+    {
+      "id": 3,
+      "seconds": 300,
+      "kickoff": "yellow",
+      "offset": 0.0,
+      "brake": true,
+      "seed": 50001,
+      "policies": {
+        "blue": "ofensivo",
+        "yellow": "triangulo"
+      },
+      "check_area": true
+    }
+  ],
+  "modalidade": "liga-triangulo",
+  "git": {
+    "commit": "60f4da065c5189d001a5c9eac40b186dfaebdf42",
+    "dirty": true
+  }
+}
