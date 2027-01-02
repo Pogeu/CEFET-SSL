@@ -106,6 +106,7 @@ def execute(case, label):
     if not (path/"concluido").exists():
         raise RuntimeError(f"Verifique {path}/console.log")
     audit(path, create=True)
+    return path
 
 
 def main():

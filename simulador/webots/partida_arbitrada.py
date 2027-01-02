@@ -72,13 +72,55 @@ def aim(world, window):
     return old.Decision("shoot", target, None, window.utility, (("displacement", displacement(target)),))
 
 
-def attack(world, carried=0.):
-    actor = mappo.load_actor(Path(mappo.__file__).with_name("politica_ataque.json"))
+COLLECTIVE = ("coletivo", "combinacao")
+
+
+def cross(world, hint):
+    """Na ala, buscar o pé do finalizador com uma linha livre e tempo para frear."""
+    s = world.attack
+    x,y = world.ball
+    if abs(y) < 1.15 or s*x < -.5:
+        return None
+    candidates = []
+    for mate in world.teammates:
+        a,b = mate.position
+        if mate.goalkeeper or s*a < 1.6 or s*(a-x) < -1.5 or abs(b) > 1.65:
+            continue
+        # O receptor freia durante o giro do portador, em vez de seguir correndo.
+        speed = min(1.65, math.hypot(*mate.velocity))
+        target = (max(-3.32,min(3.32,a+mate.velocity[0]*speed/12)), b+mate.velocity[1]*speed/12)
+        dist = math.dist(world.ball,target)
+        if not .65 < dist < 4.8:
+            continue
+        others = world.opponents + tuple(r for r in world.teammates if r != mate)
+        gap = min((old.distance_to_segment(tactics._predicted_blocker(r,world.ball,target,tactics.PASS_SPEED),
+                                           world.ball,target) for r in others), default=math.inf)
+        if gap < (.16 if hint == "pass" else .21):
+            continue
+        quality = s*target[0] - .5*abs(target[1]) - .16*dist + min(.55,gap)
+        candidates.append(old.Decision("pass",target,mate.robot_id,quality,(("gap",gap),)))
+    return max(candidates,key=lambda d:d.utility,default=None)
+
+
+def attack(world, carried=0., policy="ofensivo"):
+    weights = "politica_coletiva.json" if policy == "coletivo" else "politica_ataque.json"
+    actor = mappo.load_actor(Path(mappo.__file__).with_name(weights))
     scores = mappo.logits(mappo.features(world), actor)
     hint = mappo.ACTIONS[scores.index(max(scores))]
     decision = tactics.choose(world, hint)
     window = tactics.shot(world.ball, world.teammates + world.opponents, world.attack)
     depth = 4.5-world.attack*world.ball[0]
+    if policy in COLLECTIVE:
+        if window and depth < 2.25 and abs(world.ball[1]) < 1.35:
+            return hint, aim(world,window)
+        option = cross(world,hint)
+        if option:
+            return hint, option
+        if depth > 3.6:
+            viable = [p for r in world.teammates if not r.goalkeeper and
+                      (p := tactics._pass(world,r)) and p.metric("progress") > .55]
+            if viable:
+                return hint, max(viable,key=lambda p:p.utility)
     if depth < 3.6 and abs(world.ball[1]) > 1.6:
         for r in world.teammates:
             if r.position[0]*world.attack > 2.85 and abs(r.position[1]) < 1.1:
@@ -108,11 +150,12 @@ class LongGame(Game):
 
     def decide(self):
         color = self.owner[0]
-        if self.case["policies"][color] != "ofensivo":
+        policy = self.case["policies"][color]
+        if policy not in ("ofensivo", *COLLECTIVE):
             return super().decide()
         world = self.world()
         origin = self.judge.origins.get(self.owner, self.dribble_start)
-        hint, self.plan = attack(world, math.dist(origin, self.ball))
+        hint, self.plan = attack(world, math.dist(origin, self.ball), policy)
         self.log("decision", self.owner, action=self.plan.action, hint=hint,
                  target=self.plan.target, receiver=self.plan.receiver_id)
 
@@ -121,7 +164,8 @@ class LongGame(Game):
         if not self.owner:
             return
         color = self.owner[0]
-        if self.case["policies"][color] != "ofensivo":
+        policy = self.case["policies"][color]
+        if policy not in ("ofensivo", *COLLECTIVE):
             return
         s = sign(color)
         keys = [k for k in self.robots if k[0] == color and k != self.owner and k[1]]
@@ -129,6 +173,8 @@ class LongGame(Game):
             return
         x = min(3.23, max(1.3, self.ball[0]*s + 1.7))
         lanes = [(x*s, -1.15), (x*s, 1.15), (-1.5*s, -.7), (-1.5*s, .7)]
+        if policy in COLLECTIVE and s*self.ball[0] > -.5:
+            lanes[:2] = [(3.18*s, -.55), (3.18*s, .55)]
         if self.plan and self.plan.action == "shoot":
             lanes[0 if self.ball[1] > 0 else 1] = (3.22*s, -math.copysign(.5, self.ball[1]))
         for point in lanes:

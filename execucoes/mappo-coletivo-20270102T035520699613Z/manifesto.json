@@ -1,0 +1,27 @@
+{
+  "git": {
+    "commit": "2a4d2b77d37c62a9f744a99be227195da2c7d6af",
+    "dirty": true
+  },
+  "source": "execucoes/mappo07-20270101T222759976605Z",
+  "seeds": [
+    601,
+    602,
+    603
+  ],
+  "stream_offset": 2000,
+  "batch": 4096,
+  "updates": 200,
+  "horizon": 20,
+  "layouts": [
+    "treino",
+    "diagonal",
+    "transicao"
+  ],
+  "assisted_bonus": 0.65,
+  "progress_bonus": 0.1,
+  "goal_weight": 1.5,
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "cuda": "12.8"
+}

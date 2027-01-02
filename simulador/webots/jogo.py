@@ -300,9 +300,18 @@ class Game:
                             abs(angle_diff(face, math.atan2(dy,dx))) < .27)
             if self.kickoff and team != self.kickoff:
                 target = r.position
+            orient = (self.case["policies"][team] in ("coletivo","combinacao") and index
+                      and self.controls[key].since is not None)
+            if orient and key != self.owner:
+                target = r.position
+                # Preparar a finalização durante a aquisição, sem autorizar o chute antecipado.
+                if s*x > 1.6 and not self.kickoff and self.tick*DT-self.controls[key].since >= .08:
+                    face = math.atan2(-y, 4.5*s-x)
             # A 9 rad/s, o ponto frontal a 11 cm deslocaria quase 1 m/s.
             # Girar mais devagar ao receber para preservar o domínio.
             turn = 3.6 if self.controls[key].since is not None else 9.
+            if orient and s*x > 1.6:
+                turn = 4.6  # velocidade tangencial da bola de aproximadamente 0,51 m/s
             heading = r.heading + clamp(angle_diff(face, r.heading), -turn*DT, turn*DT)
             self.heading[key] = heading
             if index == 0:
