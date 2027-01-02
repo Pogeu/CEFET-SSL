@@ -53,12 +53,19 @@ def sample(logits: torch.Tensor) -> torch.Tensor:
 
 @torch.no_grad()
 def rollout(actor, critic, opponent, n, device, seed, progress_bonus, style=TRAIN,
-            goal_weight=1., layout="treino", assisted_bonus=0.):
-    env = Arena(n, device, seed, layout=layout, progress_bonus=progress_bonus)
+            goal_weight=1., layout="treino", assisted_bonus=0., difficulty=0.):
+    env = Arena(n, device, seed, layout=layout, progress_bonus=progress_bonus, difficulty=difficulty)
+    previous = None
     combined = torch.zeros(n, device=device, dtype=torch.bool)
     local_list, global_list, actions, logp, rewards, scores = [], [], [], [], [], []
     for _ in range(HORIZON):
         obs, state = env.observe()
+        if difficulty and previous is not None:
+            # Uma observação atrasada para ambas as equipes. O crítico vê o estado corrente.
+            delayed = env.rand(n, 1, 1, 1) < .15*difficulty
+            previous, obs = obs, torch.where(delayed, previous, obs)
+        else:
+            previous = obs
         local = obs[:, 0]
         logits = actor(local)
         act = sample(logits)
@@ -122,13 +129,13 @@ def sync(device: str) -> None:
 
 
 def train(seed: int, device: str, n: int, updates: int, progress_bonus: float = 0.,
-          *, initial=None, goal_weight=1., layouts=("treino",), assisted_bonus=0.) -> tuple[nn.Module, list[dict]]:
+          *, initial=None, goal_weight=1., layouts=("treino",), assisted_bonus=0., curriculum=False, rivals=()) -> tuple[nn.Module, list[dict]]:
     torch.manual_seed(seed)
     choose = random.Random(seed)
     actor = network(INPUTS, len(ACTIONS)).to(device) if initial is None else initial.train().requires_grad_(True)
     critic = network(19, 1).to(device)
     optimizer = torch.optim.Adam([*actor.parameters(), *critic.parameters()], lr=LR)
-    archive = {}
+    archive = {-(i+1): rival.eval().requires_grad_(False) for i,rival in enumerate(rivals)}
     history = []
     for update in range(1, updates + 1):
         if (update - 1) % LAG == 0 and update > 1:
@@ -136,11 +143,16 @@ def train(seed: int, device: str, n: int, updates: int, progress_bonus: float = 
         # Currículo inicial só contra referência. Depois mistura com o próprio histórico.
         generation = choose.choice(list(archive)) if archive and update % 4 else None
         style = "bloco" if initial is not None and update % 8 == 0 else TRAIN
+        stage = min(3,1 + 3*(update-1)//updates) if curriculum else 0
+        if stage == 1:
+            generation = None
+        available = layouts[:stage] if stage else layouts
+        layout = available[(update-1) % len(available)]
         sync(device)
         start = perf_counter()
         batch, metrics = rollout(actor, critic, archive.get(generation), n, device,
                                  seed * 10000 + update, progress_bonus, style, goal_weight,
-                                 layouts[(update-1) % len(layouts)], assisted_bonus)
+                                 layout, assisted_bonus, stage/3)
         losses = optimize(actor, critic, optimizer, batch)
         sync(device)
         elapsed = perf_counter() - start
@@ -150,6 +162,8 @@ def train(seed: int, device: str, n: int, updates: int, progress_bonus: float = 
         history.append(dict(update=update, scenario=style if not generation else f"snapshot-{generation}",
                             seconds=elapsed, goal_diff=saldo, reward=reward, policy_loss=policy_loss,
                             value_loss=value_loss, entropy=entropy))
+        if curriculum:
+            history[-1].update(layout=layout, stage=stage)
         if update % 20 == 0:
             print(f"seed {seed} atualização {update} saldo {saldo:+.3f} entropia {entropy:.3f}", flush=True)
     return actor, history

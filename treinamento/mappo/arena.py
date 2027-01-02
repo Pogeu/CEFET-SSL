@@ -28,7 +28,7 @@ class Arena:
     """Cada decisão resolve um movimento ou voo. Intervalo variável entre decisões."""
 
     def __init__(self, n: int, device: str, seed: int, layout: str = "treino",
-                 progress_bonus: float = 0.):
+                 progress_bonus: float = 0., difficulty: float = 0.):
         self.n, self.device = n, device
         self.rng = torch.Generator(device=device).manual_seed(seed)
         self.sign = torch.tensor([1., -1.], device=device)
@@ -54,6 +54,13 @@ class Arena:
         self.owner = (self.rand(n) * 6).long()
         self.tick = 0
         self.progress_bonus = progress_bonus
+        if not 0 <= difficulty <= 1:
+            raise ValueError("Dificuldade fora do intervalo [0,1]")
+        self.difficulty = difficulty
+        if difficulty:
+            self.drag = DRAG * (1 + difficulty * .25 * (2*self.rand(n)-1))
+            self.kick = 1 + difficulty * .08 * (2*self.rand(n)-1)
+            self.quality_credit = torch.ones(n, device=device, dtype=torch.bool)
         self.credit = torch.ones(n, device=device, dtype=torch.bool)
 
     def rand(self, *shape: int) -> Tensor:
@@ -165,21 +172,27 @@ class Arena:
         segment = aim - ball
         length = norm2(segment).sqrt().clamp_min(.001)
         speed = torch.where(act == 1, PASS_SPEED, SHOT_SPEED)
+        if self.difficulty:
+            launch = torch.maximum((1.65**2 + 2*DRAG*length).sqrt(), length/1.25 + DRAG*1.25/2)
+            speed = torch.where(act == 1, launch.clamp_max(PASS_SPEED), speed) * self.kick
+            drag = self.drag[:, None]
+        else:
+            drag = DRAG
         # Interpola a defesa durante a primeira reação, sem antecipar o passo inteiro.
         initial_opp = flat.gather(1, opp_ids.unsqueeze(-1).expand(-1, -1, 2))
         reacting = torch.lerp(initial_opp, opp, .3)
         frac = ((reacting - ball[:, None]) * segment[:, None]).sum(-1) / length.square()[:, None]
         frac = frac.clamp(0., 1.)
         fraction_dist = frac * length[:, None]
-        residual = speed.square()[:, None] - 2 * DRAG * fraction_dist
-        travel = (speed[:, None] - residual.clamp_min(0.).sqrt()) / DRAG
+        residual = speed.square()[:, None] - 2 * drag * fraction_dist
+        travel = (speed[:, None] - residual.clamp_min(0.).sqrt()) / drag
         closest = ball[:, None] + segment[:, None] * frac[..., None]
         clearance = norm2(reacting - closest).sqrt() - CONTACT - .88 * (travel - .12).clamp(0., .75)
         reach, blocker = clearance.min(1)
         blocked = reach < 0
         gap, tackler = norm2(opp - gather(moved, current)[:, None]).min(1)
         tackle = (act == 0) & (gap < .24 ** 2)
-        passed = (act == 1) & ~blocked & (speed.square() >= 2 * DRAG * length)
+        passed = (act == 1) & ~blocked & (speed.square() >= 2 * (self.drag if self.difficulty else DRAG) * length)
         goal_ok = (act == 2) & ~blocked & (jitter.abs() < HALF_GOAL)
         lost = tackle | ((act != 0) & ~passed & ~goal_ok)
         recovery = torch.where(act == 0, tackler,
@@ -199,6 +212,15 @@ class Arena:
             rewarded = self.credit & passed & (progress >= .8)
             shaping = shaping + self.progress_bonus * rewarded
             self.credit = (self.credit & ~rewarded) | lost | goal_ok
+        if self.difficulty:
+            # Recompensar uma única criação de chance por posse, sem ciclos de passes.
+            distance = 4.5 - next_ball[:, 0]*attack
+            open_space = space.gather(1, score.argmax(1, keepdim=True)).squeeze(1)
+            quality = ((3.5-distance)/3).clamp(0,1) * (1-next_ball[:,1].abs()/2).clamp(0,1)
+            quality = quality * (open_space/.8).clamp(0,1)
+            created = self.quality_credit & passed & (progress > 0) & (quality > .15)
+            shaping = shaping + .12 * quality * created - .055 * (lost & (act != 2))
+            self.quality_credit = (self.quality_credit & ~created) | lost | goal_ok
         reward = attack * torch.where(goal_ok, 1., shaping)
         self.pos, self.owner = moved.view(n, 2, 3, 2), new
         self.tick += 1
