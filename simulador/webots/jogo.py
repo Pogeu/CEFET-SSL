@@ -308,7 +308,7 @@ class Game:
             if self.case.get("check_area") and index and inside_area(r.position):
                 kick = False
                 target = (math.copysign(3.25,x),y)
-            orient = (self.case["policies"][team] in ("coletivo","combinacao","infiltracao","vertical","corredor") and index
+            orient = (self.case["policies"][team] in ("coletivo","combinacao","infiltracao","vertical","corredor","apoio","aprendido") and index
                       and self.controls[key].since is not None)
             if orient and key != self.owner:
                 target = r.position
@@ -331,12 +331,13 @@ class Game:
             else:
                 command = move(r.position, self.vel[key], target)
             if kick:
-                speed = tactics.SHOT_SPEED if plan.action == "shoot" else tactics.PASS_SPEED
+                speed = tactics.SHOT_SPEED if plan.action == "shoot" else (plan.metric("speed") or tactics.PASS_SPEED)
                 bv = (speed*math.cos(face), speed*math.sin(face))
                 self.log(plan.action, key, receiver=plan.receiver_id, target=plan.target, speed=speed, origin=self.ball)
                 if self.case.get("check_area"):
                     self.events[-1]["position"] = r.position
                 if plan.action == "pass":
+                    self.passer = index
                     self.pending = ((team, plan.receiver_id), plan.target, self.tick)
                 self.blocked[key] = self.tick + 8
                 self.controls[key] = Control()

@@ -58,7 +58,7 @@ def panel(policy, seed, seconds):
     cases = schedule(seconds)[:4]
     for c in cases:
         c["seed"] = seed
-        if policy in ("vertical","corredor"):
+        if policy in ("vertical","corredor","apoio","aprendido"):
             c["check_area"] = True
         c["policies"] = {k:policy if v=="ofensivo" else "ofensivo" for k,v in c["policies"].items()}
     return cases

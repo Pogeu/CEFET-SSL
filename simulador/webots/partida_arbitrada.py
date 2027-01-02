@@ -4,6 +4,7 @@ import random
 from pathlib import Path
 
 from treinamento import mappo, planejador_tatico as old, taticas as tactics
+from . import apoio
 from .autoref import AutoRef
 from .jogo import Game, TEAMS, sign
 from .fisica import unit
@@ -148,13 +149,17 @@ def cross(world, hint):
     return max(candidates,key=lambda d:d.utility,default=None)
 
 
-def attack(world, carried=0., policy="ofensivo"):
+def attack(world, carried=0., policy="ofensivo", previous=None, counter=False):
     weights = "politica_coletiva.json" if policy == "coletivo" else "politica_ataque.json"
+    if policy == "aprendido":
+        weights = "politica_apoio.json"
     actor = mappo.load_actor(Path(mappo.__file__).with_name(weights))
     scores = mappo.logits(mappo.features(world), actor)
     hint = mappo.ACTIONS[scores.index(max(scores))]
-    decision = tactics.choose(world, hint)
     window = tactics.shot(world.ball, world.teammates + world.opponents, world.attack)
+    if policy in apoio.POLICIES:
+        return hint, apoio.attack(world, carried, hint, window, aim, previous, counter)
+    decision = tactics.choose(world, hint)
     depth = 4.5-world.attack*world.ball[0]
     if policy == "vertical" and depth > 6.0 and decision.action == "pass":
         # Não devolver a bola ao centro da própria defesa em uma linha sob pressão.
@@ -202,18 +207,31 @@ class LongGame(Game):
 
     def reset(self, team, *, free=None):
         super().reset(team, free=free)
+        self.last_team = self.previous = None
+        self.transition_until = -1
         self.judge = AutoRef(team, self.start_ball, self.tick)
         self.events.append(dict(tick=self.tick, round=self.round, event="placement",
                                 team=team, spot=self.start_ball))
 
+    def observe(self):
+        before, pending = self.owner, self.pending
+        super().observe()
+        if self.owner and before != self.owner:
+            team = self.owner[0]
+            if self.last_team and team != self.last_team:
+                self.transition_until = self.tick + 250
+            self.last_team = team
+            self.previous = self.passer if pending and pending[0] == self.owner else None
+
     def decide(self):
         color = self.owner[0]
         policy = self.case["policies"][color]
-        if policy not in ("ofensivo", *RUNNERS, *COLLECTIVE):
+        if policy not in ("ofensivo", *RUNNERS, *COLLECTIVE, *apoio.POLICIES):
             return super().decide()
         world = self.world()
         origin = self.judge.origins.get(self.owner, self.dribble_start)
-        hint, self.plan = attack(world, math.dist(origin, self.ball), policy)
+        hint, self.plan = attack(world, math.dist(origin, self.ball), policy,
+                                 self.previous, self.tick < self.transition_until)
         if policy == "corredor":
             self.plan = safe_outlet(world,self.plan)
         self.log("decision", self.owner, action=self.plan.action, hint=hint,
@@ -232,7 +250,12 @@ class LongGame(Game):
             return
         color = self.owner[0]
         policy = self.case["policies"][color]
-        if policy not in ("ofensivo", *RUNNERS, *COLLECTIVE):
+        if policy not in ("ofensivo", *RUNNERS, *COLLECTIVE, *apoio.POLICIES):
+            return
+        if policy in apoio.POLICIES:
+            roles = apoio.shape(self.world(), self.plan, self.tick < self.transition_until, self.previous)
+            for player, point in roles.items():
+                self.targets[color,player] = point
             return
         s = sign(color)
         keys = [k for k in self.robots if k[0] == color and k != self.owner and k[1]]
