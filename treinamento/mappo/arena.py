@@ -39,6 +39,8 @@ class Arena:
         self.mates = torch.tensor([[1, 2], [0, 2], [0, 1]], device=device)
         self.goal = torch.tensor([4.5, 0.], device=device)
         layouts = {
+            "ruptura": [[1.2, -.35], [.8, 2.], [-3.05, -1.2]],
+            "inversao": [[.75, 1.82], [.3, -1.2], [-2.3, .35]],
             "flancos07": [[-.65, -1.7], [-.15, 1.3], [-2.6, .2]],
             "centro07": [[.35, .1], [-1.6, -.95], [-2.9, 1.55]],
             "treino": [[-.3, .0], [-1.4, 1.6], [-2.5, -1.3]],

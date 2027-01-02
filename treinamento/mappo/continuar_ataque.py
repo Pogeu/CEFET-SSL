@@ -11,22 +11,28 @@ from .avaliar import duel, read_actor
 from .treinar import HORIZON, ROOT, export, save, train
 
 INITIAL = ROOT / "execucoes/mappo-20270101T170608362186Z"
+ATTACK = ROOT / "execucoes/mappo07-20270101T222759976605Z"
 SEEDS = (601,602,603)
 BATCH = 4096
 UPDATES = 200
 
 
 def evaluate(path):
+    transition = json.loads((path/"manifesto.json").read_text()).get("assisted_bonus", 0) > 0
+    source = ATTACK if transition else INITIAL
+    layouts = ("ruptura","inversao") if transition else ("flancos07","centro07")
+    styles = ("pressao","misto") if transition else ("bloco","misto")
+    versions = ("ofensivo","coletivo") if transition else ("v06","v07")
     result, replays = [], []
     for seed in SEEDS:
-        actors = [read_actor(p / f"ator-{seed}.json", "cuda") for p in (INITIAL, path)]
-        for i, layout in enumerate(("flancos07","centro07")):
-            for j, style in enumerate(("bloco","misto")):
+        actors = [read_actor(p / f"ator-{seed}.json", "cuda") for p in (source, path)]
+        for i, layout in enumerate(layouts):
+            for j, style in enumerate(styles):
                 for side in (0,1):
-                    sample = 92000000 + i*100+j
+                    sample = (93000000 if transition else 92000000) + i*100+j
                     details = dict(seed=seed, layout=layout, style=style, side=side, sample=sample)
                     previous = None
-                    for version, actor in zip(("v06","v07"), actors):
+                    for version, actor in zip(versions, actors):
                         stats, diff, frames = duel(actor,side,style,layout,sample,"cuda",replay=seed==601)
                         if previous is not None:
                             stats["better"] = int((diff > previous).sum())
@@ -41,6 +47,7 @@ def evaluate(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--conferir", type=Path)
+    parser.add_argument("--coletivo", action="store_true", help="Continuar o ataque com bônus por gol assistido")
     args = parser.parse_args()
     if not torch.cuda.is_available():
         parser.error("Treino de ataque requer CUDA")
@@ -52,16 +59,22 @@ def main():
         print("Painel e replays conferidos")
         return
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    path = ROOT/"execucoes"/f"mappo-ataque-{stamp}"
+    source = ATTACK if args.coletivo else INITIAL
+    layouts = ("treino","diagonal","transicao") if args.coletivo else ("treino",)
+    offset = 2000 if args.coletivo else 1000
+    bonus = .65 if args.coletivo else 0.
+    label = "coletivo" if args.coletivo else "ataque"
+    path = ROOT/"execucoes"/f"mappo-{label}-{stamp}"
     path.mkdir()
     print(path.relative_to(ROOT),flush=True)
-    save(path/"manifesto.json",dict(git=revision(), source=str(INITIAL.relative_to(ROOT)), seeds=SEEDS,
-         stream_offset=1000, batch=BATCH, updates=UPDATES, horizon=HORIZON,
+    save(path/"manifesto.json",dict(git=revision(), source=str(source.relative_to(ROOT)), seeds=SEEDS,
+         stream_offset=offset, batch=BATCH, updates=UPDATES, horizon=HORIZON,
+         layouts=layouts, assisted_bonus=bonus,
          progress_bonus=.10, goal_weight=1.5, torch=torch.__version__,
          gpu=torch.cuda.get_device_name(), cuda=torch.version.cuda))
     for seed in SEEDS:
-        actor, history = train(seed+1000,"cuda",BATCH,UPDATES,.10,
-                               initial=read_actor(INITIAL/f"ator-{seed}.json","cuda"), goal_weight=1.5)
+        actor, history = train(seed+offset,"cuda",BATCH,UPDATES,.10,layouts=layouts,assisted_bonus=bonus,
+                               initial=read_actor(source/f"ator-{seed}.json","cuda"), goal_weight=1.5)
         save(path/f"treino-{seed}.json",dict(history=history))
         model = export(actor,seed,BATCH*UPDATES*HORIZON)
         save(path/f"ator-{seed}.json",model)

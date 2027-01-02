@@ -52,8 +52,10 @@ def sample(logits: torch.Tensor) -> torch.Tensor:
 
 
 @torch.no_grad()
-def rollout(actor, critic, opponent, n, device, seed, progress_bonus, style=TRAIN, goal_weight=1.):
-    env = Arena(n, device, seed, progress_bonus=progress_bonus)
+def rollout(actor, critic, opponent, n, device, seed, progress_bonus, style=TRAIN,
+            goal_weight=1., layout="treino", assisted_bonus=0.):
+    env = Arena(n, device, seed, layout=layout, progress_bonus=progress_bonus)
+    combined = torch.zeros(n, device=device, dtype=torch.bool)
     local_list, global_list, actions, logp, rewards, scores = [], [], [], [], [], []
     for _ in range(HORIZON):
         obs, state = env.observe()
@@ -68,7 +70,11 @@ def rollout(actor, critic, opponent, n, device, seed, progress_bonus, style=TRAI
         global_list.append(state)
         actions.append(act)
         logp.append(logits.log_softmax(-1).gather(-1, act.unsqueeze(-1)).squeeze(-1))
-        rewards.append(reward + (goal_weight - 1.) * scores[-1])
+        weight = goal_weight - 1.
+        if assisted_bonus:
+            weight = weight + assisted_bonus * combined
+            combined = (combined | events[:, 3]) & ~(events[:, 4] | events[:, 5])
+        rewards.append(reward + weight * scores[-1])
     states = torch.stack(global_list)
     values = critic(states).squeeze(-1)
     # O fim do horizonte é terminal na definição do jogo de 20 decisões.
@@ -116,7 +122,7 @@ def sync(device: str) -> None:
 
 
 def train(seed: int, device: str, n: int, updates: int, progress_bonus: float = 0.,
-          *, initial=None, goal_weight=1.) -> tuple[nn.Module, list[dict]]:
+          *, initial=None, goal_weight=1., layouts=("treino",), assisted_bonus=0.) -> tuple[nn.Module, list[dict]]:
     torch.manual_seed(seed)
     choose = random.Random(seed)
     actor = network(INPUTS, len(ACTIONS)).to(device) if initial is None else initial.train().requires_grad_(True)
@@ -133,7 +139,8 @@ def train(seed: int, device: str, n: int, updates: int, progress_bonus: float = 
         sync(device)
         start = perf_counter()
         batch, metrics = rollout(actor, critic, archive.get(generation), n, device,
-                                 seed * 10000 + update, progress_bonus, style, goal_weight)
+                                 seed * 10000 + update, progress_bonus, style, goal_weight,
+                                 layouts[(update-1) % len(layouts)], assisted_bonus)
         losses = optimize(actor, critic, optimizer, batch)
         sync(device)
         elapsed = perf_counter() - start
