@@ -4,7 +4,7 @@
 
 Para a V0.6, consulte o [laboratório de física e duelos](../../docs/relatorios/fisica_e_recepcao.md). O comando `python3 -m simulador.webots.laboratorio --suite fisica` abre uma bateria em Docker sem interface e salva os replays em uma nova pasta de `execucoes/`. As instruções seguintes tratam do simulador interativo anterior.
 
-O Webots passa a ser o simulador principal para o desenvolvimento futuro. O algoritmo e os experimentos ficam em Python; Webots fornece o mundo 3D, colisões e dinâmica da bola. O HTML atual permanece como visualizador compatível enquanto os replays Python/Webots são ligados à página do projeto.
+O Webots passa a ser o simulador principal para o desenvolvimento futuro. O algoritmo e os experimentos ficam em Python; Webots fornece o mundo 3D, colisões e dinâmica da bola. O visualizador local lê os dados gravados e funciona também em modo offline.
 
 ## Primeira versão
 
@@ -59,11 +59,11 @@ python3 treinamento/treinar.py --episodes 12000 --seed 20261230 --export simulad
 
 - `estrategia.py` é independente do Webots e compartilhado pelo treinador e pelo controlador. O treino conserva os estados, ações e formato de exportação já usados no projeto.
 - `partida.py` é o adaptador Webots: lê a cena e teclado, chama o núcleo Python e grava métricas e replay.
-- O navegador não decide o movimento nem a física da partida. No próximo passo, o visualizador web deve ler `replay.json` para reproduzir as mesmas execuções do Webots.
+- O navegador não decide o movimento nem a física da partida. Os arquivos `replay.json` e `jogos.jsonl` alimentam a mesma tela.
 - Treinamento tabular e partidas pequenas seguem na CPU. GPU só entra quando uma medição de carga de visão, dinâmica em lote ou aprendizado profundo demonstrar ganho.
 
 ## Falhas conhecidas e próxima etapa
 
 - A física do protótipo ainda não modela rodas omni nem o kicker real. O movimento pelo Supervisor dá um alvo e velocidade ao corpo, enquanto colisões e trajetória da bola ficam no Webots.
 - A política anterior foi treinada em um exercício 1 × 1. Ela já pode fornecer ações nos estados compatíveis, mas a avaliação completa 6 × 6 precisa de novos dados e comparação pareada.
-- Próximo: validar a execução headless no Docker, medir gols, posse, passes, tempo e estabilidade; em seguida, fazer o visualizador web consumir esses replays e melhorar o modelo físico antes de ampliar o RL.
+- As comparações de jogo aberto e limitações de arbitragem estão no [protocolo](../../docs/validacao/JOGO_ABERTO.md).

@@ -31,9 +31,6 @@ const comuns=pares.filter(p=>p.every(ganhou))
 console.log('Só sem',pares.filter(([a,b])=>ganhou(a)&&!ganhou(b)).length,'Só com',pares.filter(([a,b])=>!ganhou(a)&&ganhou(b)).length,'Ambas',comuns.length,'Ganho médio em ms nas comuns',Math.round(comuns.reduce((s,[a,b])=>s+a.ms-b.ms,0)/comuns.length))
 const campos=['k','prever','fim','ms','contatos','trocas']
 fs.writeFileSync('resultados.csv',[campos,...dados.map(d=>campos.map(c=>d[c]))].map(l=>l.join(',')).join('\n')+'\n')
-const js='const dados='+JSON.stringify(dados)
-fs.writeFileSync('dados.js',js)
-fs.writeFileSync('comparacao-ssl.html',fs.readFileSync('comparar.html','utf8').replace(' src="dados.js">','>'+js))
 // Limiares maiores podem ser reavaliados antes da parada, com coordenadas arredondadas.
 for(const raio of [.14,.15,.16]){
  const ganhos=[0,0]

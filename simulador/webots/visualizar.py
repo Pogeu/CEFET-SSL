@@ -1,10 +1,14 @@
 """Gera uma página autônoma ou serve somente os replays no IP local escolhido."""
 import argparse
+import gzip
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import ipaddress
 import json
 from pathlib import Path
 from datetime import datetime, timezone
+
+from .jogo_aberto import classify
+from .replays import historical
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "execucoes"
@@ -40,7 +44,17 @@ def catalog(data=DATA):
             if mode != "exibicao":
                 title += f" {case['id']+1}"
             events = [e for e in row["events"] if e["event"] in PUBLIC_EVENTS]
-            items.append(dict(name=title, seconds=case["seconds"], policies=case["policies"],
+            category = "Partidas" if manifest.get("suite") == "longa" else "Laboratório"
+            if mode == "aberto":
+                category = "Jogo aberto"
+                title = f"{case['policies']['blue']} × {case['policies']['yellow']} · {case['seed']} · {case['id']+1}"
+            if manifest.get("suite") == "longa":
+                _, goals = classify(row["events"])
+                live = {g["tick"] for g in goals if g["aberto"]}
+                for event in events:
+                    if event["event"] == "goal":
+                        event["open"] = event["tick"] in live
+            items.append(dict(source=category, name=title, seconds=case["seconds"], policies=case["policies"],
                               frames=row["frames"], events=events, score=row["score"],
                               date=path.parent.name.rsplit("-",1)[1][:15]))
     if not items:
@@ -50,7 +64,8 @@ def catalog(data=DATA):
 
 
 def page():
-    data = json.dumps(catalog(), ensure_ascii=False, separators=(",",":")).replace("<", "\\u003c")
+    games = catalog() + list(historical(ROOT))
+    data = json.dumps(games, ensure_ascii=False, separators=(",",":"),allow_nan=False).replace("<", "\\u003c")
     return TEMPLATE.read_text().replace("/*REPLAYS*/", data).encode()
 
 
@@ -60,7 +75,12 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         data = page()
+        compress = "gzip" in self.headers.get("Accept-Encoding", "")
+        if compress:
+            data = gzip.compress(data, compresslevel=1)
         self.send_response(200)
+        if compress:
+            self.send_header("Content-Encoding","gzip")
         self.send_header("Content-Type","text/html; charset=utf-8")
         self.send_header("Content-Length",str(len(data)))
         self.send_header("Cache-Control","no-store")

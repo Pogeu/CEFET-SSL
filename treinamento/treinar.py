@@ -224,7 +224,7 @@ def make_policy(q: dict[str, list[float]], episodes: int, seed: int, training_re
     return {
         "format": "cefet-ssl-tabular-q-v1",
         "trainer": "Python 3 standard library; tabular Q-learning",
-        "supported_consumers": ["simulador/webots/partida.py", "simulador/simulador.js (compatibilidade)"],
+        "supported_consumers": ["simulador/webots/controllers/partida/partida.py"],
         "seed": seed,
         "training_episodes": episodes,
         "states_learned": len(q),
