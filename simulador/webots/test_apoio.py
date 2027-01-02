@@ -100,6 +100,18 @@ class Apoio(unittest.TestCase):
             with self.assertRaises(argparse.ArgumentTypeError):
                 campeonato.batch_name(invalid)
 
+    def test_confirmacao_triangulo(self):
+        cases = campeonato.cases("triangulo")
+        seeds = set(campeonato.seeds_for("triangulo"))
+        self.assertEqual(seeds,set(range(40001,65001,1000)))
+        self.assertTrue(seeds.isdisjoint((*campeonato.SEEDS,31001,32001,33001)))
+        self.assertEqual(len(cases),100)
+        for seed in seeds:
+            self.assertEqual({(c["kickoff"],c["policies"]["blue"])
+                              for c in cases if c["seed"]==seed},
+                             {(k,b) for k in ("blue","yellow") for b in ("triangulo","ofensivo")})
+        self.assertTrue(all(c["seconds"]==300 and c["check_area"] for c in cases))
+
     def test_painel(self):
         cases = campeonato.cases("apoio")
         self.assertEqual(len(cases),100)

@@ -12,8 +12,15 @@ from .temporada import execute, ROOT
 SEEDS = tuple(range(20001, 22501, 100))
 
 
+def seeds_for(policy):
+    # O sorteio da reposição soma o número da rodada à semente base.
+    if policy in ("triangulo","triangulo_rl"):
+        return tuple(range(40001,65001,1000))
+    return SEEDS
+
+
 def cases(policy):
-    return [case for s in SEEDS for case in panel(policy, s, 300)]
+    return [case for s in seeds_for(policy) for case in panel(policy, s, 300)]
 
 
 def batch_name(value):
@@ -51,15 +58,16 @@ def interval(diffs):
 
 def audit(paths, policy):
     data = report(paths)
-    if len(paths) != 100 or sorted((g["case"]["seed"], g["case"]["id"], g["case"]["seconds"])
-            for g in data["games"]) != [(s,i,300) for s in SEEDS for i in range(4)]:
+    seeds = seeds_for(policy)
+    if set(data["groups"]) != {policy} or len(paths) != 100 or sorted((g["case"]["seed"], g["case"]["id"], g["case"]["seconds"])
+            for g in data["games"]) != [(s,i,300) for s in seeds for i in range(4)]:
         raise ValueError("Painel incompleto")
     by_seed = defaultdict(Counter)
     for g in data["games"]:
         c = g["case"]
         for goal in g["goals"]:
             by_seed[c["seed"]][c["policies"][goal["team"]]] += int(goal["aberto"])
-    diffs = [by_seed[s][policy] - by_seed[s]["ofensivo"] for s in SEEDS]
+    diffs = [by_seed[s][policy] - by_seed[s]["ofensivo"] for s in seeds]
     data.update(complete=True, delta_min=sum(diffs)/500, ci95=interval(diffs), differences=diffs)
     return data
 
