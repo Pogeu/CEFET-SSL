@@ -116,7 +116,7 @@ def main():
     mode.add_argument("--piloto", type=int, choices=range(1,7))
     mode.add_argument("--rodada", action="store_true")
     mode.add_argument("--exibicao", action="store_true", help="Partida livre, sem alterar o protocolo da rodada")
-    policies = ("ofensivo","progressivo","coletivo","combinacao","infiltracao","vertical","corredor","apoio","aprendido")
+    policies = ("ofensivo","progressivo","coletivo","combinacao","infiltracao","vertical","corredor","apoio","aprendido","ritmo","ritmo_rl")
     parser.add_argument("--azul",choices=policies)
     parser.add_argument("--amarelo",choices=policies)
     parser.add_argument("--semente",type=int)

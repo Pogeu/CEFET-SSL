@@ -151,12 +151,14 @@ def cross(world, hint):
 
 def attack(world, carried=0., policy="ofensivo", previous=None, counter=False):
     weights = "politica_coletiva.json" if policy == "coletivo" else "politica_ataque.json"
-    if policy == "aprendido":
+    if policy in ("aprendido","ritmo_rl"):
         weights = "politica_apoio.json"
     actor = mappo.load_actor(Path(mappo.__file__).with_name(weights))
     scores = mappo.logits(mappo.features(world), actor)
     hint = mappo.ACTIONS[scores.index(max(scores))]
     window = tactics.shot(world.ball, world.teammates + world.opponents, world.attack)
+    if policy in apoio.FAST:
+        return hint, apoio.quick(world, carried, hint, window, aim, previous, counter)
     if policy in apoio.POLICIES:
         return hint, apoio.attack(world, carried, hint, window, aim, previous, counter)
     decision = tactics.choose(world, hint)
@@ -247,6 +249,13 @@ class LongGame(Game):
                 player = min(range(2,6),key=lambda i:math.dist(self.robots[self.kickoff,i].position,point))
                 self.targets[self.kickoff,player] = point
         if not self.owner:
+            if self.pending:
+                (color,receiver),point,_ = self.pending
+                if self.case["policies"][color] in apoio.FAST and self.passer:
+                    # O passador parte para a devolução durante o voo.
+                    s = sign(color)
+                    self.targets[color,self.passer] = (
+                        s*min(3.2, s*point[0]+.85), point[1]-math.copysign(.95,point[1]))
             return
         color = self.owner[0]
         policy = self.case["policies"][color]

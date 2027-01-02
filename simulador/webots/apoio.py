@@ -6,7 +6,8 @@ from treinamento import taticas as tactics
 from treinamento.planejador_tatico import Decision, distance_to_segment
 from .fisica import DRAG, clamp
 
-POLICIES = ("apoio", "aprendido")
+FAST = ("ritmo", "ritmo_rl")
+POLICIES = ("apoio", "aprendido", *FAST)
 
 
 def launch(distance):
@@ -14,10 +15,28 @@ def launch(distance):
     return max(math.sqrt(1.65**2 + 2*DRAG*distance), distance/1.25 + DRAG*1.25/2)
 
 
-def candidate(world, mate, target):
+def clear_lane(world, target, speed):
+    """Amostra o segmento no tempo do voo. O defensor pode acelerar após reagir."""
+    start = world.ball
+    length = math.dist(start,target)
+    for j in range(1,11):
+        f = j/10
+        t = tactics.arrival(f*length, speed)
+        point = tuple(a+f*(b-a) for a,b in zip(start,target))
+        # Travessia de até 0,46 m entre amostras também verificada pelo teste de segmento.
+        for r in world.opponents:
+            coast = min(.14,t)
+            dt = t-coast
+            reach = .16 + min(3*dt**2,1.65*dt)
+            if math.dist(tactics._project(r,coast), point) < reach:
+                return False
+    return True
+
+
+def candidate(world, mate, target, fast=False):
     start = world.ball
     length = math.dist(start, target)
-    speed = launch(length)
+    speed = math.sqrt(3.8**2 + 2*DRAG*length) if fast else launch(length)
     if not .48 <= length <= 4.6 or not tactics._legal(target) or speed > 4.5:
         return None
     flight = tactics.arrival(length, speed)
@@ -36,6 +55,8 @@ def candidate(world, mate, target):
                                    start, target) for r in obstacles), default=3.)
     if gap < .19 or any(math.dist(tactics._project(r, flight), target) < .38
                         for r in world.opponents):
+        return None
+    if fast and not clear_lane(world,target,speed):
         return None
     shot = tactics.shot(target, obstacles, world.attack)
     quality = (.26*progress + .37*min(gap, .7) - .1*length - .1*abs(target[1])
@@ -99,3 +120,37 @@ def shape(world, plan, counter=False, previous=None):
     order = min(permutations(mates),key=cost)
     result.update((r.robot_id,p) for r,p in zip(order,points))
     return result
+
+
+def quick(world, carried, hint, window, aim, previous=None, counter=False):
+    """Buscar a finalização curta. Só arriscar o passe com margem para a defesa."""
+    x,y = world.ball
+    s = world.attack
+    if window and s*x > 1.75 and abs(y) < 1.45:
+        return aim(world, window)
+    options = []
+    for r in world.teammates:
+        if r.goalkeeper:
+            continue
+        stop = math.hypot(*r.velocity)/12
+        a,b = (p+stop*v for p,v in zip(r.position,r.velocity))
+        # Com bola rápida, apontar para o ponto de frenagem.
+        best = candidate(world, r, (a,b), fast=True)
+        if not best or (s*a < -.75 and s*x < -1.5):
+            continue
+        score = best.utility + (.25 if previous==r.robot_id and s*(a-x) > .1 else 0.)
+        if s*a > 2.55 and abs(b) < 1.3:
+            score += .55
+        options.append((score,best))
+    if options:
+        score, best = max(options,key=lambda p:p[0])
+        if score > (.38 if hint == "pass" or counter else .62) or (carried > .44 and score > -.08):
+            return best
+    if window and (carried > .44 or s*x > (0. if hint == "shoot" else .8)):
+        return aim(world,window)
+    fallback = tactics.choose(world,hint)
+    if fallback.action == "shoot":
+        return aim(world,window) if window else fallback
+    if fallback.action == "advance" and abs(y) < 1.9:
+        return fallback
+    return Decision("advance", (clamp(x+.5*s,-3.28,3.28), y*.75), None, .1, ())

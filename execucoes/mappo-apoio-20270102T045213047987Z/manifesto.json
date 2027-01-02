@@ -1,0 +1,32 @@
+{
+  "git": {
+    "commit": "5f59f8a37655855d79716ff334540b700771af2d",
+    "dirty": true
+  },
+  "source": "execucoes/mappo07-20270101T222759976605Z",
+  "seeds": [
+    601,
+    602,
+    603
+  ],
+  "stream_offset": 3000,
+  "batch": 4096,
+  "updates": 200,
+  "horizon": 20,
+  "layouts": [
+    "treino",
+    "diagonal",
+    "transicao"
+  ],
+  "assisted_bonus": 0.1,
+  "curriculum": true,
+  "rivals": [
+    "ataque",
+    "coletivo"
+  ],
+  "progress_bonus": 0.035,
+  "goal_weight": 1.5,
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "cuda": "12.8"
+}

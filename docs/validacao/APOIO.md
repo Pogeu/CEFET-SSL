@@ -12,3 +12,7 @@ Comandos na raiz
 python3 -m simulador.webots.campeonato --processos 10
 python3 -m simulador.webots.campeonato --conferir
 ```
+
+## Ajuste exploratório após os dez primeiros jogos
+
+Apoio teve 40/299 passes recebidos. Em 176 tentativas o primeiro toque de outro jogador foi rival. Manter a série em curso. Em um piloto separado usar velocidade de chegada de 3,8 m/s, veto por alcance do defensor, alvo na posição de frenagem e corrida para devolução. Congelar Ritmo com o ator anterior e Ritmo RL com a semente 601 do treino novo. Ambos enfrentam Ofensivo em 31001, 120 s, quatro combinações por variante. Uma semente só serve para diagnóstico. Rodar `python3 -m simulador.webots.campeonato --pilotos` e repetir com `--conferir`.

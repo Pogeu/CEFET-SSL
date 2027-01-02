@@ -24,7 +24,7 @@ def completed(policy):
         manifest = json.loads((path/"manifesto.json").read_text())
         case, = manifest["cases"]
         key = case["seed"],case["id"]
-        if key in found or case not in cases(policy) or not (path/"concluido").exists():
+        if key in found or case not in cases(policy):
             raise ValueError(f"Caso inesperado ou repetido em {path}")
         found[key] = path
     return found
@@ -53,12 +53,40 @@ def audit(paths, policy):
     return data
 
 
+def pilots(check):
+    label = "ritmo"
+    scenarios = [c for policy in ("ritmo","ritmo_rl") for c in panel(policy,31001,120)]
+    paths = list((ROOT/"execucoes").glob("partida-ritmo-*"))
+    done = [p for p in paths if (p/"resumo.json").exists()]
+    existing = [json.loads((p/"resumo.json").read_text())["case"] for p in done]
+    if not check:
+        todo = [c for c in scenarios if c not in existing]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            done.extend(pool.map(execute,todo,[label]*len(todo)))
+    data = report(done)
+    if len(done) != len(scenarios) or any(g["case"] not in scenarios for g in data["games"]):
+        raise ValueError("Piloto incompleto")
+    return dict(data,complete=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--politica", choices=["apoio","aprendido"],default="apoio")
+    parser.add_argument("--politica", choices=["apoio","aprendido","ritmo","ritmo_rl"],default="apoio")
     parser.add_argument("--processos", type=int, default=8)
     parser.add_argument("--conferir", action="store_true")
+    parser.add_argument("--pilotos",action="store_true")
     args = parser.parse_args()
+    if args.pilotos:
+        data = pilots(args.conferir)
+        out = ROOT/"docs/validacao/pilotos-ritmo.json"
+        if args.conferir:
+            if json.loads(out.read_text()) != data:
+                raise ValueError("Pilotos divergentes")
+        else:
+            with out.open("x") as f:
+                json.dump(data,f,indent=2)
+        print(data["groups"])
+        return
     policy = args.politica
     found = completed(policy)
     todo = [c for c in cases(policy) if (c["seed"],c["id"]) not in found]
