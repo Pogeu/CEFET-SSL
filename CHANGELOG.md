@@ -4,6 +4,8 @@ As tags identificam o código de cada marco. Os relatórios descrevem as hipóte
 
 ## Em desenvolvimento
 
+- [Validação do Triângulo](docs/relatorios/triangulo.md) em 100 partidas de cinco minutos, com análise da posição do finalizador no segundo anterior ao chute.
+
 - [Passes e jogo coletivo](docs/relatorios/apoio.md) com previsão de recepção, cobertura, devoluções e treinos MAPPO em CUDA.
 - Liga de cinco minutos com sementes pareadas, auditoria de reinícios e intervalo de confiança por semente.
 - O [visualizador](simulador/webots/README.md) ganhou mapas de ocupação, passes, chances de gol e navegação pelas perdas de domínio.

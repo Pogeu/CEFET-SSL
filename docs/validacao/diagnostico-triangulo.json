@@ -1,0 +1,2398 @@
+{
+  "triangulo": {
+    "games": 100,
+    "teams": {
+      "triangulo": {
+        "passes": {
+          "recebido": 585,
+          "interceptado": 121,
+          "escanteio": 34,
+          "drible_longo": 6,
+          "tiro_meta": 6,
+          "parada_area": 36,
+          "lateral": 13,
+          "recuperado": 11,
+          "inconclusivo": 5,
+          "bola_parada": 1,
+          "gol": 1
+        },
+        "losses": {
+          "lateral": 439,
+          "recuperado": 616,
+          "escanteio": 88,
+          "desarme": 725,
+          "tiro_meta": 83,
+          "drible_longo": 191,
+          "parada_area": 192,
+          "inconclusivo": 12,
+          "bola_parada": 10
+        },
+        "shots": 2647,
+        "xg": 379.2748,
+        "direct": 408,
+        "tables": 0,
+        "pass_rate": 0.7142857142857143,
+        "goals_per_minute": 0.572,
+        "fouls_per_120s": 0.952,
+        "totals": {
+          "chutes": 2647,
+          "infracoes": 238,
+          "passes": 819,
+          "recepcoes": 585,
+          "chutes_abertos": 353,
+          "gols": 409,
+          "abertos": 286,
+          "com_troca": 140,
+          "segundos": 30000
+        }
+      },
+      "ofensivo": {
+        "passes": {
+          "recebido": 526,
+          "interceptado": 46,
+          "lateral": 44,
+          "escanteio": 16,
+          "recuperado": 17,
+          "parada_area": 7,
+          "tiro_meta": 10,
+          "inconclusivo": 2,
+          "drible_longo": 2
+        },
+        "losses": {
+          "drible_longo": 383,
+          "desarme": 541,
+          "recuperado": 644,
+          "lateral": 491,
+          "tiro_meta": 70,
+          "escanteio": 63,
+          "parada_area": 42,
+          "inconclusivo": 10,
+          "bola_parada": 3
+        },
+        "shots": 2508,
+        "xg": 203.70458,
+        "direct": 256,
+        "tables": 19,
+        "pass_rate": 0.7850746268656716,
+        "goals_per_minute": 0.178,
+        "fouls_per_120s": 2.196,
+        "totals": {
+          "chutes": 2508,
+          "infracoes": 549,
+          "chutes_abertos": 322,
+          "gols": 256,
+          "abertos": 89,
+          "passes": 670,
+          "recepcoes": 526,
+          "segundos": 30000,
+          "com_troca": 50
+        }
+      }
+    },
+    "results": {
+      "wins": 68,
+      "losses": 18,
+      "draws": 14
+    },
+    "commits": {
+      "60f4da065c5189d001a5c9eac40b186dfaebdf42": 100
+    },
+    "median_cycle_p95_us": 4006.5,
+    "blocks": {
+      "40001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 20,
+          "opened": 17,
+          "recovered": 6,
+          "outside_before_shot": 6
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 14,
+          "opened": 3,
+          "recovered": 2,
+          "outside_before_shot": 3
+        }
+      },
+      "41001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 15,
+          "opened": 12,
+          "recovered": 5,
+          "outside_before_shot": 5
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 8,
+          "opened": 2,
+          "recovered": 1,
+          "outside_before_shot": 2
+        }
+      },
+      "42001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 17,
+          "opened": 11,
+          "recovered": 8,
+          "outside_before_shot": 4
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 9,
+          "opened": 5,
+          "recovered": 2,
+          "outside_before_shot": 2
+        }
+      },
+      "43001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 14,
+          "opened": 8,
+          "recovered": 4,
+          "outside_before_shot": 3
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 9,
+          "opened": 4,
+          "recovered": 2,
+          "outside_before_shot": 4
+        }
+      },
+      "44001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 18,
+          "opened": 13,
+          "recovered": 9,
+          "outside_before_shot": 6
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 7,
+          "opened": 1,
+          "recovered": 1,
+          "outside_before_shot": 0
+        }
+      },
+      "45001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 17,
+          "opened": 12,
+          "recovered": 7,
+          "outside_before_shot": 2
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 11,
+          "opened": 3,
+          "recovered": 1,
+          "outside_before_shot": 1
+        }
+      },
+      "46001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 19,
+          "opened": 16,
+          "recovered": 5,
+          "outside_before_shot": 4
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 8,
+          "opened": 2,
+          "recovered": 1,
+          "outside_before_shot": 2
+        }
+      },
+      "47001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 14,
+          "opened": 10,
+          "recovered": 4,
+          "outside_before_shot": 5
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 9,
+          "opened": 3,
+          "recovered": 0,
+          "outside_before_shot": 2
+        }
+      },
+      "48001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 14,
+          "opened": 12,
+          "recovered": 4,
+          "outside_before_shot": 4
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 6,
+          "opened": 3,
+          "recovered": 1,
+          "outside_before_shot": 3
+        }
+      },
+      "49001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 16,
+          "opened": 11,
+          "recovered": 7,
+          "outside_before_shot": 5
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 8,
+          "opened": 4,
+          "recovered": 3,
+          "outside_before_shot": 4
+        }
+      },
+      "50001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 12,
+          "opened": 8,
+          "recovered": 3,
+          "outside_before_shot": 4
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 12,
+          "opened": 6,
+          "recovered": 2,
+          "outside_before_shot": 5
+        }
+      },
+      "51001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 19,
+          "opened": 16,
+          "recovered": 8,
+          "outside_before_shot": 7
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 8,
+          "opened": 3,
+          "recovered": 2,
+          "outside_before_shot": 2
+        }
+      },
+      "52001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 14,
+          "opened": 10,
+          "recovered": 5,
+          "outside_before_shot": 7
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 10,
+          "opened": 4,
+          "recovered": 2,
+          "outside_before_shot": 1
+        }
+      },
+      "53001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 22,
+          "opened": 17,
+          "recovered": 6,
+          "outside_before_shot": 5
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 11,
+          "opened": 5,
+          "recovered": 4,
+          "outside_before_shot": 2
+        }
+      },
+      "54001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 15,
+          "opened": 9,
+          "recovered": 4,
+          "outside_before_shot": 5
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 10,
+          "opened": 5,
+          "recovered": 2,
+          "outside_before_shot": 2
+        }
+      },
+      "55001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 16,
+          "opened": 11,
+          "recovered": 4,
+          "outside_before_shot": 4
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 14,
+          "opened": 5,
+          "recovered": 4,
+          "outside_before_shot": 2
+        }
+      },
+      "56001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 14,
+          "opened": 6,
+          "recovered": 2,
+          "outside_before_shot": 3
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 13,
+          "opened": 3,
+          "recovered": 3,
+          "outside_before_shot": 3
+        }
+      },
+      "57001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 16,
+          "opened": 11,
+          "recovered": 5,
+          "outside_before_shot": 7
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 14,
+          "opened": 4,
+          "recovered": 3,
+          "outside_before_shot": 3
+        }
+      },
+      "58001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 13,
+          "opened": 11,
+          "recovered": 5,
+          "outside_before_shot": 5
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 8,
+          "opened": 1,
+          "recovered": 0,
+          "outside_before_shot": 0
+        }
+      },
+      "59001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 21,
+          "opened": 12,
+          "recovered": 8,
+          "outside_before_shot": 5
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 16,
+          "opened": 8,
+          "recovered": 4,
+          "outside_before_shot": 7
+        }
+      },
+      "60001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 18,
+          "opened": 10,
+          "recovered": 4,
+          "outside_before_shot": 5
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 8,
+          "opened": 1,
+          "recovered": 1,
+          "outside_before_shot": 0
+        }
+      },
+      "61001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 21,
+          "opened": 12,
+          "recovered": 7,
+          "outside_before_shot": 3
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 12,
+          "opened": 5,
+          "recovered": 3,
+          "outside_before_shot": 5
+        }
+      },
+      "62001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 19,
+          "opened": 12,
+          "recovered": 6,
+          "outside_before_shot": 5
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 10,
+          "opened": 5,
+          "recovered": 4,
+          "outside_before_shot": 0
+        }
+      },
+      "63001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 17,
+          "opened": 13,
+          "recovered": 10,
+          "outside_before_shot": 8
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 10,
+          "opened": 1,
+          "recovered": 0,
+          "outside_before_shot": 1
+        }
+      },
+      "64001": {
+        "triangulo": {
+          "games": 4,
+          "goals": 8,
+          "opened": 6,
+          "recovered": 4,
+          "outside_before_shot": 1
+        },
+        "ofensivo": {
+          "games": 4,
+          "goals": 11,
+          "opened": 3,
+          "recovered": 2,
+          "outside_before_shot": 1
+        }
+      }
+    },
+    "splits": {
+      "blue_triangulo": {
+        "triangulo": {
+          "games": 25,
+          "goals": 109,
+          "opened": 79,
+          "recovered": 41,
+          "outside_before_shot": 33
+        },
+        "ofensivo": {
+          "games": 25,
+          "goals": 70,
+          "opened": 21,
+          "recovered": 9,
+          "outside_before_shot": 14
+        }
+      },
+      "blue_ofensivo": {
+        "triangulo": {
+          "games": 25,
+          "goals": 92,
+          "opened": 54,
+          "recovered": 23,
+          "outside_before_shot": 17
+        },
+        "ofensivo": {
+          "games": 25,
+          "goals": 61,
+          "opened": 26,
+          "recovered": 10,
+          "outside_before_shot": 18
+        }
+      },
+      "yellow_ofensivo": {
+        "triangulo": {
+          "games": 25,
+          "goals": 111,
+          "opened": 85,
+          "recovered": 39,
+          "outside_before_shot": 31
+        },
+        "ofensivo": {
+          "games": 25,
+          "goals": 63,
+          "opened": 19,
+          "recovered": 14,
+          "outside_before_shot": 13
+        }
+      },
+      "yellow_triangulo": {
+        "triangulo": {
+          "games": 25,
+          "goals": 97,
+          "opened": 68,
+          "recovered": 37,
+          "outside_before_shot": 37
+        },
+        "ofensivo": {
+          "games": 25,
+          "goals": 62,
+          "opened": 23,
+          "recovered": 17,
+          "outside_before_shot": 12
+        }
+      }
+    },
+    "differences": {
+      "opened": {
+        "delta_min": 0.394,
+        "ci95": [
+          0.324,
+          0.462
+        ],
+        "positive": 25,
+        "negative": 0,
+        "equal": 0
+      },
+      "goals": {
+        "delta_min": 0.306,
+        "ci95": [
+          0.232,
+          0.374
+        ],
+        "positive": 23,
+        "negative": 1,
+        "equal": 1
+      },
+      "recovered": {
+        "delta_min": 0.18,
+        "ci95": [
+          0.134,
+          0.226
+        ],
+        "positive": 23,
+        "negative": 1,
+        "equal": 1
+      },
+      "outside_before_shot": {
+        "delta_min": 0.122,
+        "ci95": [
+          0.072,
+          0.172
+        ],
+        "positive": 19,
+        "negative": 4,
+        "equal": 2
+      }
+    },
+    "area_flags": {
+      "partida-liga-triangulo-1-20270102T144511886238Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 4747,
+          "shot_tick": 4717,
+          "first_hit": 4690,
+          "samples": 3
+        },
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 5702,
+          "shot_tick": 5680,
+          "first_hit": 5660,
+          "samples": 2
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 20688,
+          "shot_tick": 20661,
+          "first_hit": 20610,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 28669,
+          "shot_tick": 28638,
+          "first_hit": 28570,
+          "samples": 7
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T144511887652Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 498,
+          "shot_tick": 473,
+          "first_hit": 400,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T144511888692Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 1104,
+          "shot_tick": 1076,
+          "first_hit": 960,
+          "samples": 5
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 19044,
+          "shot_tick": 19019,
+          "first_hit": 19000,
+          "samples": 2
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 36814,
+          "shot_tick": 36788,
+          "first_hit": 36720,
+          "samples": 7
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T144711299763Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 17334,
+          "shot_tick": 17304,
+          "first_hit": 17240,
+          "samples": 7
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T144713256042Z": [
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 4838,
+          "shot_tick": 4816,
+          "first_hit": 4800,
+          "samples": 2
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 9092,
+          "shot_tick": 9064,
+          "first_hit": 8960,
+          "samples": 11
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 16229,
+          "shot_tick": 16195,
+          "first_hit": 16130,
+          "samples": 6
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 34035,
+          "shot_tick": 34010,
+          "first_hit": 33960,
+          "samples": 4
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T144817557871Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 26881,
+          "shot_tick": 26864,
+          "first_hit": 26760,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 31174,
+          "shot_tick": 31152,
+          "first_hit": 31140,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T144912215756Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 25139,
+          "shot_tick": 25109,
+          "first_hit": 25040,
+          "samples": 3
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 28090,
+          "shot_tick": 28067,
+          "first_hit": 27960,
+          "samples": 5
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T145037164368Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 3568,
+          "shot_tick": 3546,
+          "first_hit": 3520,
+          "samples": 3
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 8456,
+          "shot_tick": 8432,
+          "first_hit": 8360,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 27912,
+          "shot_tick": 27885,
+          "first_hit": 27790,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T145037165244Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 462,
+          "shot_tick": 433,
+          "first_hit": 410,
+          "samples": 3
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 10167,
+          "shot_tick": 10144,
+          "first_hit": 10060,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 15934,
+          "shot_tick": 15905,
+          "first_hit": 15830,
+          "samples": 7
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T145235673023Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 489,
+          "shot_tick": 458,
+          "first_hit": 410,
+          "samples": 5
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 10198,
+          "shot_tick": 10170,
+          "first_hit": 10100,
+          "samples": 5
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 34630,
+          "shot_tick": 34601,
+          "first_hit": 34540,
+          "samples": 7
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T145236730020Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 10918,
+          "shot_tick": 10892,
+          "first_hit": 10840,
+          "samples": 6
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T145432341558Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 640,
+          "shot_tick": 615,
+          "first_hit": 520,
+          "samples": 9
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 16725,
+          "shot_tick": 16711,
+          "first_hit": 16600,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 36661,
+          "shot_tick": 36636,
+          "first_hit": 36540,
+          "samples": 5
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T145436299461Z": [
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 10155,
+          "shot_tick": 10135,
+          "first_hit": 10010,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T145437898735Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 609,
+          "shot_tick": 584,
+          "first_hit": 560,
+          "samples": 3
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 6568,
+          "shot_tick": 6539,
+          "first_hit": 6510,
+          "samples": 3
+        },
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 28294,
+          "shot_tick": 28272,
+          "first_hit": 28260,
+          "samples": 2
+        },
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 29909,
+          "shot_tick": 29874,
+          "first_hit": 29750,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T145634199427Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 17701,
+          "shot_tick": 17676,
+          "first_hit": 17630,
+          "samples": 3
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 21296,
+          "shot_tick": 21275,
+          "first_hit": 21220,
+          "samples": 3
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 30198,
+          "shot_tick": 30169,
+          "first_hit": 30110,
+          "samples": 6
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T145637310784Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 20538,
+          "shot_tick": 20509,
+          "first_hit": 20500,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 23018,
+          "shot_tick": 22997,
+          "first_hit": 22890,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T145832640647Z": [
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 7366,
+          "shot_tick": 7339,
+          "first_hit": 7320,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T145840918131Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 23295,
+          "shot_tick": 23270,
+          "first_hit": 23200,
+          "samples": 7
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T150033826611Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 15868,
+          "shot_tick": 15844,
+          "first_hit": 15720,
+          "samples": 13
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 19283,
+          "shot_tick": 19256,
+          "first_hit": 19180,
+          "samples": 3
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T150230484531Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 538,
+          "shot_tick": 512,
+          "first_hit": 400,
+          "samples": 5
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 26052,
+          "shot_tick": 26021,
+          "first_hit": 25950,
+          "samples": 3
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T150236902608Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 1585,
+          "shot_tick": 1564,
+          "first_hit": 1470,
+          "samples": 10
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 3611,
+          "shot_tick": 3579,
+          "first_hit": 3520,
+          "samples": 6
+        },
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 15398,
+          "shot_tick": 15376,
+          "first_hit": 15360,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 24076,
+          "shot_tick": 24040,
+          "first_hit": 23960,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T150243373275Z": [
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 23654,
+          "shot_tick": 23632,
+          "first_hit": 23620,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-1-20270102T150431667701Z": [
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 550,
+          "shot_tick": 520,
+          "first_hit": 480,
+          "samples": 4
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 18505,
+          "shot_tick": 18475,
+          "first_hit": 18440,
+          "samples": 3
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T144511886447Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 21775,
+          "shot_tick": 21746,
+          "first_hit": 21700,
+          "samples": 3
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 33987,
+          "shot_tick": 33958,
+          "first_hit": 33930,
+          "samples": 3
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T144511887836Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 18731,
+          "shot_tick": 18708,
+          "first_hit": 18630,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T144511888925Z": [
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 3874,
+          "shot_tick": 3852,
+          "first_hit": 3740,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 16840,
+          "shot_tick": 16817,
+          "first_hit": 16800,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 29410,
+          "shot_tick": 29390,
+          "first_hit": 29270,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T144713364074Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 17322,
+          "shot_tick": 17297,
+          "first_hit": 17210,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 20946,
+          "shot_tick": 20916,
+          "first_hit": 20850,
+          "samples": 7
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T144909709926Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 4002,
+          "shot_tick": 3974,
+          "first_hit": 3900,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 32210,
+          "shot_tick": 32188,
+          "first_hit": 32100,
+          "samples": 4
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T145037163413Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 1599,
+          "shot_tick": 1575,
+          "first_hit": 1560,
+          "samples": 2
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 6877,
+          "shot_tick": 6851,
+          "first_hit": 6770,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 21898,
+          "shot_tick": 21866,
+          "first_hit": 21810,
+          "samples": 6
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 28754,
+          "shot_tick": 28727,
+          "first_hit": 28710,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T145037164503Z": [
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 35331,
+          "shot_tick": 35303,
+          "first_hit": 35270,
+          "samples": 4
+        },
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 35798,
+          "shot_tick": 35776,
+          "first_hit": 35760,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T145037165699Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 9558,
+          "shot_tick": 9536,
+          "first_hit": 9450,
+          "samples": 4
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 27101,
+          "shot_tick": 27079,
+          "first_hit": 26990,
+          "samples": 8
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 32675,
+          "shot_tick": 32648,
+          "first_hit": 32630,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T145237083830Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 29184,
+          "shot_tick": 29157,
+          "first_hit": 29070,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T145433352661Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 26776,
+          "shot_tick": 26745,
+          "first_hit": 26680,
+          "samples": 7
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T145436390525Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 5504,
+          "shot_tick": 5473,
+          "first_hit": 5400,
+          "samples": 3
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 9935,
+          "shot_tick": 9910,
+          "first_hit": 9850,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T145439076030Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 11097,
+          "shot_tick": 11069,
+          "first_hit": 11000,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 37304,
+          "shot_tick": 37282,
+          "first_hit": 37170,
+          "samples": 4
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T145638573010Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 3524,
+          "shot_tick": 3498,
+          "first_hit": 3450,
+          "samples": 3
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 9532,
+          "shot_tick": 9509,
+          "first_hit": 9490,
+          "samples": 2
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 13059,
+          "shot_tick": 13031,
+          "first_hit": 12940,
+          "samples": 2
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 19429,
+          "shot_tick": 19407,
+          "first_hit": 19380,
+          "samples": 3
+        },
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 36358,
+          "shot_tick": 36336,
+          "first_hit": 36320,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T145833668586Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 28457,
+          "shot_tick": 28430,
+          "first_hit": 28410,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T145838780088Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 12541,
+          "shot_tick": 12514,
+          "first_hit": 12480,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T145841231502Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 2452,
+          "shot_tick": 2424,
+          "first_hit": 2350,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 9398,
+          "shot_tick": 9373,
+          "first_hit": 9280,
+          "samples": 3
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 14234,
+          "shot_tick": 14217,
+          "first_hit": 14110,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T150034642367Z": [
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 6048,
+          "shot_tick": 6025,
+          "first_hit": 5930,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T150039597766Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 33917,
+          "shot_tick": 33885,
+          "first_hit": 33800,
+          "samples": 3
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T150230996655Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 19816,
+          "shot_tick": 19788,
+          "first_hit": 19730,
+          "samples": 4
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 30883,
+          "shot_tick": 30858,
+          "first_hit": 30780,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T150237108315Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 24290,
+          "shot_tick": 24262,
+          "first_hit": 24250,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 27545,
+          "shot_tick": 27525,
+          "first_hit": 27400,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T150243433909Z": [
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 13914,
+          "shot_tick": 13890,
+          "first_hit": 13860,
+          "samples": 3
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 35506,
+          "shot_tick": 35483,
+          "first_hit": 35460,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-2-20270102T150432935214Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 9749,
+          "shot_tick": 9719,
+          "first_hit": 9630,
+          "samples": 9
+        },
+        {
+          "team": "yellow",
+          "player": 1,
+          "goal_tick": 17017,
+          "shot_tick": 16987,
+          "first_hit": 16950,
+          "samples": 4
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T144511886861Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 6940,
+          "shot_tick": 6913,
+          "first_hit": 6870,
+          "samples": 5
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 27361,
+          "shot_tick": 27334,
+          "first_hit": 27320,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 30241,
+          "shot_tick": 30212,
+          "first_hit": 30120,
+          "samples": 3
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T144511888132Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 4926,
+          "shot_tick": 4901,
+          "first_hit": 4790,
+          "samples": 12
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 18250,
+          "shot_tick": 18233,
+          "first_hit": 18110,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 22829,
+          "shot_tick": 22801,
+          "first_hit": 22730,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 32376,
+          "shot_tick": 32342,
+          "first_hit": 32260,
+          "samples": 9
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T144710751306Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 9047,
+          "shot_tick": 9016,
+          "first_hit": 8900,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 32038,
+          "shot_tick": 32012,
+          "first_hit": 31910,
+          "samples": 8
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T144713364905Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 4972,
+          "shot_tick": 4945,
+          "first_hit": 4880,
+          "samples": 6
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 22269,
+          "shot_tick": 22247,
+          "first_hit": 22190,
+          "samples": 6
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T144910362549Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 9668,
+          "shot_tick": 9641,
+          "first_hit": 9590,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 14662,
+          "shot_tick": 14634,
+          "first_hit": 14570,
+          "samples": 6
+        },
+        {
+          "team": "blue",
+          "player": 3,
+          "goal_tick": 16772,
+          "shot_tick": 16737,
+          "first_hit": 16620,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 33069,
+          "shot_tick": 33045,
+          "first_hit": 32960,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 34728,
+          "shot_tick": 34699,
+          "first_hit": 34630,
+          "samples": 6
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T145037163195Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 28684,
+          "shot_tick": 28657,
+          "first_hit": 28600,
+          "samples": 6
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T145037163713Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 4799,
+          "shot_tick": 4774,
+          "first_hit": 4660,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 9124,
+          "shot_tick": 9097,
+          "first_hit": 9010,
+          "samples": 3
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 26196,
+          "shot_tick": 26165,
+          "first_hit": 26110,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 36411,
+          "shot_tick": 36387,
+          "first_hit": 36300,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T145037164743Z": [
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 21303,
+          "shot_tick": 21276,
+          "first_hit": 21260,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T145234141119Z": [
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 10562,
+          "shot_tick": 10536,
+          "first_hit": 10460,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 1,
+          "goal_tick": 36902,
+          "shot_tick": 36880,
+          "first_hit": 36860,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T145236228993Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 2090,
+          "shot_tick": 2065,
+          "first_hit": 1960,
+          "samples": 3
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 32492,
+          "shot_tick": 32467,
+          "first_hit": 32440,
+          "samples": 3
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T145237954535Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 27982,
+          "shot_tick": 27953,
+          "first_hit": 27920,
+          "samples": 4
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 32154,
+          "shot_tick": 32126,
+          "first_hit": 32010,
+          "samples": 10
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T145435629054Z": [
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 2391,
+          "shot_tick": 2366,
+          "first_hit": 2290,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T145437064263Z": [
+        {
+          "team": "yellow",
+          "player": 1,
+          "goal_tick": 14374,
+          "shot_tick": 14352,
+          "first_hit": 14340,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T145632982013Z": [
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 4457,
+          "shot_tick": 4424,
+          "first_hit": 4310,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 7838,
+          "shot_tick": 7814,
+          "first_hit": 7690,
+          "samples": 4
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 8438,
+          "shot_tick": 8412,
+          "first_hit": 8340,
+          "samples": 8
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 18742,
+          "shot_tick": 18716,
+          "first_hit": 18660,
+          "samples": 5
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 28970,
+          "shot_tick": 28939,
+          "first_hit": 28930,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 32961,
+          "shot_tick": 32945,
+          "first_hit": 32840,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T145635005905Z": [
+        {
+          "team": "yellow",
+          "player": 1,
+          "goal_tick": 26998,
+          "shot_tick": 26976,
+          "first_hit": 26960,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T145638711317Z": [
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 22882,
+          "shot_tick": 22853,
+          "first_hit": 22800,
+          "samples": 6
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 25031,
+          "shot_tick": 24996,
+          "first_hit": 24930,
+          "samples": 7
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T145838780464Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 9979,
+          "shot_tick": 9954,
+          "first_hit": 9910,
+          "samples": 5
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 21006,
+          "shot_tick": 20977,
+          "first_hit": 20960,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 26933,
+          "shot_tick": 26904,
+          "first_hit": 26840,
+          "samples": 4
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T150031698550Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 1567,
+          "shot_tick": 1540,
+          "first_hit": 1520,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 18640,
+          "shot_tick": 18617,
+          "first_hit": 18530,
+          "samples": 9
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T150035763254Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 2702,
+          "shot_tick": 2676,
+          "first_hit": 2610,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 12772,
+          "shot_tick": 12747,
+          "first_hit": 12650,
+          "samples": 3
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 20303,
+          "shot_tick": 20274,
+          "first_hit": 20220,
+          "samples": 3
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 24824,
+          "shot_tick": 24809,
+          "first_hit": 24690,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 32207,
+          "shot_tick": 32179,
+          "first_hit": 32120,
+          "samples": 3
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T150040312499Z": [
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 2035,
+          "shot_tick": 2007,
+          "first_hit": 1960,
+          "samples": 5
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 2559,
+          "shot_tick": 2534,
+          "first_hit": 2480,
+          "samples": 6
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 35187,
+          "shot_tick": 35156,
+          "first_hit": 35100,
+          "samples": 6
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T150234322347Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 6326,
+          "shot_tick": 6303,
+          "first_hit": 6230,
+          "samples": 8
+        },
+        {
+          "team": "yellow",
+          "player": 1,
+          "goal_tick": 16724,
+          "shot_tick": 16689,
+          "first_hit": 16590,
+          "samples": 6
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T150237418843Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 13201,
+          "shot_tick": 13166,
+          "first_hit": 13080,
+          "samples": 9
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 13959,
+          "shot_tick": 13923,
+          "first_hit": 13910,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 27510,
+          "shot_tick": 27482,
+          "first_hit": 27390,
+          "samples": 3
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T150429933938Z": [
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 25753,
+          "shot_tick": 25728,
+          "first_hit": 25660,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-3-20270102T150437001111Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 30995,
+          "shot_tick": 30959,
+          "first_hit": 30840,
+          "samples": 8
+        },
+        {
+          "team": "yellow",
+          "player": 1,
+          "goal_tick": 31462,
+          "shot_tick": 31440,
+          "first_hit": 31420,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T144511887202Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 5053,
+          "shot_tick": 5026,
+          "first_hit": 4940,
+          "samples": 9
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 24638,
+          "shot_tick": 24605,
+          "first_hit": 24510,
+          "samples": 4
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T144511888361Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 496,
+          "shot_tick": 466,
+          "first_hit": 420,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T144711225186Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 27260,
+          "shot_tick": 27232,
+          "first_hit": 27170,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 35899,
+          "shot_tick": 35876,
+          "first_hit": 35840,
+          "samples": 4
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T144713131895Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 5409,
+          "shot_tick": 5379,
+          "first_hit": 5260,
+          "samples": 10
+        },
+        {
+          "team": "yellow",
+          "player": 1,
+          "goal_tick": 19607,
+          "shot_tick": 19584,
+          "first_hit": 19510,
+          "samples": 8
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 37370,
+          "shot_tick": 37333,
+          "first_hit": 37240,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T144911136197Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 10048,
+          "shot_tick": 10020,
+          "first_hit": 9960,
+          "samples": 6
+        },
+        {
+          "team": "yellow",
+          "player": 1,
+          "goal_tick": 18022,
+          "shot_tick": 18000,
+          "first_hit": 17980,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 34635,
+          "shot_tick": 34608,
+          "first_hit": 34570,
+          "samples": 4
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T145037163885Z": [
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 10809,
+          "shot_tick": 10780,
+          "first_hit": 10710,
+          "samples": 5
+        },
+        {
+          "team": "yellow",
+          "player": 1,
+          "goal_tick": 32406,
+          "shot_tick": 32377,
+          "first_hit": 32260,
+          "samples": 6
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T145236411100Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 13241,
+          "shot_tick": 13213,
+          "first_hit": 13110,
+          "samples": 4
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T145238170429Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 26283,
+          "shot_tick": 26263,
+          "first_hit": 26150,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T145436086886Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 6228,
+          "shot_tick": 6194,
+          "first_hit": 6070,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 7952,
+          "shot_tick": 7914,
+          "first_hit": 7790,
+          "samples": 2
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 8580,
+          "shot_tick": 8555,
+          "first_hit": 8470,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 12390,
+          "shot_tick": 12364,
+          "first_hit": 12340,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 13292,
+          "shot_tick": 13267,
+          "first_hit": 13250,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T145437230347Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 22710,
+          "shot_tick": 22696,
+          "first_hit": 22630,
+          "samples": 2
+        },
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 35793,
+          "shot_tick": 35767,
+          "first_hit": 35650,
+          "samples": 4
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T145633076212Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 17525,
+          "shot_tick": 17488,
+          "first_hit": 17400,
+          "samples": 4
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 27043,
+          "shot_tick": 27014,
+          "first_hit": 26950,
+          "samples": 1
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 29796,
+          "shot_tick": 29772,
+          "first_hit": 29680,
+          "samples": 3
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T145637133248Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 10619,
+          "shot_tick": 10595,
+          "first_hit": 10580,
+          "samples": 1
+        },
+        {
+          "team": "blue",
+          "player": 1,
+          "goal_tick": 15448,
+          "shot_tick": 15418,
+          "first_hit": 15340,
+          "samples": 4
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 30896,
+          "shot_tick": 30869,
+          "first_hit": 30810,
+          "samples": 6
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T145639324878Z": [
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 11799,
+          "shot_tick": 11764,
+          "first_hit": 11680,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T145834705633Z": [
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 33195,
+          "shot_tick": 33171,
+          "first_hit": 33100,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T145839736116Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 12697,
+          "shot_tick": 12662,
+          "first_hit": 12570,
+          "samples": 10
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T150032156545Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 35688,
+          "shot_tick": 35664,
+          "first_hit": 35640,
+          "samples": 3
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T150041788301Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 7120,
+          "shot_tick": 7096,
+          "first_hit": 6990,
+          "samples": 3
+        },
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 11025,
+          "shot_tick": 10987,
+          "first_hit": 10910,
+          "samples": 1
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T150235439679Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 598,
+          "shot_tick": 568,
+          "first_hit": 470,
+          "samples": 8
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 6357,
+          "shot_tick": 6333,
+          "first_hit": 6300,
+          "samples": 4
+        },
+        {
+          "team": "yellow",
+          "player": 5,
+          "goal_tick": 28041,
+          "shot_tick": 28014,
+          "first_hit": 27940,
+          "samples": 2
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T150239096351Z": [
+        {
+          "team": "blue",
+          "player": 5,
+          "goal_tick": 2963,
+          "shot_tick": 2928,
+          "first_hit": 2820,
+          "samples": 11
+        },
+        {
+          "team": "yellow",
+          "player": 1,
+          "goal_tick": 3430,
+          "shot_tick": 3408,
+          "first_hit": 3390,
+          "samples": 2
+        },
+        {
+          "team": "blue",
+          "player": 4,
+          "goal_tick": 7626,
+          "shot_tick": 7602,
+          "first_hit": 7480,
+          "samples": 4
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T150431145232Z": [
+        {
+          "team": "yellow",
+          "player": 4,
+          "goal_tick": 22026,
+          "shot_tick": 22001,
+          "first_hit": 21940,
+          "samples": 7
+        }
+      ],
+      "partida-liga-triangulo-4-20270102T150437928734Z": [
+        {
+          "team": "yellow",
+          "player": 1,
+          "goal_tick": 14758,
+          "shot_tick": 14736,
+          "first_hit": 14720,
+          "samples": 2
+        }
+      ]
+    },
+    "max_round": 85,
+    "commit": "60f4da065c5189d001a5c9eac40b186dfaebdf42",
+    "image": "sha256:d978cf0782c45d8acd65d57463e05be07d41c09a321f030284c665f44c94404f",
+    "step": 0.008
+  }
+}

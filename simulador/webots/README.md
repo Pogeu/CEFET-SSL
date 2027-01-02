@@ -2,7 +2,7 @@
 
 ## Replays e análise das partidas
 
-O [relatório de passes e jogo coletivo](../../docs/relatorios/apoio.md) compara as táticas, os treinos e os testes. No visualizador, selecione **Liga** para os 100 jogos de 300 segundos ou **Jogo aberto** para os pilotos Ritmo e Triângulo. O sufixo RL identifica o uso do novo ator. Escolha a equipe e use o seletor abaixo da linha do tempo para exibir ocupação, passes ou chutes com xG. O mapa resume o jogo inteiro. O placar acompanha o relógio. O menu de perdas volta dois segundos antes do evento.
+O [relatório de passes e jogo coletivo](../../docs/relatorios/apoio.md) compara as táticas, os treinos e os testes. No visualizador, selecione **Liga** para os jogos de 300 segundos do Apoio e do [Triângulo](../../docs/relatorios/triangulo.md) ou **Jogo aberto** para os pilotos Ritmo e Triângulo. O sufixo RL identifica o uso do novo ator. Escolha a equipe e use o seletor abaixo da linha do tempo para exibir ocupação, passes ou chutes com xG. O mapa resume o jogo inteiro. O placar acompanha o relógio. O menu de perdas volta dois segundos antes do evento.
 
 No modo servidor os quadros das partidas longas chegam sob demanda. O HTML autônomo incorpora os replays compactados e requer um navegador com `DecompressionStream`. A abertura inicial do arquivo grande pode levar alguns segundos.
 
