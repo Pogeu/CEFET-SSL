@@ -39,7 +39,7 @@ const labels={v05:"V0.5",tatico:"Tática",hibrido:"MAPPO",progressivo:"Progressi
 const names={goal:"Gol",pass:"Passe",shoot:"Chute",out:"Bola fora",restart:"Saída",possession:"Domínio",referee:"Árbitro",infraction:"Infração",save:"Defesa"};
 let row,t=0,last=0,running=true,until=0,freeze=null;
 Object.assign(labels,{coletivo:"Coletivo",combinacao:"Combinação",infiltracao:"Infiltração",vertical:"Vertical",corredor:"Corredor"});
-for(const source of ["Jogo aberto","Partidas","Laboratório","Webots clássico","grSim","SSL-Vision","Domínio"]){
+for(const source of ["Partidas","Jogo aberto","Laboratório","Webots clássico","grSim","SSL-Vision","Domínio"]){
  if(catalog.some(g=>g.source===source))$("source").add(new Option(source,source))
 }
 function chooseSource(){

@@ -41,6 +41,8 @@ def catalog(data=DATA):
             case = row["case"]
             label = {"exibicao": "Exibição", "rodada": "Partida"}.get(mode, mode.capitalize())
             title = f"{prefix} · {label}"
+            if mode == "exibicao" and case.get("check_area"):
+                title = f"Exibição · {case['policies']['blue']} × {case['policies']['yellow']}"
             if mode != "exibicao":
                 title += f" {case['id']+1}"
             events = [e for e in row["events"] if e["event"] in PUBLIC_EVENTS]
@@ -59,8 +61,7 @@ def catalog(data=DATA):
                               date=path.parent.name.rsplit("-",1)[1][:15]))
     if not items:
         raise ValueError("Nenhum replay concluído")
-    return sorted(items, key=lambda r: (sum(r["score"].values())>0, r["seconds"],
-                  sum(r["score"].values()), r["date"]), reverse=True)
+    return sorted(items, key=lambda r: (r["seconds"], r["date"], sum(r["score"].values())), reverse=True)
 
 
 def page():

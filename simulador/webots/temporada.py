@@ -115,9 +115,15 @@ def main():
     mode.add_argument("--conferir", type=Path, nargs="+")
     mode.add_argument("--piloto", type=int, choices=range(1,7))
     mode.add_argument("--rodada", action="store_true")
-    mode.add_argument("--exibicao", action="store_true", help="Ofensivo contra ofensivo, semente 1707")
+    mode.add_argument("--exibicao", action="store_true", help="Partida livre, sem alterar o protocolo da rodada")
+    policies = ("ofensivo","progressivo","coletivo","combinacao","infiltracao","vertical","corredor")
+    parser.add_argument("--azul",choices=policies)
+    parser.add_argument("--amarelo",choices=policies)
+    parser.add_argument("--semente",type=int)
     parser.add_argument("--segundos",type=int, default=120)
     args = parser.parse_args()
+    if not args.exibicao and any(v is not None for v in (args.azul,args.amarelo,args.semente)):
+        parser.error("Use --exibicao para escolher políticas e semente")
     if args.conferir:
         for path in args.conferir:
             audit(path)
@@ -128,7 +134,12 @@ def main():
     if args.piloto:
         execute(cases[args.piloto-1], "piloto")
     elif args.exibicao:
-        execute(dict(cases[4], seed=1707, id=0), "exibicao")
+        seed = 1707 if args.semente is None else args.semente
+        case = dict(cases[4], seed=seed, id=0)
+        if args.azul or args.amarelo:
+            case.update(policies=dict(blue=args.azul or "ofensivo",yellow=args.amarelo or "ofensivo"),
+                        check_area=True)
+        execute(case, "exibicao")
     else:
         with ThreadPoolExecutor(max_workers=3) as pool:
             list(pool.map(execute, cases, ["rodada"]*len(cases)))

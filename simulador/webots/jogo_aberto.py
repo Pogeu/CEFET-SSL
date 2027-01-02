@@ -12,6 +12,8 @@ from .jogo import inside_area
 def classify(events):
     counts = defaultdict(Counter)
     goals = []
+    taker = last = shot = receiver = None
+    live = turnover = False
     for e in events:
         kind, team = e["event"], e.get("team")
         key = (team, e.get("player"))
@@ -96,13 +98,17 @@ def report(paths):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--piloto", action="store_true")
-    parser.add_argument("--infiltracao", action="store_true")
-    parser.add_argument("--vertical", action="store_true")
-    parser.add_argument("--corredor", action="store_true")
-    parser.add_argument("--conferir", type=Path, nargs="+")
+    suite = parser.add_mutually_exclusive_group()
+    suite.add_argument("--infiltracao", action="store_true")
+    suite.add_argument("--vertical", action="store_true")
+    suite.add_argument("--corredor", action="store_true")
+    suite.add_argument("--conferir", type=Path, nargs="+")
     args = parser.parse_args()
     if args.conferir:
-        print(json.dumps(report(args.conferir),indent=2))
+        result = report(args.conferir)
+        if not result["complete"]:
+            parser.error("Conjunto incompleto ou diferente do protocolo")
+        print(json.dumps(result,indent=2))
         return
     if args.piloto:
         policy = "vertical" if args.vertical else "infiltracao" if args.infiltracao else "coletivo"
