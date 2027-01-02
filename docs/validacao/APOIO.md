@@ -24,3 +24,7 @@ A arena 3×3 com passe lento perdeu gols. Repetir com as mesmas sementes, altera
 ## Triângulo
 
 No piloto Ritmo sobraram chutes de longe e passes laterais de baixa frequência. Testar a aproximação antes de chutar quando o caminho estiver livre e o drible abaixo de 38 cm. Oferecer dois alvos perto da área, inclusive para passe para trás. Medir em 32001 e 33001, quatro combinações por semente, 120 s. Usar os pesos Ofensivo e os da semente 601 do segundo treino, sem seleção posterior. Executar `python3 -m simulador.webots.campeonato --pilotos triangulo`. Mesma referência Ofensivo nas duas séries. Manter separadas da comparação principal.
+
+## Generalização dos pesos congelados
+
+Sem novo ajuste. Comparar Ofensivo e os dois treinos nas formações alas e estreito. Usar marcação e bloco, duas cores, três atores, amostras a partir de 95000000. Cada cenário terá 1.024 episódios. Comparar separadamente a arena nominal e a perturbada com recepção rápida, atrito, potência e atraso. Não atribuir diferenças entre arenas só ao ruído, pois a velocidade também muda. Dentro de cada cenário todos enfrentam a mesma realização aleatória. O placar mede a política na arena 3×3 e não substitui o Webots 6×6.

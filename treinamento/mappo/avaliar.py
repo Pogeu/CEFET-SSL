@@ -27,8 +27,10 @@ def read_actor(path: Path, device: str):
 
 
 @torch.no_grad()
-def duel(actor, side, style, layout, seed, device, episodes=EPISODES, replay=False):
-    env = Arena(episodes, device, seed, layout)
+def duel(actor, side, style, layout, seed, device, episodes=EPISODES, replay=False,
+         difficulty=0., arrival_speed=1.65):
+    env = Arena(episodes, device, seed, layout, difficulty=difficulty, arrival_speed=arrival_speed)
+    previous = None
     goals, conceded, decisions, receptions, losses = [], [], [], [], []
     frames = []
 
@@ -37,6 +39,7 @@ def duel(actor, side, style, layout, seed, device, episodes=EPISODES, replay=Fal
 
     for _ in range(HORIZON):
         obs, _ = env.observe()
+        previous, obs = obs, env.delayed(obs,previous)
         our = (env.scripted(obs[:, side]) if actor is None else actor(obs[:, side]).argmax(-1))
         rival = env.scripted(obs[:, 1 - side], style)
         choices = torch.stack((our, rival) if side == 0 else (rival, our), 1)

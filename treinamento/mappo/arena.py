@@ -67,6 +67,13 @@ class Arena:
     def rand(self, *shape: int) -> Tensor:
         return torch.rand(shape, device=self.device, generator=self.rng)
 
+    def delayed(self, obs: Tensor, previous: Tensor | None) -> Tensor:
+        """Uma decisão de atraso para as duas equipes, independente da ação."""
+        if not self.difficulty or previous is None:
+            return obs
+        mask = self.rand(self.n, 1, 1, 1) < .15*self.difficulty
+        return torch.where(mask, previous, obs)
+
     def observe(self) -> tuple[Tensor, Tensor]:
         """Ator local compartilhado, crítico global da equipe que ataca à direita."""
         n = self.n

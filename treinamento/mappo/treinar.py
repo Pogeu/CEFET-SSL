@@ -61,12 +61,8 @@ def rollout(actor, critic, opponent, n, device, seed, progress_bonus, style=TRAI
     local_list, global_list, actions, logp, rewards, scores = [], [], [], [], [], []
     for _ in range(HORIZON):
         obs, state = env.observe()
-        if difficulty and previous is not None:
-            # Uma observação atrasada para ambas as equipes. O crítico vê o estado corrente.
-            delayed = env.rand(n, 1, 1, 1) < .15*difficulty
-            previous, obs = obs, torch.where(delayed, previous, obs)
-        else:
-            previous = obs
+        # O crítico vê o estado corrente mesmo quando os atores recebem dados atrasados.
+        previous, obs = obs, env.delayed(obs,previous)
         local = obs[:, 0]
         logits = actor(local)
         act = sample(logits)
